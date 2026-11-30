@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e7">
+  <title>语气工坊 · 可审阅的文本改写</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="语气工坊首页">
+      <span class="brand-mark">语</span>
+      <span class="brand-copy">
+        <strong>语气工坊</strong>
+        <small>TONE WORKBENCH</small>
+      </span>
+    </a>
+    <div class="top-document">
+      <span class="top-document-label">当前文稿</span>
+      <strong id="topDocumentTitle">版本发布说明</strong>
+      <span class="version-pill" id="topVersionPill">V1</span>
+    </div>
+    <div class="top-actions">
+      <span class="mock-status"><i></i> LOCAL MOCK</span>
+      <button class="button button-quiet" id="editSourceButton" type="button">
+        <span aria-hidden="true">✎</span> 编辑原文
+      </button>
+      <button class="button button-dark" id="undoButton" type="button">
+        <span aria-hidden="true">↶</span> 撤销一步
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel history-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">VERSION TREE</span>
+          <h2>版本轨迹</h2>
+        </div>
+        <span class="count-badge" id="versionCount">1</span>
+      </div>
+      <p class="panel-intro">回到任意中间结果后，下一次改写会从此版本生成新分支。</p>
+      <div class="history-tree" id="historyTree"></div>
+      <div class="history-legend">
+        <span><i class="legend-dot current"></i>当前版本</span>
+        <span><i class="legend-dot branch"></i>分支点</span>
+      </div>
+    </aside>
+
+    <section class="editor-panel">
+      <div class="document-header">
+        <div class="document-kicker">
+          <span class="live-dot"></span>
+          <span id="currentVersionLabel">CURRENT VERSION · V1</span>
+          <span class="branch-hint" id="branchHint">分支根节点</span>
+        </div>
+        <div class="title-row">
+          <div>
+            <h1 id="documentTitle">版本发布说明</h1>
+            <p class="document-subtitle">逐句审阅语气建议，只采纳你确认的部分。</p>
+          </div>
+          <div class="document-stats" aria-label="文本统计">
+            <div><strong id="charCount">0</strong><span>字</span></div>
+            <div><strong id="sentenceCount">0</strong><span>句</span></div>
+            <div><strong id="savedCount">1</strong><span>版本</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tone-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">REWRITE TONE</span>
+            <h2>选择改写语气</h2>
+          </div>
+          <button class="button button-outline" id="refreshButton" type="button">
+            <span aria-hidden="true">↻</span> 重新分析
+          </button>
+        </div>
+        <div class="tone-tabs" id="toneTabs" role="tablist"></div>
+        <p class="tone-description" id="toneDescription"></p>
+      </div>
+
+      <div class="analysis-heading">
+        <div>
+          <span class="eyebrow">SENTENCE REVIEW</span>
+          <h2>逐句建议</h2>
+          <p id="analysisSummary">正在读取文稿…</p>
+        </div>
+        <button class="text-button" id="selectAllButton" type="button">全选可改写句</button>
+      </div>
+
+      <div class="suggestion-list" id="suggestionList" aria-live="polite">
+        <div class="loading-card">
+          <span class="spinner"></span>
+          <p>正在检查保护项并生成建议…</p>
+        </div>
+      </div>
+
+      <div class="apply-dock" id="applyDock">
+        <div class="apply-summary">
+          <span class="selection-count" id="selectionCount">0</span>
+          <div>
+            <strong id="selectionTitle">尚未选择建议</strong>
+            <span id="selectionDetail">勾选句子后可部分采纳，其余内容保持原样</span>
+          </div>
+        </div>
+        <button class="button button-primary" id="applyButton" type="button" disabled>
+          应用已选改写 <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <aside class="panel inspector-panel">
+      <section class="inspector-section">
+        <div class="inspector-title">
+          <div>
+            <span class="eyebrow">GUARDRAILS</span>
+            <h2>保护检查</h2>
+          </div>
+          <span class="shield-mark" aria-hidden="true">◇</span>
+        </div>
+        <div class="protection-hero">
+          <strong id="protectedTotal">0</strong>
+          <span>个片段受到保护</span>
+        </div>
+        <div class="protection-groups" id="protectionGroups"></div>
+      </section>
+
+      <section class="inspector-section selection-inspector">
+        <div class="inspector-title">
+          <div>
+            <span class="eyebrow">IMPACT</span>
+            <h2>影响范围</h2>
+          </div>
+        </div>
+        <div class="impact-empty" id="impactEmpty">
+          <span>◎</span>
+          <p>选择建议后，这里会显示实际改写范围与保留的原句引用。</p>
+        </div>
+        <div class="impact-list" id="impactList"></div>
+      </section>
+
+      <section class="model-card">
+        <div class="model-topline">
+          <span class="model-chip"><i></i> LOCAL MOCK</span>
+          <span>v1.0</span>
+        </div>
+        <h3>确定性本地模型</h3>
+        <p>不调用外部 API。每次建议先匹配保护层，再进行语气替换，并逐项复核数字、引用、术语与否定范围。</p>
+        <div class="model-facts">
+          <span>JSON 持久化</span>
+          <span>可分支历史</span>
+          <span>零依赖</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog class="modal compare-modal" id="compareDialog">
+    <div class="modal-shell">
+      <header class="modal-heading">
+        <div>
+          <span class="eyebrow">SIDE BY SIDE</span>
+          <h2 id="compareTitle">文本对照</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog="compareDialog" aria-label="关闭">×</button>
+      </header>
+      <div class="compare-content" id="compareContent"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal edit-modal" id="editDialog">
+    <form class="modal-shell" id="editForm">
+      <header class="modal-heading">
+        <div>
+          <span class="eyebrow">SOURCE TEXT</span>
+          <h2>编辑原文</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog="editDialog" aria-label="关闭">×</button>
+      </header>
+      <p class="modal-note">保存后会创建一个新的原文分支；逐句建议将从新文本重新生成。</p>
+      <label class="field">
+        <span>文稿标题</span>
+        <input id="editTitle" name="title" maxlength="80" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>正文</span>
+        <textarea id="editText" name="text" rows="12" maxlength="20000"></textarea>
+      </label>
+      <footer class="modal-actions">
+        <button class="button button-quiet" type="button" data-close-dialog="editDialog">取消</button>
+        <button class="button button-primary" type="submit">保存为新版本</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal confirm-modal" id="checkoutDialog">
+    <div class="modal-shell modal-small">
+      <header class="modal-heading">
+        <div>
+          <span class="eyebrow">CHECKOUT VERSION</span>
+          <h2>回到此版本？</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog="checkoutDialog" aria-label="关闭">×</button>
+      </header>
+      <p class="confirm-copy" id="checkoutCopy"></p>
+      <p class="modal-note">旧版本不会被删除。接下来应用的建议会从这个版本创建新分支。</p>
+      <footer class="modal-actions">
+        <button class="button button-quiet" type="button" data-close-dialog="checkoutDialog">取消</button>
+        <button class="button button-primary" id="confirmCheckoutButton" type="button">回到此版本</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

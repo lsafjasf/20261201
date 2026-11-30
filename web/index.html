@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从文献资料中提取主题，并手工校准主题与证据的关联。">
+  <title>SIFT 研读台 · 主题地图</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="主导航">
+      <a class="rail-logo" href="/" aria-label="SIFT 研读台首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 7h16M8 16h11M8 25h16" />
+          <circle cx="24" cy="16" r="3" />
+        </svg>
+      </a>
+      <nav class="rail-nav">
+        <button class="rail-link" type="button" title="概览">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-3H4v3Zm10-13h6V4h-6v3Z"/></svg>
+          <span>概览</span>
+        </button>
+        <button class="rail-link" type="button" title="文献库">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm3 4h8M8 12h8M8 16h5"/></svg>
+          <span>文献库</span>
+        </button>
+        <button class="rail-link active" type="button" title="主题地图" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="m8.4 6.6 7.1-.3M7.5 9.1l3.7 6.6m5.7-7.1-4 7"/></svg>
+          <span>主题地图</span>
+        </button>
+      </nav>
+      <div class="rail-bottom">
+        <button class="rail-link" type="button" title="帮助">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.8 9.4a2.4 2.4 0 1 1 3.2 2.3c-.8.3-1 1-1 1.8M12 16.8v.1"/></svg>
+          <span>帮助</span>
+        </button>
+        <div class="rail-user" title="研究员 JD">JD</div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <span>研究空间</span><span class="crumb-slash">/</span><strong>主题地图</strong>
+        </div>
+        <div class="topbar-actions">
+          <div class="sync-pill" id="syncStatus">
+            <span class="sync-dot"></span>
+            <span id="syncText">本地工作区</span>
+          </div>
+          <button class="button button-quiet" id="exportBtn" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3-3m-3 3L7 9M4 15v2h12v-2"/></svg>
+            导出
+          </button>
+          <div class="topbar-avatar" aria-hidden="true">JD</div>
+        </div>
+      </header>
+
+      <div class="page">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span>RESEARCH CANVAS</span><span class="eyebrow-rule"></span><span>文献 · 主题 · 证据</span></div>
+            <h1>主题地图<span class="title-dot">.</span></h1>
+            <p class="page-subtitle">让一组资料彼此对话。提取主题，保留依据，再亲手校准它。</p>
+          </div>
+          <ol class="flow-note" aria-label="使用流程">
+            <li><span>01</span>选择资料</li>
+            <li><span>02</span>AI 归纳</li>
+            <li><span>03</span>人工校准</li>
+          </ol>
+        </section>
+
+        <div class="workspace-grid">
+          <aside class="panel picker-panel" aria-label="资料选择">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">SOURCE SET</span>
+                <h2>本次资料 <span class="heading-count" id="selectedCount">0</span><span class="heading-total">/ 12</span></h2>
+              </div>
+              <button class="icon-button" id="selectMenuBtn" type="button" aria-label="全选或清空选择" title="全选 / 清空">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/></svg>
+              </button>
+            </div>
+            <div class="select-actions" id="selectActions" hidden>
+              <button type="button" data-select="all">全选</button>
+              <span></span>
+              <button type="button" data-select="none">清空</button>
+            </div>
+            <label class="search-box">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg>
+              <input id="articleSearch" type="search" placeholder="搜索标题、主题或关键词" autocomplete="off">
+            </label>
+            <div class="article-picker" id="articlePicker" aria-live="polite"></div>
+            <div class="picker-footer">
+              <label class="map-title-field">
+                <span>地图标题 <small>可选</small></span>
+                <input id="mapTitleInput" type="text" maxlength="80" placeholder="新主题地图">
+              </label>
+              <button class="button button-primary generate-button" id="generateBtn" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 1.4 4.1L15.5 7.5l-4.1 1.4L10 13l-1.4-4.1-4.1-1.4 4.1-1.4L10 2Zm5 10 .8 2.2 2.2.8-2.2.8L15 18l-.8-2.2-2.2-.8 2.2-.8L15 12Z"/></svg>
+                <span id="generateLabel">生成主题地图</span>
+              </button>
+              <p class="mock-note"><span class="pulse-dot"></span>由本地 Mock 模型生成，不上传资料</p>
+            </div>
+          </aside>
+
+          <section class="panel map-panel" aria-label="主题地图画布">
+            <header class="map-header">
+              <div class="map-title-block">
+                <div class="eyebrow"><span class="live-mark"></span>LIVE CANVAS <span class="divider-dot">·</span> <span id="mapModel">LOCAL MOCK</span></div>
+                <h2 id="mapTitle">正在打开主题地图…</h2>
+                <p id="mapMeta">主题与证据将在这里展开</p>
+              </div>
+              <div class="map-actions">
+                <button class="button button-quiet" id="autoLayoutBtn" type="button" title="按主题重新排列节点">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h5v5H3V5Zm9 5h5v5h-5v-5ZM9 7h3m-1-1 1 1-1 1M8 13H5m1-1-1 1 1 1"/></svg>
+                  自动排列
+                </button>
+                <button class="icon-button" id="legendBtn" type="button" aria-label="查看图例" title="图例">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.3v.1"/></svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="canvas-viewport" id="canvasViewport">
+              <div class="canvas-stage" id="canvasStage">
+                <div class="canvas-grid" aria-hidden="true"></div>
+                <svg class="edge-layer" id="edgeLayer" viewBox="0 0 900 650" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="node-layer" id="nodeLayer"></div>
+              </div>
+              <div class="empty-map" id="emptyMap" hidden>
+                <span class="empty-glyph">∴</span>
+                <h3>从左侧选择资料</h3>
+                <p>AI 会把共同议题组织成主题节点，并为每篇文章写下关联依据。</p>
+              </div>
+              <div class="canvas-hint">
+                <span class="grab-icon">✥</span> 拖动节点调整 · 点击查看依据
+              </div>
+              <div class="legend-popover" id="legendPopover" hidden>
+                <strong>读图方式</strong>
+                <p><i class="legend-line"></i>线条表示主题与资料的关联</p>
+                <p><i class="legend-node topic"></i>主题节点可拖动、合并</p>
+                <p><i class="legend-node material"></i>资料节点显示来源与状态</p>
+              </div>
+            </div>
+
+            <footer class="map-footer">
+              <div class="map-stats">
+                <span><strong id="topicCount">0</strong> 个主题</span>
+                <span class="stat-divider"></span>
+                <span><strong id="linkCount">0</strong> 条关联</span>
+                <span class="stat-divider"></span>
+                <span id="lastSaved">等待载入</span>
+              </div>
+              <div class="map-footer-note">SIFT / RESEARCH MAP</div>
+            </footer>
+            <div class="generating-overlay" id="generatingOverlay" hidden>
+              <div class="generating-orbit"><i></i><i></i><i></i></div>
+              <strong>正在阅读这组资料</strong>
+              <p>识别共同议题 · 整理支撑证据 · 生成可编辑地图</p>
+              <div class="generating-bars"><i></i><i></i><i></i></div>
+            </div>
+          </section>
+
+          <aside class="panel inspector-panel" aria-label="主题资料检查器">
+            <div class="panel-heading inspector-heading">
+              <div>
+                <span class="eyebrow">INSPECTOR</span>
+                <h2>主题资料</h2>
+              </div>
+              <button class="icon-button" id="resetInspectorBtn" type="button" aria-label="返回主题总览" title="主题总览">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M9 5l-5 5 5 5"/></svg>
+              </button>
+            </div>
+            <div class="inspector-body" id="inspectorBody"></div>
+            <div class="inspector-footer">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3.8 6v4.5c0 3.4 2.6 5.7 6.2 6.5 3.6-.8 6.2-3.1 6.2-6.5V6L10 3Z"/><path d="m7.5 10 1.7 1.7 3.4-3.4"/></svg>
+              建议每次调整后重新核对证据依据
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="merge-dialog" id="mergeDialog">
+    <form method="dialog" id="mergeForm">
+      <div class="dialog-topline"><span class="eyebrow">MERGE TOPICS</span><button class="icon-button" type="button" value="cancel" aria-label="关闭" data-close-merge><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+      <h2>合并主题</h2>
+      <p class="dialog-description" id="mergeDescription">选择要保留的目标主题。</p>
+      <div class="merge-source" id="mergeSource"></div>
+      <span class="field-label">合并到</span>
+      <div class="merge-targets" id="mergeTargets"></div>
+      <p class="dialog-note">目标主题会保留两份资料与依据；重复关联自动去重。</p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" value="cancel" type="button" id="cancelMergeBtn">取消</button>
+        <button class="button button-primary" value="confirm" type="submit" id="confirmMergeBtn">确认合并</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span><span id="toastText"></span>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

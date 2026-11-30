@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <title>章序 · 长文提纲工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandButton" type="button" aria-label="回到工作台">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>章序</strong><small>ZHANGXU</small></span>
+      </button>
+      <div class="topbar-title">
+        <span>长文提纲工作台</span>
+        <span class="topbar-divider"></span>
+        <span class="topbar-note">从原文到可编辑的结构</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="mock-badge"><i></i>Mock 模型</span>
+        <button class="text-button" id="newArticleButton" type="button">
+          <span class="plus-icon">+</span>新建提纲
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel input-panel" aria-labelledby="inputHeading">
+        <div class="panel-head">
+          <span class="kicker"><b>01</b> INPUT</span>
+          <span class="panel-code">SOURCE</span>
+        </div>
+        <h1 class="input-title" id="inputHeading">先读懂，<br>再重新组织。</h1>
+        <p class="input-lead">粘贴一篇长文，模型会提取三级结构，并为每个节点标出核心观点。</p>
+
+        <label class="field-label" for="articleTitle">文章标题 <span>可选</span></label>
+        <input class="field-input" id="articleTitle" type="text" maxlength="80" placeholder="留给模型命名，或自己写一个">
+
+        <div class="source-field">
+          <div class="source-head">
+            <label for="sourceInput">原文</label>
+            <button class="inline-action" id="sampleButton" type="button">载入示例</button>
+          </div>
+          <textarea id="sourceInput" maxlength="120000" spellcheck="false" placeholder="在这里粘贴文章正文……"></textarea>
+          <div class="source-foot">
+            <span id="charCount">0 字</span>
+            <span>建议 500 字以上</span>
+          </div>
+        </div>
+
+        <button class="generate-button" id="generateButton" type="button">
+          <span class="generate-icon" aria-hidden="true">✦</span>
+          <span id="generateLabel">生成三级提纲</span>
+          <span class="generate-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="generate-hint" id="generateHint">生成后可编辑、排序、删除，再保存为新版本。</p>
+
+        <div class="recent-block">
+          <div class="recent-head">
+            <span>最近文章</span>
+            <span id="recentCount">0</span>
+          </div>
+          <div class="recent-list" id="recentList"></div>
+        </div>
+      </section>
+
+      <section class="panel editor-panel" aria-labelledby="editorHeading">
+        <div class="empty-editor" id="emptyEditor">
+          <div class="empty-graphic" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="kicker"><b>02</b> OUTLINE</span>
+          <h2 id="editorHeading">你的提纲会出现在这里。</h2>
+          <p>在左侧粘贴文章并生成提纲，或从最近文章中继续编辑。</p>
+          <button class="button outline" id="emptySampleButton" type="button">用示例文章体验</button>
+        </div>
+
+        <div class="editor-view" id="editorView" hidden>
+          <header class="editor-head">
+            <div class="editor-eyebrow">
+              <span class="kicker"><b>02</b> OUTLINE</span>
+              <span class="editable-tag"><i></i>可编辑草稿</span>
+            </div>
+            <div class="title-actions">
+              <input class="draft-title" id="draftTitle" type="text" maxlength="80" aria-label="文章标题">
+              <div class="action-group">
+                <button class="button outline history-button" id="historyButton" type="button">
+                  <span class="clock-icon" aria-hidden="true"></span>修改历史
+                </button>
+                <button class="button dark save-button" id="saveButton" type="button">
+                  <span>保存为新版本</span><kbd>⌘S</kbd>
+                </button>
+              </div>
+            </div>
+            <p class="thesis-text" id="thesisText"></p>
+            <div class="editor-meta">
+              <span class="sync-state"><i></i><span id="syncText">已同步</span></span>
+              <span id="nodeStats">0 个节点</span>
+              <span class="drag-hint">拖动左侧把手，调整同层级顺序</span>
+            </div>
+          </header>
+          <div class="outline-scroll">
+            <div class="outline-root" id="outlineRoot"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel side-panel" aria-labelledby="versionsHeading">
+        <div class="panel-head">
+          <span class="kicker"><b>03</b> REVISIONS</span>
+          <span class="panel-code">HISTORY</span>
+        </div>
+
+        <div class="version-card">
+          <div class="version-card-top">
+            <span>当前工作区</span>
+            <span class="sync-chip" id="draftState">已保存</span>
+          </div>
+          <div class="version-number">
+            <span>v</span><strong id="latestVersion">2</strong>
+            <small id="versionDelta">已保存版本</small>
+          </div>
+          <p id="versionCaption">所有更改都已固化为文章版本。</p>
+          <button class="side-save" id="sideSaveButton" type="button">
+            <span>保存当前修改</span><span class="side-save-plus">+1</span>
+          </button>
+        </div>
+
+        <section class="side-section" aria-labelledby="versionsHeading">
+          <div class="section-title">
+            <h2 id="versionsHeading">已保存版本</h2>
+            <span id="versionCount">0</span>
+          </div>
+          <div class="version-list" id="versionList"></div>
+        </section>
+
+        <section class="side-section history-section" aria-labelledby="historyHeading">
+          <div class="section-title">
+            <h2 id="historyHeading">修改历史</h2>
+            <button class="inline-action" id="viewAllHistory" type="button">查看全部</button>
+          </div>
+          <div class="timeline compact" id="historyPreview"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="overlay" id="drawerBackdrop" hidden>
+    <aside class="history-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer-head">
+        <div>
+          <span class="kicker">ACTIVITY LOG</span>
+          <h2 id="drawerTitle">修改历史</h2>
+        </div>
+        <button class="icon-button" id="closeDrawer" type="button" aria-label="关闭修改历史">×</button>
+      </header>
+      <div class="drawer-summary" id="drawerSummary"></div>
+      <div class="drawer-scroll">
+        <div class="timeline full" id="drawerHistory"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-layer" id="versionModal" hidden>
+    <div class="modal-backdrop" data-close-version></div>
+    <section class="version-modal" role="dialog" aria-modal="true" aria-labelledby="versionModalTitle">
+      <header class="version-modal-head">
+        <div>
+          <span class="kicker" id="versionModalKicker">VERSION SNAPSHOT</span>
+          <h2 id="versionModalTitle">文章版本</h2>
+        </div>
+        <button class="icon-button" id="closeVersionModal" type="button" aria-label="关闭版本预览">×</button>
+      </header>
+      <div class="version-preview" id="versionPreview"></div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>升级工单交接台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⇄</span>
+      <div>
+        <h1>升级工单交接台</h1>
+        <p class="sub">对话驱动的交接说明 · 本地规则模型生成</p>
+      </div>
+    </div>
+    <div class="identity">
+      <label for="identitySelect">当前模拟身份</label>
+      <select id="identitySelect"></select>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="tickets">工单与升级</button>
+    <button class="tab" data-tab="handovers">交接记录 <span id="handoverCount" class="badge">0</span></button>
+  </nav>
+
+  <main>
+    <section id="tab-tickets" class="tab-panel active">
+      <div class="panel-head">
+        <h2>待处理工单</h2>
+        <button id="refreshTickets" class="btn ghost">刷新</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>工单号</th><th>主题</th><th>客户</th><th>分类</th>
+              <th>优先级</th><th>状态</th><th>负责人</th><th>对话</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-handovers" class="tab-panel">
+      <div class="panel-head"><h2>交接记录</h2></div>
+      <div class="filters">
+        <label>状态
+          <select id="fStatus">
+            <option value="">全部</option>
+            <option value="pending">待接手</option>
+            <option value="accepted">已接手</option>
+          </select>
+        </label>
+        <label>接收人
+          <select id="fToAgent"><option value="">全部</option></select>
+        </label>
+        <label>工单号 <input id="fTicketId" placeholder="如 TK-0001" /></label>
+        <label class="grow">关键词
+          <input id="fKeyword" placeholder="风险 / 承诺 / 主题 / 客户…" />
+        </label>
+        <button id="btnSearch" class="btn primary">查询</button>
+        <button id="btnReset" class="btn ghost">重置</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>交接单号</th><th>工单 / 主题</th><th>客户</th><th>优先级</th>
+              <th>发起人</th><th>接收人</th><th>状态</th><th>创建时间</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="handoverRows"></tbody>
+        </table>
+        <p id="handoverEmpty" class="empty hidden">没有符合筛选条件的交接记录</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalMask" class="modal-mask hidden">
+    <div class="modal" id="modalBox">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button id="modalClose" class="icon-btn" title="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app/api.js"></script>
+  <script src="app/modal.js"></script>
+  <script src="app/tickets.js"></script>
+  <script src="app/handovers.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户全渠道时间线</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>客户全渠道时间线</h1>
+    <div class="customer-picker">
+      <label for="customerSelect">客户</label>
+      <select id="customerSelect"></select>
+      <button id="reseedBtn" title="重置并载入演示数据">重置演示数据</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>筛选范围 <span class="hint">随事件更新</span></h2>
+      <div class="filters">
+        <label>从 <input type="datetime-local" id="fromInput"></label>
+        <label>到 <input type="datetime-local" id="toInput"></label>
+        <select id="channelFilter">
+          <option value="">全部渠道</option>
+          <option value="email">邮件</option>
+          <option value="ticket">工单</option>
+          <option value="call">通话</option>
+        </select>
+        <span id="rangeInfo" class="hint"></span>
+      </div>
+      <ul id="timelineList" class="timeline"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>阶段摘要 <span class="hint">仅引用已确认事件（本地 mock 模型）</span></h2>
+      <div id="summaryList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>上报事件 <span class="hint">可提交乱序 / 重复事件验证合并</span></h2>
+      <form id="ingestForm">
+        <div class="grid">
+          <label>去重键 <input name="dedupKey" required placeholder="如 c1-mail-4"></label>
+          <label>类型
+            <select name="type">
+              <option value="email">邮件</option>
+              <option value="ticket">工单</option>
+              <option value="call">通话</option>
+            </select>
+          </label>
+          <label>阶段
+            <select name="stage">
+              <option value="onboarding">onboarding</option>
+              <option value="active">active</option>
+              <option value="support">support</option>
+              <option value="renewal">renewal</option>
+            </select>
+          </label>
+          <label>事件时间 <input name="eventTime" type="datetime-local" required></label>
+          <label>上报渠道
+            <select name="channel">
+              <option value="email">email</option>
+              <option value="ticket">ticket</option>
+              <option value="call">call</option>
+            </select>
+          </label>
+          <label>状态
+            <select name="status">
+              <option value="pending">pending</option>
+              <option value="confirmed">confirmed</option>
+            </select>
+          </label>
+          <label class="wide">标题 <input name="title" required></label>
+          <label class="wide">详情 <input name="detail"></label>
+        </div>
+        <button type="submit">上报</button>
+        <span id="ingestMsg" class="hint"></span>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

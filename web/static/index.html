@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>研究笔记合并工具</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>研究笔记合并工具</h1>
+    <div class="model-badge" id="modelBadge">本地 mock 模型</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel notes-panel">
+      <div class="panel-head">
+        <h2>原始笔记</h2>
+        <button class="btn small" id="newNoteBtn">新建笔记</button>
+      </div>
+      <p class="hint">勾选两篇及以上笔记，生成按主题组织的合并稿。原始笔记只读，不会被覆盖。</p>
+      <div id="noteList" class="note-list"></div>
+      <div class="merge-bar">
+        <span id="selectionInfo">未选择笔记</span>
+        <button class="btn primary" id="generateBtn" disabled>生成合并稿</button>
+      </div>
+
+      <div class="panel-head second">
+        <h2>历史合并稿</h2>
+      </div>
+      <div id="mergeList" class="merge-list"></div>
+    </section>
+
+    <section class="panel work-panel">
+      <div id="emptyState" class="empty-state">
+        <p>勾选左侧笔记后点击「生成合并稿」开始。</p>
+      </div>
+
+      <div id="workspace" class="workspace hidden">
+        <div class="work-head">
+          <div>
+            <h2 id="mergeTitle"></h2>
+            <div class="meta-line">
+              <span id="mergeStatus" class="status-tag"></span>
+              <span id="mergeMeta"></span>
+            </div>
+          </div>
+          <div class="work-actions">
+            <button class="btn" id="saveVersionBtn">保存为新版本</button>
+            <button class="btn primary" id="finalizeBtn">定稿</button>
+            <button class="btn hidden" id="reopenBtn">重新打开</button>
+          </div>
+        </div>
+
+        <div id="themeContainer" class="theme-container"></div>
+
+        <div class="version-box">
+          <div class="panel-head"><h2>版本历史</h2></div>
+          <div id="versionList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="noteDialog">
+    <form method="dialog" class="dialog-form" id="noteForm">
+      <h3>新建研究笔记</h3>
+      <label>标题<input name="title" required maxlength="80" /></label>
+      <label>作者<input name="author" maxlength="40" /></label>
+      <label>标签（逗号分隔）<input name="tags" maxlength="80" /></label>
+      <label>内容（每行或每个句号为一条观点）
+        <textarea name="content" rows="8" required></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn" formnovalidate>取消</button>
+        <button value="confirm" class="btn primary" id="noteConfirm">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewDialog">
+    <div class="dialog-form">
+      <h3 id="viewTitle"></h3>
+      <div id="viewBody" class="view-body"></div>
+      <div class="dialog-actions">
+        <button class="btn primary" id="viewClose">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="api.js"></script>
+  <script src="workspace.js"></script>
+  <script src="actions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

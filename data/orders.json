@@ -1,0 +1,172 @@
+{
+  "orders": [
+    {
+      "id": "ORD-2026-1001",
+      "number": "SO202611220018",
+      "customer": { "name": "周予安", "phoneMasked": "138****6021" },
+      "amountCents": 29900,
+      "currency": "CNY",
+      "status": "delivered",
+      "category": "home",
+      "categoryName": "家居用品",
+      "purchasedAt": "2026-11-22T10:18:00+08:00",
+      "deliveredAt": "2026-11-25T16:42:00+08:00",
+      "policyVersion": "P-2026.11",
+      "evidenceRevision": 3,
+      "evidence": [
+        {
+          "id": "EV-1001-01",
+          "kind": "product_photo",
+          "label": "商品实拍图",
+          "state": "valid",
+          "fileName": "product-front.jpg",
+          "note": "商品主体及包装完整展示",
+          "addedBy": "林晨",
+          "addedAt": "2026-11-26T09:12:00+08:00"
+        },
+        {
+          "id": "EV-1001-02",
+          "kind": "invoice",
+          "label": "订单凭证",
+          "state": "valid",
+          "fileName": "invoice-1001.pdf",
+          "note": "订单号与支付金额一致",
+          "addedBy": "林晨",
+          "addedAt": "2026-11-26T09:14:00+08:00"
+        },
+        {
+          "id": "EV-1001-03",
+          "kind": "damage_photo",
+          "label": "问题部位照片",
+          "state": "valid",
+          "fileName": "corner-damage.jpg",
+          "note": "包装边角开裂",
+          "addedBy": "周予安",
+          "addedAt": "2026-11-26T09:20:00+08:00"
+        }
+      ],
+      "updatedAt": "2026-11-26T09:20:00+08:00"
+    },
+    {
+      "id": "ORD-2026-1002",
+      "number": "SO202611210006",
+      "customer": { "name": "沈知夏", "phoneMasked": "150****8842" },
+      "amountCents": 19900,
+      "currency": "CNY",
+      "status": "delivered",
+      "category": "digital",
+      "categoryName": "数字会员卡",
+      "purchasedAt": "2026-11-21T20:06:00+08:00",
+      "deliveredAt": "2026-11-24T11:30:00+08:00",
+      "policyVersion": "P-2026.11",
+      "evidenceRevision": 3,
+      "evidence": [
+        {
+          "id": "EV-1002-01",
+          "kind": "product_photo",
+          "label": "商品实拍图",
+          "state": "valid",
+          "fileName": "digital-card.png",
+          "note": "会员卡激活页面截图",
+          "addedBy": "沈知夏",
+          "addedAt": "2026-11-25T10:06:00+08:00"
+        },
+        {
+          "id": "EV-1002-02",
+          "kind": "invoice",
+          "label": "订单凭证",
+          "state": "valid",
+          "fileName": "invoice-1002.pdf",
+          "note": "支付凭证",
+          "addedBy": "沈知夏",
+          "addedAt": "2026-11-25T10:08:00+08:00"
+        },
+        {
+          "id": "EV-1002-03",
+          "kind": "damage_photo",
+          "label": "问题部位照片",
+          "state": "valid",
+          "fileName": "activation-error.jpg",
+          "note": "兑换码报错截图",
+          "addedBy": "沈知夏",
+          "addedAt": "2026-11-25T10:12:00+08:00"
+        }
+      ],
+      "updatedAt": "2026-11-25T10:12:00+08:00"
+    },
+    {
+      "id": "ORD-2026-1003",
+      "number": "SO202611260031",
+      "customer": { "name": "顾言川", "phoneMasked": "186****3108" },
+      "amountCents": 128000,
+      "currency": "CNY",
+      "status": "delivered",
+      "category": "electronics",
+      "categoryName": "数码配件",
+      "purchasedAt": "2026-11-26T14:05:00+08:00",
+      "deliveredAt": "2026-11-28T13:20:00+08:00",
+      "policyVersion": "P-2026.11",
+      "evidenceRevision": 2,
+      "evidence": [
+        {
+          "id": "EV-1003-01",
+          "kind": "product_photo",
+          "label": "商品实拍图",
+          "state": "valid",
+          "fileName": "headset.jpg",
+          "note": "耳机及外包装",
+          "addedBy": "顾言川",
+          "addedAt": "2026-11-29T09:40:00+08:00"
+        },
+        {
+          "id": "EV-1003-02",
+          "kind": "invoice",
+          "label": "订单凭证",
+          "state": "conflicting",
+          "fileName": "receipt-1003.pdf",
+          "note": "凭证金额 1,180 元，与订单金额 1,280 元不一致",
+          "addedBy": "顾言川",
+          "addedAt": "2026-11-29T09:42:00+08:00"
+        }
+      ],
+      "updatedAt": "2026-11-29T09:42:00+08:00"
+    },
+    {
+      "id": "ORD-2026-1004",
+      "number": "SO202610180044",
+      "customer": { "name": "许清禾", "phoneMasked": "137****7740" },
+      "amountCents": 8900,
+      "currency": "CNY",
+      "status": "completed",
+      "category": "apparel",
+      "categoryName": "服饰",
+      "purchasedAt": "2026-10-18T09:15:00+08:00",
+      "deliveredAt": "2026-10-18T15:10:00+08:00",
+      "policyVersion": "P-2026.10",
+      "evidenceRevision": 2,
+      "evidence": [
+        {
+          "id": "EV-1004-01",
+          "kind": "product_photo",
+          "label": "商品实拍图",
+          "state": "valid",
+          "fileName": "coat.jpg",
+          "note": "商品吊牌完整",
+          "addedBy": "许清禾",
+          "addedAt": "2026-11-29T18:20:00+08:00"
+        },
+        {
+          "id": "EV-1004-02",
+          "kind": "invoice",
+          "label": "订单凭证",
+          "state": "valid",
+          "fileName": "invoice-1004.pdf",
+          "note": "订单信息一致",
+          "addedBy": "许清禾",
+          "addedAt": "2026-11-29T18:22:00+08:00"
+        }
+      ],
+      "updatedAt": "2026-11-29T18:22:00+08:00"
+    }
+  ]
+}

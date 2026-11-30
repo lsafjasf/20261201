@@ -1,0 +1,51 @@
+{
+  "policies": [
+    {
+      "version": "P-2026.10",
+      "name": "零售退款政策（2026 年 10 月版）",
+      "effectiveFrom": "2026-10-01",
+      "refundWindowDays": 7,
+      "allowedStatuses": ["paid", "shipped", "delivered", "completed"],
+      "requiredEvidence": [
+        { "kind": "product_photo", "label": "商品实拍图" },
+        { "kind": "invoice", "label": "订单凭证" }
+      ],
+      "exceptions": [
+        {
+          "category": "digital",
+          "title": "数字化商品例外",
+          "detail": "数字化商品一经激活，不适用 7 天无理由退款，需要人工核验。"
+        },
+        {
+          "category": "hygiene",
+          "title": "卫生用品例外",
+          "detail": "已拆封的卫生用品不适用无理由退款，需要人工核验。"
+        }
+      ]
+    },
+    {
+      "version": "P-2026.11",
+      "name": "零售退款政策（2026 年 11 月版）",
+      "effectiveFrom": "2026-11-01",
+      "refundWindowDays": 15,
+      "allowedStatuses": ["paid", "shipped", "delivered", "completed"],
+      "requiredEvidence": [
+        { "kind": "product_photo", "label": "商品实拍图" },
+        { "kind": "invoice", "label": "订单凭证" },
+        { "kind": "damage_photo", "label": "问题部位照片" }
+      ],
+      "exceptions": [
+        {
+          "category": "digital",
+          "title": "数字化商品例外",
+          "detail": "数字化商品一经激活，不适用无理由退款，需要人工核验。"
+        },
+        {
+          "category": "hygiene",
+          "title": "卫生用品例外",
+          "detail": "已拆封的卫生用品不适用无理由退款，需要人工核验。"
+        }
+      ]
+    }
+  ]
+}

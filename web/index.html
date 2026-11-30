@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>退款审核台 · ReviewOps</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="退款审核台首页">
+        <span class="brand-mark">退</span>
+        <span class="brand-copy">
+          <strong>退款审核台</strong>
+          <small>ReviewOps / 证据与版本审计</small>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="mock-pill"><span class="pulse"></span>本地 mock 模型</span>
+        <label class="operator-field">
+          <span>当前审核员</span>
+          <input id="operatorInput" name="operator" autocomplete="name" maxlength="40" placeholder="输入姓名">
+        </label>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="queue" aria-label="退款订单队列">
+        <div class="queue-heading">
+          <div>
+            <span class="eyebrow">REFUND QUEUE</span>
+            <h1>退款队列</h1>
+          </div>
+          <button id="refreshButton" class="icon-button" type="button" title="刷新队列" aria-label="刷新队列">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <div id="stats" class="stats" aria-label="审核统计"></div>
+
+        <div class="queue-tools">
+          <div id="filters" class="filter-row" role="group" aria-label="筛选订单"></div>
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="订单号、客户或分类" aria-label="搜索退款订单">
+          </label>
+        </div>
+
+        <div id="orderList" class="order-list" aria-live="polite">
+          <div class="loading-block">正在载入退款队列…</div>
+        </div>
+      </aside>
+
+      <main id="detailPanel" class="detail-panel" aria-live="polite">
+        <div class="empty-detail">
+          <span class="empty-glyph">⌁</span>
+          <h2>选择一笔退款申请</h2>
+          <p>查看规则命中、模型建议与历次审核意见。</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

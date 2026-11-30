@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>决策回溯</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>决策回溯</h1>
+    <div class="toolbar">
+      <label>来源过滤：
+        <select id="sourceFilter">
+          <option value="">全部</option>
+          <option value="meeting">会议</option>
+          <option value="task">任务</option>
+        </select>
+      </label>
+      <button id="rebuildBtn">重新构建关系</button>
+      <button id="adjustmentsBtn">调整记录</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="timeline" aria-label="决策时间线"></section>
+    <section id="missingSection" aria-label="缺失日期">
+      <h2>缺失日期</h2>
+      <div id="missingList"></div>
+    </section>
+  </main>
+
+  <dialog id="decisionDialog">
+    <h3 id="dlgTopic"></h3>
+    <div id="dlgLineage"></div>
+    <h4>依据</h4>
+    <ul id="dlgRationales"></ul>
+    <form id="rationaleForm">
+      <input type="text" id="rationaleInput" placeholder="记录一条依据…" required>
+      <button type="submit">保存依据</button>
+    </form>
+    <form method="dialog"><button>关闭</button></form>
+  </dialog>
+
+  <dialog id="adjustmentsDialog">
+    <h3>调整记录（可恢复）</h3>
+    <ul id="adjustmentsList"></ul>
+    <form method="dialog"><button>关闭</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

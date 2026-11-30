@@ -1,0 +1,79 @@
+:root {
+  --border: #d0d7de;
+  --muted: #57606a;
+  --accent: #0969da;
+  --warn: #bf8700;
+  --danger: #cf222e;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+}
+h1 { font-size: 20px; margin: 0; }
+.toolbar { display: flex; gap: 12px; align-items: center; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+button:hover { background: #f0f3f6; }
+.event {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+.event.superseded { opacity: 0.65; }
+.event .meta { font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+}
+.badge.kind-proposed { background: #ddf4ff; }
+.badge.kind-decided { background: #dafbe1; }
+.badge.kind-adjusted { background: #fff8c5; }
+.badge.kind-repealed { background: #ffebe9; }
+.badge.conflict { background: #fff1e5; color: var(--warn); border-color: var(--warn); }
+.badge.missing { background: #ffebe9; color: var(--danger); border-color: var(--danger); }
+.badge.current { background: #0969da; color: #fff; border-color: var(--accent); }
+.claims { margin: 6px 0; font-size: 13px; }
+.claims li { margin: 2px 0; }
+.event .actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+.event .actions button { font-size: 12px; padding: 2px 8px; }
+#missingSection { margin-top: 32px; }
+#missingSection h2 { font-size: 16px; color: var(--danger); }
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 640px;
+  width: 90%;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.3); }
+.lineage-item { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+.lineage-item .arrow { color: var(--muted); }
+#dlgRationales, #adjustmentsList { padding-left: 18px; font-size: 14px; }
+#rationaleForm { display: flex; gap: 8px; margin: 10px 0; }
+#rationaleInput { flex: 1; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; }
+.adj-note { color: var(--muted); font-size: 12px; }
+.reverted { text-decoration: line-through; color: var(--muted); }

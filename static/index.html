@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>销售话术改写系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>销售话术改写系统</h1>
+    <span class="sub">事实保护 · 承诺边界 · 渠道校验 · 版本分支</span>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <section class="panel">
+        <h2>话术列表</h2>
+        <ul id="scriptList"></ul>
+        <button id="btnNewScript">+ 新建话术</button>
+      </section>
+
+      <section class="panel hidden" id="newScriptPanel">
+        <h2>新建话术</h2>
+        <label>名称 <input id="nsName"></label>
+        <label>渠道
+          <select id="nsChannel">
+            <option value="email">邮件 email</option>
+            <option value="phone">电话 phone</option>
+            <option value="sms">短信 sms</option>
+          </select>
+        </label>
+        <label>称谓 <input id="nsSalutation" placeholder="如:尊敬的客户"></label>
+        <label>必含信息(逗号分隔) <input id="nsRequired" placeholder="如:公司名称,联系方式"></label>
+        <label>受保护事实(每行 标签=值)
+          <textarea id="nsFacts" rows="3" placeholder="价格=299元&#10;活动截止=12月31日"></textarea>
+        </label>
+        <label>允许的承诺边界(逗号分隔) <input id="nsCommitments" placeholder="如:退款"></label>
+        <label>原始话术
+          <textarea id="nsText" rows="5"></textarea>
+        </label>
+        <button id="btnCreateScript">创建</button>
+      </section>
+    </aside>
+
+    <section id="content">
+      <div id="emptyTip" class="panel">请选择或新建一个话术。</div>
+
+      <div id="scriptView" class="hidden">
+        <section class="panel">
+          <h2 id="scTitle"></h2>
+          <div id="scMeta" class="meta"></div>
+          <h3>受保护事实(修改后自动标记受影响版本)</h3>
+          <table id="factTable">
+            <thead><tr><th>标签</th><th>当前值</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <h3>允许的承诺边界</h3>
+          <div id="commitmentList" class="tags"></div>
+        </section>
+
+        <section class="panel">
+          <h2>版本树</h2>
+          <div class="gen-bar">
+            <label>基于选中版本生成:
+              <select id="genStyle">
+                <option value="formal">正式(保留全部事实)</option>
+                <option value="concise">简洁(可能省略末尾句)</option>
+                <option value="warm">热情(可能引入承诺词)</option>
+              </select>
+            </label>
+            <button id="btnGenerate">生成改写</button>
+            <span class="hint">比较:勾选任意两个版本</span>
+            <button id="btnCompare">比较选中版本</button>
+          </div>
+          <div id="versionTree"></div>
+        </section>
+
+        <section class="panel hidden" id="versionDetail">
+          <h2>版本详情 <span id="vdId" class="meta"></span></h2>
+          <div id="vdFlags"></div>
+          <pre id="vdText"></pre>
+          <h3>人工修改(保存为新分支,不覆盖本版本)</h3>
+          <textarea id="editText" rows="5"></textarea>
+          <input id="editNote" placeholder="修改说明(可选)">
+          <button id="btnSaveEdit">保存为新分支版本</button>
+        </section>
+
+        <section class="panel hidden" id="compareView">
+          <h2>版本比较(只读,不覆盖任何版本)</h2>
+          <div id="cmpMeta" class="meta"></div>
+          <div id="cmpFlags"></div>
+          <pre id="cmpDiff"></pre>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

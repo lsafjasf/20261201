@@ -1,0 +1,150 @@
+{
+  "quotes": [
+    {
+      "id": "q1",
+      "customer_id": "c1",
+      "title": "年度软件订阅",
+      "amount": 128000,
+      "currency": "CNY",
+      "valid_until": "2026-12-03T03:24:49.23733632+08:00",
+      "created_at": "2026-11-21T03:24:49.23733632+08:00"
+    },
+    {
+      "id": "q2",
+      "customer_id": "c2",
+      "title": "硬件采购批次 A",
+      "amount": 56000,
+      "currency": "EUR",
+      "valid_until": "2026-12-04T03:24:49.23733632+08:00",
+      "created_at": "2026-11-24T03:24:49.23733632+08:00"
+    },
+    {
+      "id": "q3",
+      "customer_id": "c3",
+      "title": "咨询服务包",
+      "amount": 30000,
+      "currency": "CNY",
+      "valid_until": "2026-12-02T03:24:49.23733632+08:00",
+      "created_at": "2026-11-27T03:24:49.23733632+08:00"
+    },
+    {
+      "id": "q4",
+      "customer_id": "c4",
+      "title": "海外物流方案",
+      "amount": 42000,
+      "currency": "USD",
+      "valid_until": "2026-12-03T03:24:49.23733632+08:00",
+      "created_at": "2026-11-26T03:24:49.23733632+08:00"
+    },
+    {
+      "id": "q5",
+      "customer_id": "c1",
+      "title": "远期扩容方案",
+      "amount": 200000,
+      "currency": "CNY",
+      "valid_until": "2026-12-31T03:24:49.23733632+08:00",
+      "created_at": "2026-12-01T03:24:49.23733632+08:00"
+    }
+  ],
+  "customers": [
+    {
+      "id": "c1",
+      "name": "上海云启科技",
+      "timezone": "Asia/Shanghai",
+      "contacts": [
+        {
+          "name": "王磊",
+          "email": "wanglei@yunqi.example"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Berlin Nord GmbH",
+      "timezone": "Europe/Berlin",
+      "contacts": [
+        {
+          "name": "Anna",
+          "email": "anna@nord.example"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "无联系人客户",
+      "timezone": "Asia/Shanghai",
+      "contacts": null
+    },
+    {
+      "id": "c4",
+      "name": "故障演示客户",
+      "timezone": "America/New_York",
+      "contacts": [
+        {
+          "name": "Bob",
+          "email": "bob@fail.example"
+        }
+      ]
+    }
+  ],
+  "followups": [
+    {
+      "id": "fu-1796066858692385398-1",
+      "quote_id": "q1",
+      "customer_id": "c1",
+      "round": 1,
+      "status": "failed",
+      "source": "auto",
+      "subject": "【报价跟进】年度软件订阅 报价即将到期（第 1 次提醒）",
+      "body": "王磊 您好，\n\n贵司的报价「年度软件订阅」（金额 128000.00 CNY）将于 2026-12-03 03:24 到期。\n如需延期或调整方案，请随时回复本邮件，我们将优先为您处理。\n\n祝好\n销售团队",
+      "to_email": "wanglei@yunqi.example",
+      "remind_at": "2026-12-01T03:27:38.692366347+08:00",
+      "created_at": "2026-12-01T03:27:38.692366347+08:00",
+      "last_error": "客户当地时间 03 点不在工作时段(8-20点)，已拦截",
+      "attempts": 2
+    },
+    {
+      "id": "fu-1796066858692395056-2",
+      "quote_id": "q2",
+      "customer_id": "c2",
+      "round": 1,
+      "status": "draft",
+      "source": "auto",
+      "subject": "【报价跟进】硬件采购批次 A 报价即将到期（第 1 次提醒）",
+      "body": "Anna 您好，\n\n贵司的报价「硬件采购批次 A」（金额 56000.00 EUR）将于 2026-12-04 03:24 到期。\n如需延期或调整方案，请随时回复本邮件，我们将优先为您处理。\n\n祝好\n销售团队",
+      "to_email": "anna@nord.example",
+      "remind_at": "2026-12-01T03:27:38.692366347+08:00",
+      "created_at": "2026-12-01T03:27:38.692366347+08:00",
+      "attempts": 0
+    },
+    {
+      "id": "fu-1796066858692398820-3",
+      "quote_id": "q3",
+      "customer_id": "c3",
+      "round": 1,
+      "status": "failed",
+      "source": "auto",
+      "subject": "【报价跟进】咨询服务包 报价即将到期（第 1 次提醒）",
+      "body": "您好，\n\n贵司的报价「咨询服务包」（金额 30000.00 CNY）将于 2026-12-02 03:24 到期。\n如需延期或调整方案，请随时回复本邮件，我们将优先为您处理。\n\n祝好\n销售团队",
+      "to_email": "",
+      "remind_at": "2026-12-01T03:27:38.692366347+08:00",
+      "created_at": "2026-12-01T03:27:38.692366347+08:00",
+      "last_error": "客户缺少联系人，无法发送",
+      "attempts": 1
+    },
+    {
+      "id": "fu-1796066858692401320-4",
+      "quote_id": "q4",
+      "customer_id": "c4",
+      "round": 1,
+      "status": "draft",
+      "source": "auto",
+      "subject": "【报价跟进】海外物流方案 报价即将到期（第 1 次提醒）",
+      "body": "Bob 您好，\n\n贵司的报价「海外物流方案」（金额 42000.00 USD）将于 2026-12-03 03:24 到期。\n如需延期或调整方案，请随时回复本邮件，我们将优先为您处理。\n\n祝好\n销售团队",
+      "to_email": "bob@fail.example",
+      "remind_at": "2026-12-01T03:27:38.692366347+08:00",
+      "created_at": "2026-12-01T03:27:38.692366347+08:00",
+      "attempts": 0
+    }
+  ]
+}

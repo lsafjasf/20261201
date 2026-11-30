@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料术语消歧</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>资料术语解释（按段落上下文消歧）</h1>
+    <span id="status" class="status"></span>
+  </header>
+  <div class="layout">
+    <aside id="doc-list">
+      <h2>资料库</h2>
+      <ul id="docs"></ul>
+    </aside>
+    <main id="reader">
+      <h2 id="doc-title">请选择左侧资料</h2>
+      <div id="chapters"></div>
+    </main>
+    <section id="term-panel">
+      <h2 id="panel-title">术语解释</h2>
+      <div id="panel-context" class="panel-context"></div>
+      <div id="panel-body">
+        <p class="hint">点击段落选中上下文，再点击段落中的术语查看解释。</p>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

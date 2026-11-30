@@ -1,0 +1,78 @@
+[
+  {
+    "id": "backdrop",
+    "name": "主题主视觉背景板",
+    "category": "视觉",
+    "unit": "套",
+    "unit_price": 1200,
+    "quantity_mode": "fixed",
+    "fixed_quantity": 1,
+    "essential": true
+  },
+  {
+    "id": "signage",
+    "name": "动线与签到指引立牌",
+    "category": "导视",
+    "unit": "块",
+    "unit_price": 160,
+    "quantity_mode": "fixed",
+    "fixed_quantity": 4,
+    "essential": true
+  },
+  {
+    "id": "badge",
+    "name": "定制胸牌与挂绳",
+    "category": "接待",
+    "unit": "份",
+    "unit_price": 8,
+    "quantity_mode": "attendee",
+    "essential": true
+  },
+  {
+    "id": "water",
+    "name": "会议瓶装水",
+    "category": "接待",
+    "unit": "瓶",
+    "unit_price": 3,
+    "quantity_mode": "attendee",
+    "essential": true
+  },
+  {
+    "id": "notebook",
+    "name": "会议手册与笔",
+    "category": "会务",
+    "unit": "套",
+    "unit_price": 16,
+    "quantity_mode": "attendee",
+    "essential": false
+  },
+  {
+    "id": "flowers",
+    "name": "签到台主题花艺",
+    "category": "氛围",
+    "unit": "组",
+    "unit_price": 360,
+    "quantity_mode": "fixed",
+    "fixed_quantity": 1,
+    "essential": false
+  },
+  {
+    "id": "gift",
+    "name": "主题伴手礼",
+    "category": "礼赠",
+    "unit": "份",
+    "unit_price": 42,
+    "quantity_mode": "attendee",
+    "essential": false
+  },
+  {
+    "id": "power",
+    "name": "临时供电与线缆槽",
+    "category": "技术",
+    "unit": "项",
+    "unit_price": 480,
+    "quantity_mode": "fixed",
+    "fixed_quantity": 1,
+    "essential": false
+  }
+]

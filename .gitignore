@@ -1,0 +1,4 @@
+/eventprep
+/data/runs.json
+/data/runs.json.tmp
+*.log

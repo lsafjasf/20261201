@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="活动筹备助理：生成方案、查询会议室、准备物料，并在确认后创建日程。">
+  <meta name="theme-color" content="#173f30">
+  <title>Morrow · 活动筹备助理</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-atmosphere" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/" id="homeLink" aria-label="返回活动筹备助理首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>Morrow</strong>
+        <small>活动筹备助理</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <span class="model-chip"><span class="pulse-dot"></span>本地 Mock 模型</span>
+      <button class="quiet-button" id="historyButton" type="button">
+        历史计划
+        <span class="count-badge" id="historyCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="landing" id="landing">
+      <div class="hero">
+        <p class="eyebrow"><span>EVENT PREP</span><span class="eyebrow-rule"></span><span>LOCAL FIRST</span></p>
+        <h1>把一场活动，<br><em>从想法排到日历。</em></h1>
+        <p class="hero-lede">输入主题、日期和预算。助理会生成完整方案，调用本地工具查询会议室、核算物料，并在你确认后才创建日程。</p>
+
+        <ol class="hero-flow" aria-label="筹备流程">
+          <li>
+            <span class="flow-number">01</span>
+            <span><strong>生成计划</strong><small>主题、议程与预算</small></span>
+          </li>
+          <li>
+            <span class="flow-number">02</span>
+            <span><strong>调用工具</strong><small>会议室与物料清单</small></span>
+          </li>
+          <li>
+            <span class="flow-number">03</span>
+            <span><strong>确认日程</strong><small>明确授权后提交</small></span>
+          </li>
+        </ol>
+
+        <div class="local-note">
+          <span class="local-note-mark" aria-hidden="true">L</span>
+          <p><strong>整个流程只在本机完成</strong><span>模型为本地 Mock，工具数据来自 JSON 文件。没有外部 API 请求。</span></p>
+        </div>
+      </div>
+
+      <form class="plan-form" id="planForm" novalidate>
+        <div class="form-heading">
+          <div>
+            <p class="panel-kicker">NEW BRIEF</p>
+            <h2>开始筹备</h2>
+          </div>
+          <span class="form-step">01 / 03</span>
+        </div>
+
+        <div class="field">
+          <label for="theme">活动主题</label>
+          <input id="theme" name="theme" type="text" minlength="2" maxlength="80" required autocomplete="off" placeholder="例如：秋季产品发布会">
+          <div class="suggestions" aria-label="主题示例">
+            <button type="button" data-theme="秋季产品发布会">产品发布</button>
+            <button type="button" data-theme="年度共创工作坊">团队共创</button>
+            <button type="button" data-theme="客户答谢晚宴">客户答谢</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date">活动日期</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="budget">总预算</label>
+            <div class="input-with-prefix">
+              <span>¥</span>
+              <input id="budget" name="budget" type="number" min="1000" max="10000000" step="100" required placeholder="20000">
+            </div>
+          </div>
+        </div>
+
+        <label class="demo-toggle" for="simulateFailure">
+          <input id="simulateFailure" name="simulateFailure" type="checkbox">
+          <span class="toggle-track" aria-hidden="true"><span></span></span>
+          <span class="demo-copy">
+            <strong>演示一次工具失败</strong>
+            <small>首次物料生成会失败，可点击重试验证恢复流程</small>
+          </span>
+        </label>
+
+        <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+        <button class="primary-button" id="generateButton" type="submit">
+          <span class="button-label">生成活动计划</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="form-footnote">生成后会立即执行查询，但创建日程始终需要你的确认。</p>
+      </form>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="run-heading">
+        <div class="run-heading-main">
+          <button class="back-button" id="newPlanButton" type="button">← 新建计划</button>
+          <p class="eyebrow run-eyebrow"><span>PREP WORKSPACE</span><span class="eyebrow-rule"></span><span id="runDateShort">--</span></p>
+          <div class="run-title-row">
+            <h1 id="runTitle">活动方案</h1>
+            <span class="status-pill" id="statusPill">筹备中</span>
+          </div>
+          <p class="run-meta" id="runMeta"></p>
+        </div>
+        <div class="save-state">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span>进度已自动保存</span>
+          <small id="updatedAt"></small>
+        </div>
+      </div>
+
+      <ol class="progress-strip" id="progressStrip" aria-label="筹备进度">
+        <li data-stage="plan">
+          <span class="progress-marker">01</span>
+          <span class="progress-copy"><strong>计划</strong><small>方案已生成</small></span>
+        </li>
+        <li data-stage="room">
+          <span class="progress-marker">02</span>
+          <span class="progress-copy"><strong>会议室</strong><small>等待查询</small></span>
+        </li>
+        <li data-stage="materials">
+          <span class="progress-marker">03</span>
+          <span class="progress-copy"><strong>物料</strong><small>等待生成</small></span>
+        </li>
+        <li data-stage="schedule">
+          <span class="progress-marker">04</span>
+          <span class="progress-copy"><strong>日程</strong><small>需要确认</small></span>
+        </li>
+      </ol>
+
+      <div class="workspace-layout">
+        <div class="main-column">
+          <section class="panel overview-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">THE BRIEF</p>
+                <h2>方案概览</h2>
+              </div>
+              <span class="soft-tag" id="styleTag">--</span>
+            </div>
+            <p class="plan-summary" id="planSummary"></p>
+            <div class="metric-grid">
+              <article class="metric">
+                <span class="metric-label">预计人数</span>
+                <strong id="metricAttendees">--</strong>
+                <small>按预算规模推算</small>
+              </article>
+              <article class="metric">
+                <span class="metric-label">活动时段</span>
+                <strong id="metricTime">--</strong>
+                <small id="metricDuration">--</small>
+              </article>
+              <article class="metric">
+                <span class="metric-label">预算总额</span>
+                <strong id="metricBudget">--</strong>
+                <small>含 15% 机动金</small>
+              </article>
+            </div>
+            <div class="objective-block">
+              <div class="subheading">
+                <h3>本次目标</h3>
+                <span>OUTCOMES</span>
+              </div>
+              <ol class="objective-list" id="objectiveList"></ol>
+            </div>
+            <div class="plan-note" id="planNote"></div>
+          </section>
+
+          <div class="split-panels">
+            <section class="panel agenda-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">RUN OF SHOW</p>
+                  <h2>活动议程</h2>
+                </div>
+                <span class="soft-tag">150 MIN</span>
+              </div>
+              <ol class="agenda-list" id="agendaList"></ol>
+            </section>
+
+            <section class="panel budget-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">ALLOCATION</p>
+                  <h2>预算分配</h2>
+                </div>
+                <span class="soft-tag">CNY</span>
+              </div>
+              <div class="budget-list" id="budgetList"></div>
+            </section>
+          </div>
+
+          <section class="panel room-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">VENUE MATCH</p>
+                <h2>会议室</h2>
+              </div>
+              <span class="soft-tag" id="roomStatusTag">查询中</span>
+            </div>
+            <div id="roomContent" class="room-content"></div>
+          </section>
+
+          <section class="panel materials-panel">
+            <div class="panel-heading materials-heading">
+              <div>
+                <p class="panel-kicker">KIT &amp; MATERIALS</p>
+                <h2>物料清单</h2>
+              </div>
+              <div class="total-figure" id="materialsTotal">--</div>
+            </div>
+            <div class="materials-table-wrap">
+              <table class="materials-table">
+                <thead>
+                  <tr><th>物料</th><th>规格</th><th>数量</th><th>小计</th></tr>
+                </thead>
+                <tbody id="materialsBody"></tbody>
+              </table>
+            </div>
+            <div class="materials-notes" id="materialsNotes"></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel action-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">TOOL RUN</p>
+                <h2>执行动作</h2>
+              </div>
+              <span class="soft-tag" id="attemptTotal">0 CALLS</span>
+            </div>
+            <div class="steps-list" id="stepsList"></div>
+            <div class="confirm-area" id="confirmBox"></div>
+          </section>
+
+          <section class="panel schedule-panel" id="schedulePanel" hidden>
+            <div class="schedule-check" aria-hidden="true">✓</div>
+            <p class="panel-kicker">CALENDAR WRITTEN</p>
+            <h2>日程已创建</h2>
+            <p class="schedule-caption">待执行动作已获确认，并写入本地 Mock 日历。</p>
+            <div class="schedule-card" id="scheduleCard"></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel trace-panel">
+        <div class="panel-heading trace-heading">
+          <div>
+            <p class="panel-kicker">LOCAL AUDIT LOG</p>
+            <h2>执行记录</h2>
+            <p class="trace-caption">每一步都保留工具、尝试次数与输入输出，可展开复核。</p>
+          </div>
+          <div class="trace-actions">
+            <span class="audit-count" id="auditCount">0 EVENTS</span>
+            <button class="quiet-button small" id="refreshButton" type="button">刷新状态</button>
+          </div>
+        </div>
+        <div class="audit-list" id="auditList"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Morrow / Event Preparation Assistant</span>
+    <span>Go 1.24 Stdlib · Native Web · Local JSON</span>
+  </footer>
+
+  <dialog class="history-dialog" id="historyDialog">
+    <div class="dialog-heading">
+      <div>
+        <p class="panel-kicker">SAVED RUNS</p>
+        <h2>历史计划</h2>
+      </div>
+      <button class="dialog-close" id="closeHistoryButton" type="button" aria-label="关闭">×</button>
+    </div>
+    <p class="dialog-caption">所有进度保存在服务器的 JSON 文件中，刷新或稍后回来都能继续。</p>
+    <div class="history-list" id="historyList"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

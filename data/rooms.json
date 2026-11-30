@@ -1,0 +1,52 @@
+[
+  {
+    "id": "room-cedar",
+    "name": "云杉厅",
+    "capacity": 20,
+    "location": "A 座 3F · 东侧",
+    "price": 2600,
+    "layout": "岛式 / 剧院式",
+    "equipment": ["85 寸显示屏", "无线麦克风 ×2", "视频会议"],
+    "accent": "cedar"
+  },
+  {
+    "id": "room-lake",
+    "name": "蓝湖厅",
+    "capacity": 36,
+    "location": "A 座 5F · 临窗",
+    "price": 4200,
+    "layout": "岛式 / U 型",
+    "equipment": ["LED 屏", "无线麦克风 ×2", "补光灯", "视频会议"],
+    "accent": "lake"
+  },
+  {
+    "id": "room-harbor",
+    "name": "星港厅",
+    "capacity": 60,
+    "location": "B 座 2F · 中庭旁",
+    "price": 6800,
+    "layout": "剧院式 / 岛式",
+    "equipment": ["P2 LED 屏", "线阵音响", "无线麦克风 ×4", "舞台灯"],
+    "accent": "harbor"
+  },
+  {
+    "id": "room-terrace",
+    "name": "城市露台",
+    "capacity": 80,
+    "location": "C 座 8F · 户外连廊",
+    "price": 7600,
+    "layout": "酒会式 / 剧院式",
+    "equipment": ["移动舞台", "音响套装", "氛围串灯", "遮阳天幕"],
+    "accent": "terrace"
+  },
+  {
+    "id": "room-pine",
+    "name": "松间多功能厅",
+    "capacity": 120,
+    "location": "D 座 1F · 独立入口",
+    "price": 9800,
+    "layout": "剧院式 / 宴会式",
+    "equipment": ["P2.5 LED 屏", "专业音响", "无线麦克风 ×6", "同传接口"],
+    "accent": "pine"
+  }
+]

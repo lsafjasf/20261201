@@ -1,0 +1,638 @@
+{
+  "documents": {
+    "0055c12a09f3": {
+      "id": "0055c12a09f3",
+      "title": "API Guide",
+      "direction": "en-zh",
+      "source": "# API Guide\n\nThe server provides a REST API for document management and translation.\n\n- Create a project and upload files\n- Configure the cache and database\n- Run the deployment script\n\nThe frobnicate widget improves zorblax throughput significantly.",
+      "segments": [
+        {
+          "id": "seg-1",
+          "type": "heading",
+          "prefix": "# ",
+          "source": "API Guide",
+          "translation": "接口指南",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-2",
+          "type": "paragraph",
+          "source": "The server provides a REST API for document management and translation.",
+          "translation": "该服务器 provides a REST 接口为文档 management 并翻译.",
+          "status": "pending",
+          "note": "contains words outside the mock lexicon",
+          "edited": false
+        },
+        {
+          "id": "seg-3",
+          "type": "list",
+          "prefix": "- ",
+          "source": "Create a project and upload files",
+          "translation": "创建 a 项目并上传 files",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-4",
+          "type": "list",
+          "prefix": "- ",
+          "source": "Configure the cache and database",
+          "translation": "Configure 该缓存并数据库",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-5",
+          "type": "list",
+          "prefix": "- ",
+          "source": "Run the deployment script",
+          "translation": "运行该部署脚本",
+          "status": "pending",
+          "note": "存在多义术语：运行，请在术语表中确认译法",
+          "edited": false
+        },
+        {
+          "id": "seg-6",
+          "type": "paragraph",
+          "source": "The frobnicate widget improves zorblax throughput significantly.",
+          "translation": "该 frobnicate widget improves zorblax throughput significantly.",
+          "status": "pending",
+          "note": "contains words outside the mock lexicon",
+          "edited": false
+        }
+      ],
+      "glossary": [
+        {
+          "source": "translation",
+          "target": "翻译"
+        },
+        {
+          "source": "deployment",
+          "target": "部署"
+        },
+        {
+          "source": "database",
+          "target": "数据库"
+        },
+        {
+          "source": "document",
+          "target": "文档"
+        },
+        {
+          "source": "project",
+          "target": "项目"
+        },
+        {
+          "source": "provide",
+          "target": "提供"
+        },
+        {
+          "source": "create",
+          "target": "创建"
+        },
+        {
+          "source": "manage",
+          "target": "管理"
+        },
+        {
+          "source": "script",
+          "target": "脚本"
+        },
+        {
+          "source": "server",
+          "target": "服务器"
+        },
+        {
+          "source": "upload",
+          "target": "上传"
+        },
+        {
+          "source": "cache",
+          "target": "缓存"
+        },
+        {
+          "source": "guide",
+          "target": "指南"
+        },
+        {
+          "source": "data",
+          "target": "数据"
+        },
+        {
+          "source": "file",
+          "target": "文件"
+        },
+        {
+          "source": "and",
+          "target": "并"
+        },
+        {
+          "source": "api",
+          "target": "接口"
+        },
+        {
+          "source": "can",
+          "target": "可以"
+        },
+        {
+          "source": "for",
+          "target": "为"
+        },
+        {
+          "source": "run",
+          "target": "运行"
+        },
+        {
+          "source": "the",
+          "target": "该"
+        },
+        {
+          "source": "or",
+          "target": "或"
+        },
+        {
+          "source": "",
+          "target": "了"
+        }
+      ],
+      "createdAt": "2026-12-01T02:20:54.628516279+08:00",
+      "updatedAt": "2026-12-01T02:20:54.628773297+08:00"
+    },
+    "db5f75f1081c": {
+      "id": "db5f75f1081c",
+      "title": "机器学习系统使用指南",
+      "direction": "zh-en",
+      "source": "# 机器学习系统使用指南\n\n本文档介绍如何使用机器学习平台构建和部署模型。系统提供强大的自动化工作流，支持数据导入和模型训练。\n\n## 主要功能\n\n- 数据管理与缓存加速\n- 模型训练与版本控制\n- 接口集成与部署\n- 支持自定义插件和扩展\n\n## 快速开始\n\n1. 创建项目并上传数据文件\n2. 配置训练参数\n3. 运行训练任务并查看结果\n\n\u003e 注意：生产环境部署前请完成安全测试。\n\n```\ncurl -X POST https://api.example.com/v1/models\n```\n\n平台的性能取决于服务器配置和网络环境。用户可以通过终端命令行工具管理全部服务。",
+      "segments": [
+        {
+          "id": "seg-1",
+          "type": "heading",
+          "prefix": "# ",
+          "source": "机器学习系统使用指南",
+          "translation": "Machine Learning System User Guide",
+          "status": "edited",
+          "edited": true
+        },
+        {
+          "id": "seg-2",
+          "type": "paragraph",
+          "source": "本文档介绍如何使用机器学习平台构建和部署模型。系统提供强大的自动化工作流，支持数据导入和模型训练。",
+          "translation": "this document introduction how to usage machine learning platform build and deployment model. system provide powerful automation workflow, support data import and model training.",
+          "status": "confirmed",
+          "edited": false
+        },
+        {
+          "id": "seg-3",
+          "type": "heading",
+          "prefix": "## ",
+          "source": "主要功能",
+          "translation": "main feature",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-4",
+          "type": "list",
+          "prefix": "- ",
+          "source": "数据管理与缓存加速",
+          "translation": "data manage and cache acceleration",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-5",
+          "type": "list",
+          "prefix": "- ",
+          "source": "模型训练与版本控制",
+          "translation": "model training and version control",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-6",
+          "type": "list",
+          "prefix": "- ",
+          "source": "接口集成与部署",
+          "translation": "Interface integration and deployment",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-7",
+          "type": "list",
+          "prefix": "- ",
+          "source": "支持自定义插件和扩展",
+          "translation": "support custom plugin and extension",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-8",
+          "type": "heading",
+          "prefix": "## ",
+          "source": "快速开始",
+          "translation": "quick start",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-9",
+          "type": "list",
+          "prefix": "1. ",
+          "source": "创建项目并上传数据文件",
+          "translation": "create project and upload data file",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-10",
+          "type": "list",
+          "prefix": "2. ",
+          "source": "配置训练参数",
+          "translation": "configuration training parameter",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-11",
+          "type": "list",
+          "prefix": "3. ",
+          "source": "运行训练任务并查看结果",
+          "translation": "run training task and view result",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-12",
+          "type": "quote",
+          "prefix": "\u003e ",
+          "source": "注意：生产环境部署前请完成安全测试。",
+          "translation": "note: production environment deployment before please complete security test.",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-13",
+          "type": "code",
+          "source": "curl -X POST https://api.example.com/v1/models",
+          "translation": "curl -X POST https://api.example.com/v1/models",
+          "status": "translated",
+          "edited": false
+        },
+        {
+          "id": "seg-14",
+          "type": "paragraph",
+          "source": "平台的性能取决于服务器配置和网络环境。用户可以通过终端命令行工具管理全部服务。",
+          "translation": "platform performance depends on server configuration and network environment. user can via terminal command line tool manage all service.",
+          "status": "translated",
+          "edited": false
+        }
+      ],
+      "glossary": [
+        {
+          "source": "机器学习",
+          "target": "machine learning",
+          "locked": true
+        },
+        {
+          "source": "取决于",
+          "target": "depends on",
+          "locked": true
+        },
+        {
+          "source": "命令行",
+          "target": "command line",
+          "locked": true
+        },
+        {
+          "source": "工作流",
+          "target": "workflow",
+          "locked": true
+        },
+        {
+          "source": "服务器",
+          "target": "server",
+          "locked": true
+        },
+        {
+          "source": "自动化",
+          "target": "automation",
+          "locked": true
+        },
+        {
+          "source": "自定义",
+          "target": "custom",
+          "locked": true
+        },
+        {
+          "source": "上传",
+          "target": "upload",
+          "locked": true
+        },
+        {
+          "source": "主要",
+          "target": "main",
+          "locked": true
+        },
+        {
+          "source": "介绍",
+          "target": "introduction",
+          "locked": true
+        },
+        {
+          "source": "任务",
+          "target": "task",
+          "locked": true
+        },
+        {
+          "source": "使用",
+          "target": "usage",
+          "locked": true
+        },
+        {
+          "source": "全部",
+          "target": "all",
+          "locked": true
+        },
+        {
+          "source": "创建",
+          "target": "create",
+          "locked": true
+        },
+        {
+          "source": "功能",
+          "target": "feature",
+          "locked": true
+        },
+        {
+          "source": "加速",
+          "target": "acceleration",
+          "locked": true
+        },
+        {
+          "source": "参数",
+          "target": "parameter",
+          "locked": true
+        },
+        {
+          "source": "可以",
+          "target": "can",
+          "locked": true
+        },
+        {
+          "source": "命令",
+          "target": "command",
+          "locked": true
+        },
+        {
+          "source": "如何",
+          "target": "how to",
+          "locked": true
+        },
+        {
+          "source": "安全",
+          "target": "security",
+          "locked": true
+        },
+        {
+          "source": "完成",
+          "target": "complete",
+          "locked": true
+        },
+        {
+          "source": "导入",
+          "target": "import",
+          "locked": true
+        },
+        {
+          "source": "工具",
+          "target": "tool",
+          "locked": true
+        },
+        {
+          "source": "平台",
+          "target": "platform",
+          "locked": true
+        },
+        {
+          "source": "开始",
+          "target": "start",
+          "locked": true
+        },
+        {
+          "source": "强大",
+          "target": "powerful",
+          "locked": true
+        },
+        {
+          "source": "快速",
+          "target": "quick",
+          "locked": true
+        },
+        {
+          "source": "性能",
+          "target": "performance",
+          "locked": true
+        },
+        {
+          "source": "扩展",
+          "target": "extension",
+          "locked": true
+        },
+        {
+          "source": "指南",
+          "target": "guide",
+          "locked": true
+        },
+        {
+          "source": "接口",
+          "target": "Interface",
+          "locked": true
+        },
+        {
+          "source": "控制",
+          "target": "control",
+          "locked": true
+        },
+        {
+          "source": "提供",
+          "target": "provide",
+          "locked": true
+        },
+        {
+          "source": "插件",
+          "target": "plugin",
+          "locked": true
+        },
+        {
+          "source": "支持",
+          "target": "support",
+          "locked": true
+        },
+        {
+          "source": "数据",
+          "target": "data",
+          "locked": true
+        },
+        {
+          "source": "文件",
+          "target": "file",
+          "locked": true
+        },
+        {
+          "source": "文档",
+          "target": "document",
+          "locked": true
+        },
+        {
+          "source": "服务",
+          "target": "service",
+          "locked": true
+        },
+        {
+          "source": "构建",
+          "target": "build",
+          "locked": true
+        },
+        {
+          "source": "查看",
+          "target": "view",
+          "locked": true
+        },
+        {
+          "source": "模型",
+          "target": "model",
+          "locked": true
+        },
+        {
+          "source": "注意",
+          "target": "note",
+          "locked": true
+        },
+        {
+          "source": "测试",
+          "target": "test",
+          "locked": true
+        },
+        {
+          "source": "版本",
+          "target": "version",
+          "locked": true
+        },
+        {
+          "source": "环境",
+          "target": "environment",
+          "locked": true
+        },
+        {
+          "source": "生产",
+          "target": "production",
+          "locked": true
+        },
+        {
+          "source": "用户",
+          "target": "user",
+          "locked": true
+        },
+        {
+          "source": "管理",
+          "target": "manage",
+          "locked": true
+        },
+        {
+          "source": "系统",
+          "target": "system",
+          "locked": true
+        },
+        {
+          "source": "终端",
+          "target": "terminal",
+          "locked": true
+        },
+        {
+          "source": "结果",
+          "target": "result",
+          "locked": true
+        },
+        {
+          "source": "缓存",
+          "target": "cache",
+          "locked": true
+        },
+        {
+          "source": "网络",
+          "target": "network",
+          "locked": true
+        },
+        {
+          "source": "训练",
+          "target": "training",
+          "locked": true
+        },
+        {
+          "source": "运行",
+          "target": "run",
+          "locked": true
+        },
+        {
+          "source": "通过",
+          "target": "via",
+          "locked": true
+        },
+        {
+          "source": "部署",
+          "target": "deployment",
+          "locked": true
+        },
+        {
+          "source": "配置",
+          "target": "configuration",
+          "locked": true
+        },
+        {
+          "source": "集成",
+          "target": "integration",
+          "locked": true
+        },
+        {
+          "source": "项目",
+          "target": "project",
+          "locked": true
+        },
+        {
+          "source": "与",
+          "target": "and",
+          "locked": true
+        },
+        {
+          "source": "前",
+          "target": "before",
+          "locked": true
+        },
+        {
+          "source": "和",
+          "target": "and",
+          "locked": true
+        },
+        {
+          "source": "并",
+          "target": "and",
+          "locked": true
+        },
+        {
+          "source": "本",
+          "target": "this",
+          "locked": true
+        },
+        {
+          "source": "请",
+          "target": "please",
+          "locked": true
+        }
+      ],
+      "createdAt": "2026-12-01T02:19:08.101599396+08:00",
+      "updatedAt": "2026-12-01T02:19:54.071145137+08:00"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文档翻译校对台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>文档翻译校对台</h1>
+  <span id="saveStatus" class="save-status"></span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <section class="upload-box">
+      <h2>上传 Markdown</h2>
+      <input type="text" id="docTitle" placeholder="文档标题（可选）">
+      <div class="file-row">
+        <input type="file" id="fileInput" accept=".md,.markdown,.txt">
+      </div>
+      <textarea id="pasteArea" rows="6" placeholder="或直接粘贴中英文 Markdown 内容…"></textarea>
+      <button id="uploadBtn" class="primary">上传并翻译</button>
+    </section>
+    <section class="doc-list-box">
+      <h2>已保存文档</h2>
+      <ul id="docList" class="doc-list"></ul>
+    </section>
+  </aside>
+  <main class="main">
+    <div id="emptyState" class="empty-state">
+      <p>上传或选择一份文档开始校对。系统会自动生成译文、术语表和待确认位置。</p>
+    </div>
+    <div id="docView" class="doc-view hidden">
+      <div class="doc-header">
+        <div>
+          <h2 id="docName"></h2>
+          <span id="docMeta" class="meta"></span>
+        </div>
+        <div class="doc-actions">
+          <button id="deleteBtn" class="danger">删除文档</button>
+        </div>
+      </div>
+      <section class="glossary-box">
+        <div class="glossary-head">
+          <h3>术语表</h3>
+          <div>
+            <button id="addTermBtn">新增术语</button>
+            <button id="saveGlossaryBtn">保存术语</button>
+            <button id="reapplyBtn" class="primary">重新应用术语</button>
+          </div>
+        </div>
+        <table class="glossary-table">
+          <thead><tr><th>原文术语</th><th>译文术语</th><th></th></tr></thead>
+          <tbody id="glossaryBody"></tbody>
+        </table>
+      </section>
+      <section class="segments-box">
+        <h3>分段对照 <span id="pendingBadge" class="badge"></span></h3>
+        <div class="seg-row seg-head">
+          <div>原文</div><div>译文（点击编辑）</div>
+        </div>
+        <div id="segments"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

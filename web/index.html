@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>流失归因工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="流失归因工作台首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M6 22.5 12 16l5 4 9-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="9" r="2.5" fill="currentColor"/>
+        </svg>
+      </span>
+      <span>
+        <strong>ChurnLens</strong>
+        <small>流失归因工作台</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="local-badge"><i></i> 本地 Mock 引擎</span>
+      <span class="topbar-date" id="todayLabel"></span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-heading">
+      <div class="heading-copy">
+        <p class="eyebrow">CHURN INTELLIGENCE</p>
+        <h1>流失原因分析</h1>
+        <p class="subtitle">识别多原因结构，追踪规则与模型结论变化，保留每一次历史判断。</p>
+      </div>
+      <div class="range-control" aria-label="时间范围筛选">
+        <label>
+          <span>开始日期</span>
+          <input type="date" id="fromDate">
+        </label>
+        <span class="range-separator">至</span>
+        <label>
+          <span>结束日期</span>
+          <input type="date" id="toDate">
+        </label>
+        <button class="button button-ghost" id="resetRange" type="button">全部时间</button>
+      </div>
+    </section>
+
+    <section class="metric-grid" id="metrics" aria-label="核心指标">
+      <article class="metric-card skeleton"></article>
+      <article class="metric-card skeleton"></article>
+      <article class="metric-card skeleton"></article>
+      <article class="metric-card skeleton"></article>
+    </section>
+
+    <section class="analysis-grid">
+      <article class="card trend-card">
+        <header class="card-header">
+          <div>
+            <p class="card-kicker">TIME SERIES</p>
+            <h2>原因结构随时间变化</h2>
+            <p class="card-subtitle">按流失月份统计，同一用户可计入多个原因。</p>
+          </div>
+          <div class="segmented" id="chartMode" role="group" aria-label="图表维度">
+            <button class="active" type="button" data-mode="primary">主因构成</button>
+            <button type="button" data-mode="secondary">次因构成</button>
+          </div>
+        </header>
+        <div class="chart-wrap">
+          <div class="chart-legend" id="chartLegend"></div>
+          <div class="chart-stage">
+            <div class="chart-y-axis" aria-hidden="true"><span>100%</span><span>50%</span><span>0</span></div>
+            <div class="trend-chart" id="trendChart" role="img" aria-label="流失原因月度趋势图"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card distribution-card">
+        <header class="card-header">
+          <div>
+            <p class="card-kicker">COMPOSITION</p>
+            <h2>主因分布</h2>
+            <p class="card-subtitle">当前筛选范围内的主因占比。</p>
+          </div>
+        </header>
+        <div class="distribution-list" id="distributionList"></div>
+        <div class="multi-callout">
+          <span class="callout-icon" aria-hidden="true">×2</span>
+          <div>
+            <strong id="multiCalloutTitle">多原因用户</strong>
+            <p id="multiCalloutText">正在计算复合归因占比。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="card users-card">
+        <header class="card-header users-header">
+          <div>
+            <p class="card-kicker">COHORT</p>
+            <h2>用户结论 <span class="count-badge" id="userCount">0</span></h2>
+          </div>
+          <button class="icon-button" id="refreshUsers" type="button" title="刷新数据" aria-label="刷新数据">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </header>
+        <div class="user-filters">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="userSearch" placeholder="搜索用户、企业、负责人">
+          </label>
+          <select id="reasonFilter" aria-label="按原因筛选">
+            <option value="">全部原因</option>
+          </select>
+        </div>
+        <div class="user-list" id="userList">
+          <div class="list-loading">正在读取用户结论…</div>
+        </div>
+      </article>
+
+      <article class="card detail-card" id="detailCard">
+        <div class="detail-empty" id="detailEmpty">
+          <span class="empty-mark">↗</span>
+          <h2>选择一位用户</h2>
+          <p>查看主因、次因与证据，并追溯每一次归因版本。</p>
+        </div>
+        <div class="detail-content" id="detailContent" hidden></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="modal" id="reanalyzeDialog">
+    <form method="dialog" class="modal-card" id="reanalyzeForm">
+      <header class="modal-header">
+        <div>
+          <p class="card-kicker">NEW VERSION</p>
+          <h2>运行新的归因分析</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-dialog aria-label="关闭">×</button>
+      </header>
+      <p class="modal-description">分析结果会作为新版本追加，不会覆盖历史结论。仅当主次因或引擎版本变化时创建版本。</p>
+      <div class="form-grid three">
+        <label>归因策略
+          <select id="engineStrategy" name="strategy"></select>
+        </label>
+        <label>规则版本
+          <select id="ruleVersion" name="ruleVersion"></select>
+        </label>
+        <label>模型版本
+          <select id="modelVersion" name="modelVersion"></select>
+        </label>
+      </div>
+      <label>版本说明
+        <textarea id="engineNote" name="note" rows="3" placeholder="例如：季度规则校准后重新归因"></textarea>
+      </label>
+      <footer class="modal-footer">
+        <button class="button button-ghost" type="button" data-close-dialog>取消</button>
+        <button class="button button-primary" type="submit">生成新版本</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="adjustDialog">
+    <form method="dialog" class="modal-card" id="adjustForm">
+      <header class="modal-header">
+        <div>
+          <p class="card-kicker">HUMAN REVIEW</p>
+          <h2>人工复核归因</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-dialog aria-label="关闭">×</button>
+      </header>
+      <p class="modal-description">人工调整会形成新的复核版本，原结论和证据完整保留。</p>
+      <label>主因
+        <select id="adjustPrimary" name="primaryReason"></select>
+      </label>
+      <fieldset class="reason-picker">
+        <legend>次因（可多选）</legend>
+        <div id="adjustSecondary"></div>
+      </fieldset>
+      <div class="form-grid two">
+        <label>复核人
+          <input id="adjustActor" name="actor" value="运营人员" maxlength="40">
+        </label>
+        <label>调整类型
+          <input value="人工复核" disabled>
+        </label>
+      </div>
+      <label>复核依据 <span class="required">必填</span>
+        <textarea id="adjustNote" name="note" rows="4" placeholder="说明为何调整主因或次因，例如：竞品仅为信息收集，未构成迁移意图。" required></textarea>
+      </label>
+      <footer class="modal-footer">
+        <button class="button button-ghost" type="button" data-close-dialog>取消</button>
+        <button class="button button-primary" type="submit">保存复核版本</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

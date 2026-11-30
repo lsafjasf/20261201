@@ -1,0 +1,2747 @@
+{
+  "formatVersion": 1,
+  "classifications": [
+    {
+      "id": "U-1001-v01",
+      "userId": "U-1001",
+      "version": 1,
+      "createdAt": "2026-11-09T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 72,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约报价显著上涨",
+              "detail": "续约金额较上一周期上涨 38%，超过价格敏感阈值 30%。",
+              "weight": 44,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“报价”，原声：续费报价上涨太多，预算很难通过；另外 API 和审批功能一直没补齐，团队只能减少使用。",
+              "weight": 16,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +38%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 38 分。",
+              "weight": 38,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-11-06"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 68,
+          "rank": 2,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 62%，价值实现出现明显断点。",
+              "weight": 24,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 18 天。",
+              "weight": 28,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 4，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 62%，模型贡献 31 分。",
+              "weight": 31,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 18 天。",
+              "weight": 18,
+              "observedAt": "2026-11-06"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1001-v02",
+      "userId": "U-1001",
+      "version": 2,
+      "createdAt": "2026-11-18T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 87,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约报价显著上涨",
+              "detail": "续约金额较上一周期上涨 38%，超过价格敏感阈值 30%。",
+              "weight": 44,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“报价”，原声：续费报价上涨太多，预算很难通过；另外 API 和审批功能一直没补齐，团队只能减少使用。",
+              "weight": 24,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "价格与功能缺口同时出现",
+              "detail": "续费成本上升与功能需求积压共同出现，判定为复合流失风险。",
+              "weight": 7,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +38%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 38 分。",
+              "weight": 38,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：价格 × 功能",
+              "detail": "模型检测到预算压力与产品能力缺口同时出现，提升价格原因的置信度。",
+              "weight": 8,
+              "observedAt": "2026-11-06"
+            }
+          ]
+        },
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 80,
+          "rank": 2,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "开放 API 批量导出",
+              "weight": 13,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "缺少多级审批工作流",
+              "weight": 13,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：续费报价上涨太多，预算很难通过；另外 API 和审批功能一直没补齐，团队只能减少使用。",
+              "weight": 20,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 2 项功能需求未满足，同期使用量下降 62%。",
+              "weight": 14,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "产品能力与预算约束叠加",
+              "detail": "功能缺口叠加续费成本，使采购决策更难通过。",
+              "weight": 5,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 2 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 28,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：功能 × 价格",
+              "detail": "功能缺口与预算约束共同出现，支持将产品能力保留为次因。",
+              "weight": 8,
+              "observedAt": "2026-11-06"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 75,
+          "rank": 3,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 62%，价值实现出现明显断点。",
+              "weight": 31,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 18 天。",
+              "weight": 28,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 4，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 62%，模型贡献 31 分。",
+              "weight": 31,
+              "observedAt": "2026-11-06"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 18 天。",
+              "weight": 18,
+              "observedAt": "2026-11-06"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1001-v01",
+      "changeSummary": "新增次因功能与产品能力。"
+    },
+    {
+      "id": "U-1002-v01",
+      "userId": "U-1002",
+      "version": 1,
+      "createdAt": "2026-11-17T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "engagement",
+      "reasons": [
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 77,
+          "rank": 1,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 71%，价值实现出现明显断点。",
+              "weight": 28,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 28 天。",
+              "weight": 28,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 3，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 71%，模型贡献 35 分。",
+              "weight": 35,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 28 天。",
+              "weight": 28,
+              "observedAt": "2026-11-14"
+            }
+          ]
+        },
+        {
+          "code": "service",
+          "label": "服务体验",
+          "score": 70,
+          "rank": 2,
+          "summary": "服务交互与文本意图相互支持，存在体验侧流失风险。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "求助频率偏高",
+              "detail": "流失前共产生 4 张支持工单。",
+              "weight": 20,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "未闭环工单形成体验风险",
+              "detail": "流失前仍有 2 张工单未闭环。",
+              "weight": 30,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈切入服务体验",
+              "detail": "命中“响应”信号，原声：工单响应太慢，两个问题拖了三周；系统没人再用，团队已经切回表格。",
+              "weight": 16,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "support_pattern",
+              "title": "支持交互模式偏离健康客户",
+              "detail": "工单 4 张、未闭环 2 张，模型贡献 42 分。",
+              "weight": 42,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：服务体验",
+              "detail": "客户原声包含服务响应或问题闭环相关表达。",
+              "weight": 18,
+              "observedAt": "2026-11-14"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1002-v02",
+      "userId": "U-1002",
+      "version": 2,
+      "createdAt": "2026-11-26T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "service",
+      "reasons": [
+        {
+          "code": "service",
+          "label": "服务体验",
+          "score": 80,
+          "rank": 1,
+          "summary": "服务交互与文本意图相互支持，存在体验侧流失风险。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "求助频率偏高",
+              "detail": "流失前共产生 4 张支持工单。",
+              "weight": 24,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "未闭环工单形成体验风险",
+              "detail": "流失前仍有 2 张工单未闭环。",
+              "weight": 30,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈切入服务体验",
+              "detail": "命中“响应”信号，原声：工单响应太慢，两个问题拖了三周；系统没人再用，团队已经切回表格。",
+              "weight": 22,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "support_pattern",
+              "title": "支持交互模式偏离健康客户",
+              "detail": "工单 4 张、未闭环 2 张，模型贡献 42 分。",
+              "weight": 42,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：服务体验",
+              "detail": "客户原声包含服务响应或问题闭环相关表达。",
+              "weight": 18,
+              "observedAt": "2026-11-14"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 80,
+          "rank": 2,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 71%，价值实现出现明显断点。",
+              "weight": 35,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 28 天。",
+              "weight": 28,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 3，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 71%，模型贡献 35 分。",
+              "weight": 35,
+              "observedAt": "2026-11-14"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 28 天。",
+              "weight": 28,
+              "observedAt": "2026-11-14"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1002-v01",
+      "changeSummary": "主因由使用与价值感调整为服务体验；原主因使用与价值感转为次因；服务体验由次因升为主因。"
+    },
+    {
+      "id": "U-1003-v01",
+      "userId": "U-1003",
+      "version": 1,
+      "createdAt": "2026-10-25T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 72,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约报价显著上涨",
+              "detail": "续约金额较上一周期上涨 46%，超过价格敏感阈值 30%。",
+              "weight": 44,
+              "observedAt": "2026-10-22"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“报价”，原声：今年报价涨幅超出预算，虽然产品还可以，但财务没有批准续费。",
+              "weight": 16,
+              "observedAt": "2026-10-22"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +46%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 46 分。",
+              "weight": 46,
+              "observedAt": "2026-10-22"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-10-22"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1004-v01",
+      "userId": "U-1004",
+      "version": 1,
+      "createdAt": "2026-10-12T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "feature",
+      "reasons": [
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 75,
+          "rank": 1,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "FHIR 标准集成",
+              "weight": 10,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "审计日志导出",
+              "weight": 10,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "临床数据审批流",
+              "weight": 10,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：核心功能缺口太多，FHIR 集成和审计导出都做不了；已经在和竞品对标切换方案。",
+              "weight": 14,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 3 项功能需求未满足，同期使用量下降 44%。",
+              "weight": 14,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 3 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 42,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-10-09"
+            }
+          ]
+        },
+        {
+          "code": "competitor",
+          "label": "竞品替代",
+          "score": 68,
+          "rank": 2,
+          "summary": "替代意图可作为独立原因，也可能放大价格与功能不满。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "competitor",
+              "title": "出现竞品对比",
+              "detail": "流失沟通中 2 次提及竞品或替代方案。",
+              "weight": 32,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "明确表达替代意图",
+              "detail": "命中“竞品”信号，原声：核心功能缺口太多，FHIR 集成和审计导出都做不了；已经在和竞品对标切换方案。",
+              "weight": 22,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "competitor_intent",
+              "title": "模型识别到替代方案讨论",
+              "detail": "流失沟通中共出现 2 次竞品信号。",
+              "weight": 44,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：替代/迁移",
+              "detail": "本地 mock 模型在访谈文本中识别到迁移意图。",
+              "weight": 20,
+              "observedAt": "2026-10-09"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1004-v02",
+      "userId": "U-1004",
+      "version": 2,
+      "createdAt": "2026-10-21T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "feature",
+      "reasons": [
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 90,
+          "rank": 1,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "FHIR 标准集成",
+              "weight": 13,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "审计日志导出",
+              "weight": 13,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "临床数据审批流",
+              "weight": 13,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：核心功能缺口太多，FHIR 集成和审计导出都做不了；已经在和竞品对标切换方案。",
+              "weight": 20,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 3 项功能需求未满足，同期使用量下降 44%。",
+              "weight": 14,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 3 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 42,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：功能 × 价格",
+              "detail": "功能缺口与预算约束共同出现，支持将产品能力保留为次因。",
+              "weight": 8,
+              "observedAt": "2026-10-09"
+            }
+          ]
+        },
+        {
+          "code": "competitor",
+          "label": "竞品替代",
+          "score": 71,
+          "rank": 2,
+          "summary": "替代意图可作为独立原因，也可能放大价格与功能不满。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "competitor",
+              "title": "出现竞品对比",
+              "detail": "流失沟通中 2 次提及竞品或替代方案。",
+              "weight": 40,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "明确表达替代意图",
+              "detail": "命中“竞品”信号，原声：核心功能缺口太多，FHIR 集成和审计导出都做不了；已经在和竞品对标切换方案。",
+              "weight": 22,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "competitor_intent",
+              "title": "模型识别到替代方案讨论",
+              "detail": "流失沟通中共出现 2 次竞品信号。",
+              "weight": 44,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：替代/迁移",
+              "detail": "本地 mock 模型在访谈文本中识别到迁移意图。",
+              "weight": 20,
+              "observedAt": "2026-10-09"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 39,
+          "rank": 3,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 4，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-10-09"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 44%，模型贡献 22 分。",
+              "weight": 22,
+              "observedAt": "2026-10-09"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1004-v01",
+      "changeSummary": "新增次因使用与价值感。"
+    },
+    {
+      "id": "U-1005-v01",
+      "userId": "U-1005",
+      "version": 1,
+      "createdAt": "2026-09-21T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "engagement",
+      "reasons": [
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 89,
+          "rank": 1,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 83%，价值实现出现明显断点。",
+              "weight": 32,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 34 天。",
+              "weight": 28,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 2，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 83%，模型贡献 41 分。",
+              "weight": 41,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 34 天。",
+              "weight": 34,
+              "observedAt": "2026-09-18"
+            }
+          ]
+        },
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 52,
+          "rank": 2,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "运输轨迹异常提醒",
+              "weight": 10,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "批量对账",
+              "weight": 10,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 2 项功能需求未满足，同期使用量下降 83%。",
+              "weight": 14,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 2 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 28,
+              "observedAt": "2026-09-18"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1005-v02",
+      "userId": "U-1005",
+      "version": 2,
+      "createdAt": "2026-09-30T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "engagement",
+      "reasons": [
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 92,
+          "rank": 1,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 83%，价值实现出现明显断点。",
+              "weight": 41,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 34 天。",
+              "weight": 28,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 2，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 83%，模型贡献 41 分。",
+              "weight": 41,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 34 天。",
+              "weight": 34,
+              "observedAt": "2026-09-18"
+            }
+          ]
+        },
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 59,
+          "rank": 2,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "运输轨迹异常提醒",
+              "weight": 13,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "批量对账",
+              "weight": 13,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 2 项功能需求未满足，同期使用量下降 83%。",
+              "weight": 14,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 2 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 28,
+              "observedAt": "2026-09-18"
+            }
+          ]
+        },
+        {
+          "code": "competitor",
+          "label": "竞品替代",
+          "score": 49,
+          "rank": 3,
+          "summary": "替代意图可作为独立原因，也可能放大价格与功能不满。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "competitor",
+              "title": "出现竞品对比",
+              "detail": "流失沟通中 1 次提及竞品或替代方案。",
+              "weight": 20,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "明确表达替代意图",
+              "detail": "命中“竞品”信号，原声：系统使用率一直很低，价值感不强，团队正在评估切换到更轻量的竞品。",
+              "weight": 22,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "competitor_intent",
+              "title": "模型识别到替代方案讨论",
+              "detail": "流失沟通中共出现 1 次竞品信号。",
+              "weight": 22,
+              "observedAt": "2026-09-18"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：替代/迁移",
+              "detail": "本地 mock 模型在访谈文本中识别到迁移意图。",
+              "weight": 20,
+              "observedAt": "2026-09-18"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1005-v01",
+      "changeSummary": "新增次因竞品替代。"
+    },
+    {
+      "id": "U-1006-v01",
+      "userId": "U-1006",
+      "version": 1,
+      "createdAt": "2026-09-08T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 48,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约成本上升",
+              "detail": "续约金额上涨 22%，可能影响续费决策。",
+              "weight": 28,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“价格”，原声：续费价格有压力，课程数据导出功能也要手工处理，整体效率没有达到预期。",
+              "weight": 16,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +22%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 22 分。",
+              "weight": 22,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-09-05"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1006-v02",
+      "userId": "U-1006",
+      "version": 2,
+      "createdAt": "2026-09-17T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 63,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约成本上升",
+              "detail": "续约金额上涨 22%，可能影响续费决策。",
+              "weight": 28,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“价格”，原声：续费价格有压力，课程数据导出功能也要手工处理，整体效率没有达到预期。",
+              "weight": 24,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "价格与功能缺口同时出现",
+              "detail": "续费成本上升与功能需求积压共同出现，判定为复合流失风险。",
+              "weight": 7,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +22%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 22 分。",
+              "weight": 22,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：价格 × 功能",
+              "detail": "模型检测到预算压力与产品能力缺口同时出现，提升价格原因的置信度。",
+              "weight": 8,
+              "observedAt": "2026-09-05"
+            }
+          ]
+        },
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 60,
+          "rank": 2,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "课程数据自动导出",
+              "weight": 13,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：续费价格有压力，课程数据导出功能也要手工处理，整体效率没有达到预期。",
+              "weight": 20,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "产品能力与预算约束叠加",
+              "detail": "功能缺口叠加续费成本，使采购决策更难通过。",
+              "weight": 5,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 1 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 14,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-09-05"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：功能 × 价格",
+              "detail": "功能缺口与预算约束共同出现，支持将产品能力保留为次因。",
+              "weight": 8,
+              "observedAt": "2026-09-05"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1006-v01",
+      "changeSummary": "新增次因功能与产品能力。"
+    },
+    {
+      "id": "U-1007-v01",
+      "userId": "U-1007",
+      "version": 1,
+      "createdAt": "2026-08-30T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "service",
+      "reasons": [
+        {
+          "code": "service",
+          "label": "服务体验",
+          "score": 95,
+          "rank": 1,
+          "summary": "服务交互与文本意图相互支持，存在体验侧流失风险。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "求助频率偏高",
+              "detail": "流失前共产生 6 张支持工单。",
+              "weight": 30,
+              "observedAt": "2026-08-27"
+            },
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "未闭环工单形成体验风险",
+              "detail": "流失前仍有 3 张工单未闭环。",
+              "weight": 45,
+              "observedAt": "2026-08-27"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈切入服务体验",
+              "detail": "命中“响应”信号，原声：工单响应和升级机制都很差，三个关键问题一直没有闭环，管理层对支持团队失去信心。",
+              "weight": 16,
+              "observedAt": "2026-08-27"
+            },
+            {
+              "source": "model",
+              "kind": "support_pattern",
+              "title": "支持交互模式偏离健康客户",
+              "detail": "工单 6 张、未闭环 3 张，模型贡献 63 分。",
+              "weight": 63,
+              "observedAt": "2026-08-27"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：服务体验",
+              "detail": "客户原声包含服务响应或问题闭环相关表达。",
+              "weight": 18,
+              "observedAt": "2026-08-27"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1008-v01",
+      "userId": "U-1008",
+      "version": 1,
+      "createdAt": "2026-08-14T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "engagement",
+      "reasons": [
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 72,
+          "rank": 1,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 55%，价值实现出现明显断点。",
+              "weight": 21,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 31 天。",
+              "weight": 28,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 5，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 55%，模型贡献 27 分。",
+              "weight": 27,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 31 天。",
+              "weight": 31,
+              "observedAt": "2026-08-11"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1008-v02",
+      "userId": "U-1008",
+      "version": 2,
+      "createdAt": "2026-08-23T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "engagement",
+      "reasons": [
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 75,
+          "rank": 1,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 55%，价值实现出现明显断点。",
+              "weight": 27,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 31 天。",
+              "weight": 28,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 5，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 55%，模型贡献 27 分。",
+              "weight": 27,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 31 天。",
+              "weight": 31,
+              "observedAt": "2026-08-11"
+            }
+          ]
+        },
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 39,
+          "rank": 2,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“预算”，原声：项目预算收紧，团队这几个月没有继续使用，暂时不再续费。",
+              "weight": 24,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-08-11"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：价格 × 功能",
+              "detail": "模型检测到预算压力与产品能力缺口同时出现，提升价格原因的置信度。",
+              "weight": 8,
+              "observedAt": "2026-08-11"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1008-v01",
+      "changeSummary": "新增次因价格。"
+    },
+    {
+      "id": "U-1009-v01",
+      "userId": "U-1009",
+      "version": 1,
+      "createdAt": "2026-07-22T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "engagement",
+      "reasons": [
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 63,
+          "rank": 1,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 48%，价值实现出现明显断点。",
+              "weight": 19,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 16 天。",
+              "weight": 28,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 3，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 48%，模型贡献 24 分。",
+              "weight": 24,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 16 天。",
+              "weight": 16,
+              "observedAt": "2026-07-19"
+            }
+          ]
+        },
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 62,
+          "rank": 2,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "私有化报表导出",
+              "weight": 10,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "权限审批流",
+              "weight": 10,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：报价上涨后预算压力很大，报表和权限功能也不满足；我们只是了解了竞品，并没有决定迁移。",
+              "weight": 14,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 2 项功能需求未满足，同期使用量下降 48%。",
+              "weight": 14,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 2 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 28,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-07-19"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1009-v02",
+      "userId": "U-1009",
+      "version": 2,
+      "createdAt": "2026-07-31T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "feature",
+      "reasons": [
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 77,
+          "rank": 1,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "私有化报表导出",
+              "weight": 13,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "权限审批流",
+              "weight": 13,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：报价上涨后预算压力很大，报表和权限功能也不满足；我们只是了解了竞品，并没有决定迁移。",
+              "weight": 20,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 2 项功能需求未满足，同期使用量下降 48%。",
+              "weight": 14,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "产品能力与预算约束叠加",
+              "detail": "功能缺口叠加续费成本，使采购决策更难通过。",
+              "weight": 5,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 2 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 28,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：功能 × 价格",
+              "detail": "功能缺口与预算约束共同出现，支持将产品能力保留为次因。",
+              "weight": 8,
+              "observedAt": "2026-07-19"
+            }
+          ]
+        },
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 71,
+          "rank": 2,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约成本上升",
+              "detail": "续约金额上涨 29%，可能影响续费决策。",
+              "weight": 28,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“报价”，原声：报价上涨后预算压力很大，报表和权限功能也不满足；我们只是了解了竞品，并没有决定迁移。",
+              "weight": 24,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "价格与功能缺口同时出现",
+              "detail": "续费成本上升与功能需求积压共同出现，判定为复合流失风险。",
+              "weight": 7,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +29%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 29 分。",
+              "weight": 29,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：价格 × 功能",
+              "detail": "模型检测到预算压力与产品能力缺口同时出现，提升价格原因的置信度。",
+              "weight": 8,
+              "observedAt": "2026-07-19"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 68,
+          "rank": 3,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 48%，价值实现出现明显断点。",
+              "weight": 24,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 16 天。",
+              "weight": 28,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 3，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 48%，模型贡献 24 分。",
+              "weight": 24,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 16 天。",
+              "weight": 16,
+              "observedAt": "2026-07-19"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1009-v01",
+      "changeSummary": "主因由使用与价值感调整为功能与产品能力；原主因使用与价值感转为次因；功能与产品能力由次因升为主因；新增次因价格。"
+    },
+    {
+      "id": "U-1010-v01",
+      "userId": "U-1010",
+      "version": 1,
+      "createdAt": "2026-07-05T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 48,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约成本上升",
+              "detail": "续约金额上涨 18%，可能影响续费决策。",
+              "weight": 28,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“价格”，原声：预算审批没有通过，价格略高，业务团队本身对产品没有明显意见。",
+              "weight": 16,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +18%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 18 分。",
+              "weight": 18,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-07-02"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1010-v02",
+      "userId": "U-1010",
+      "version": 2,
+      "createdAt": "2026-07-14T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 63,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约成本上升",
+              "detail": "续约金额上涨 18%，可能影响续费决策。",
+              "weight": 28,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“价格”，原声：预算审批没有通过，价格略高，业务团队本身对产品没有明显意见。",
+              "weight": 24,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "价格与功能缺口同时出现",
+              "detail": "续费成本上升与功能需求积压共同出现，判定为复合流失风险。",
+              "weight": 7,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +18%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 18 分。",
+              "weight": 18,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：价格 × 功能",
+              "detail": "模型检测到预算压力与产品能力缺口同时出现，提升价格原因的置信度。",
+              "weight": 8,
+              "observedAt": "2026-07-02"
+            }
+          ]
+        },
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 33,
+          "rank": 2,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“审批”信号，原声：预算审批没有通过，价格略高，业务团队本身对产品没有明显意见。",
+              "weight": 20,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "产品能力与预算约束叠加",
+              "detail": "功能缺口叠加续费成本，使采购决策更难通过。",
+              "weight": 5,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-07-02"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：功能 × 价格",
+              "detail": "功能缺口与预算约束共同出现，支持将产品能力保留为次因。",
+              "weight": 8,
+              "observedAt": "2026-07-02"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1010-v01",
+      "changeSummary": "新增次因功能与产品能力。"
+    },
+    {
+      "id": "U-1011-v01",
+      "userId": "U-1011",
+      "version": 1,
+      "createdAt": "2026-06-19T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "feature",
+      "reasons": [
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 80,
+          "rank": 1,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "项目模板市场",
+              "weight": 10,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "客户门户",
+              "weight": 10,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "自动周报",
+              "weight": 10,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：需要的模板和门户功能都没有，工单响应也慢，团队逐步改用其他工具。",
+              "weight": 14,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 3 项功能需求未满足，同期使用量下降 64%。",
+              "weight": 14,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 3 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 42,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 69,
+          "rank": 2,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 64%，价值实现出现明显断点。",
+              "weight": 25,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 21 天。",
+              "weight": 28,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 4，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 64%，模型贡献 32 分。",
+              "weight": 32,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 21 天。",
+              "weight": 21,
+              "observedAt": "2026-06-16"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1011-v02",
+      "userId": "U-1011",
+      "version": 2,
+      "createdAt": "2026-06-28T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "feature",
+      "reasons": [
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 87,
+          "rank": 1,
+          "summary": "模型将功能缺口与使用下降关联，判断产品能力影响留存。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "项目模板市场",
+              "weight": 13,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "客户门户",
+              "weight": 13,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "自动周报",
+              "weight": 13,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：需要的模板和门户功能都没有，工单响应也慢，团队逐步改用其他工具。",
+              "weight": 20,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 3 项功能需求未满足，同期使用量下降 64%。",
+              "weight": 14,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 3 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 42,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 76,
+          "rank": 2,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 64%，价值实现出现明显断点。",
+              "weight": 32,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 21 天。",
+              "weight": 28,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 4，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 64%，模型贡献 32 分。",
+              "weight": 32,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 21 天。",
+              "weight": 21,
+              "observedAt": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "code": "service",
+          "label": "服务体验",
+          "score": 59,
+          "rank": 3,
+          "summary": "服务交互与文本意图相互支持，存在体验侧流失风险。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "求助频率偏高",
+              "detail": "流失前共产生 3 张支持工单。",
+              "weight": 18,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "ticket",
+              "title": "未闭环工单形成体验风险",
+              "detail": "流失前仍有 1 张工单未闭环。",
+              "weight": 15,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈切入服务体验",
+              "detail": "命中“响应”信号，原声：需要的模板和门户功能都没有，工单响应也慢，团队逐步改用其他工具。",
+              "weight": 22,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "support_pattern",
+              "title": "支持交互模式偏离健康客户",
+              "detail": "工单 3 张、未闭环 1 张，模型贡献 25 分。",
+              "weight": 25,
+              "observedAt": "2026-06-16"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：服务体验",
+              "detail": "客户原声包含服务响应或问题闭环相关表达。",
+              "weight": 18,
+              "observedAt": "2026-06-16"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1011-v01",
+      "changeSummary": "新增次因服务体验。"
+    },
+    {
+      "id": "U-1012-v01",
+      "userId": "U-1012",
+      "version": 1,
+      "createdAt": "2026-06-06T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.10",
+      "modelVersion": "mock-v2",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 72,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约报价显著上涨",
+              "detail": "续约金额较上一周期上涨 37%，超过价格敏感阈值 30%。",
+              "weight": 44,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“价格”，原声：价格上涨明显，功能也没有明显升级，团队已经在对比竞品并准备切换。",
+              "weight": 16,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +37%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 37 分。",
+              "weight": 37,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-06-03"
+            }
+          ]
+        },
+        {
+          "code": "competitor",
+          "label": "竞品替代",
+          "score": 68,
+          "rank": 2,
+          "summary": "替代意图可作为独立原因，也可能放大价格与功能不满。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "competitor",
+              "title": "出现竞品对比",
+              "detail": "流失沟通中 2 次提及竞品或替代方案。",
+              "weight": 32,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "明确表达替代意图",
+              "detail": "命中“竞品”信号，原声：价格上涨明显，功能也没有明显升级，团队已经在对比竞品并准备切换。",
+              "weight": 22,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "competitor_intent",
+              "title": "模型识别到替代方案讨论",
+              "detail": "流失沟通中共出现 2 次竞品信号。",
+              "weight": 44,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：替代/迁移",
+              "detail": "本地 mock 模型在访谈文本中识别到迁移意图。",
+              "weight": 20,
+              "observedAt": "2026-06-03"
+            }
+          ]
+        }
+      ],
+      "changeSummary": "首次自动归因，建立初始结论。"
+    },
+    {
+      "id": "U-1012-v02",
+      "userId": "U-1012",
+      "version": 2,
+      "createdAt": "2026-06-15T00:00:00Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 87,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约报价显著上涨",
+              "detail": "续约金额较上一周期上涨 37%，超过价格敏感阈值 30%。",
+              "weight": 44,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“价格”，原声：价格上涨明显，功能也没有明显升级，团队已经在对比竞品并准备切换。",
+              "weight": 24,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "价格与功能缺口同时出现",
+              "detail": "续费成本上升与功能需求积压共同出现，判定为复合流失风险。",
+              "weight": 7,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +37%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 37 分。",
+              "weight": 37,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：价格 × 功能",
+              "detail": "模型检测到预算压力与产品能力缺口同时出现，提升价格原因的置信度。",
+              "weight": 8,
+              "observedAt": "2026-06-03"
+            }
+          ]
+        },
+        {
+          "code": "competitor",
+          "label": "竞品替代",
+          "score": 71,
+          "rank": 2,
+          "summary": "替代意图可作为独立原因，也可能放大价格与功能不满。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "competitor",
+              "title": "出现竞品对比",
+              "detail": "流失沟通中 2 次提及竞品或替代方案。",
+              "weight": 40,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "明确表达替代意图",
+              "detail": "命中“竞品”信号，原声：价格上涨明显，功能也没有明显升级，团队已经在对比竞品并准备切换。",
+              "weight": 22,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "competitor_intent",
+              "title": "模型识别到替代方案讨论",
+              "detail": "流失沟通中共出现 2 次竞品信号。",
+              "weight": 44,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：替代/迁移",
+              "detail": "本地 mock 模型在访谈文本中识别到迁移意图。",
+              "weight": 20,
+              "observedAt": "2026-06-03"
+            }
+          ]
+        },
+        {
+          "code": "engagement",
+          "label": "使用与价值感",
+          "score": 69,
+          "rank": 3,
+          "summary": "使用频率与价值感知下降，需判断是独立原因还是其他原因的结果。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "核心使用量快速下滑",
+              "detail": "流失前使用量下降 52%，价值实现出现明显断点。",
+              "weight": 26,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "rule",
+              "kind": "activity",
+              "title": "活跃间隔持续拉长",
+              "detail": "流失前最后一次有效使用距续约节点 15 天。",
+              "weight": 27,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "rule",
+              "kind": "survey",
+              "title": "价值感知偏低",
+              "detail": "最近 NPS 为 3，低于健康阈值 6。",
+              "weight": 12,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "usage_decline",
+              "title": "使用轨迹持续走弱",
+              "detail": "流失前使用量下降 52%，模型贡献 26 分。",
+              "weight": 26,
+              "observedAt": "2026-06-03"
+            },
+            {
+              "source": "model",
+              "kind": "activity_gap",
+              "title": "活跃间隔拉长",
+              "detail": "最后有效使用距流失节点 15 天。",
+              "weight": 15,
+              "observedAt": "2026-06-03"
+            }
+          ]
+        }
+      ],
+      "basedOnVersionId": "U-1012-v01",
+      "changeSummary": "新增次因使用与价值感。"
+    },
+    {
+      "id": "U-1009-v03",
+      "userId": "U-1009",
+      "version": 3,
+      "createdAt": "2026-11-30T21:04:50Z",
+      "strategy": "manual",
+      "ruleVersion": "human-review",
+      "modelVersion": "human-review",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 71,
+          "rank": 1,
+          "summary": "运营人工复核后确认主因：价格",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约成本上升",
+              "detail": "续约金额上涨 29%，可能影响续费决策。",
+              "weight": 28,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“报价”，原声：报价上涨后预算压力很大，报表和权限功能也不满足；我们只是了解了竞品，并没有决定迁移。",
+              "weight": 24,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "价格与功能缺口同时出现",
+              "detail": "续费成本上升与功能需求积压共同出现，判定为复合流失风险。",
+              "weight": 7,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +29%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 29 分。",
+              "weight": 29,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：价格 × 功能",
+              "detail": "模型检测到预算压力与产品能力缺口同时出现，提升价格原因的置信度。",
+              "weight": 8,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "manual",
+              "kind": "review",
+              "title": "人工复核依据",
+              "detail": "结合续费沟通复核：预算压力是首要决策因素；功能缺口保留为次因，使用下降视为结果性指标。",
+              "observedAt": "2026-11-30T21:04:50Z"
+            }
+          ]
+        },
+        {
+          "code": "feature",
+          "label": "功能与产品能力",
+          "score": 77,
+          "rank": 2,
+          "summary": "运营人工复核后保留为次因：功能与产品能力",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "私有化报表导出",
+              "weight": 13,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feature_request",
+              "title": "关键功能需求未满足",
+              "detail": "权限审批流",
+              "weight": 13,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "反馈指向产品能力缺口",
+              "detail": "命中“功能”信号，原声：报价上涨后预算压力很大，报表和权限功能也不满足；我们只是了解了竞品，并没有决定迁移。",
+              "weight": 20,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "usage",
+              "title": "需求积压伴随使用下降",
+              "detail": "累计 2 项功能需求未满足，同期使用量下降 48%。",
+              "weight": 14,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "rule",
+              "kind": "cross_signal",
+              "title": "产品能力与预算约束叠加",
+              "detail": "功能缺口叠加续费成本，使采购决策更难通过。",
+              "weight": 5,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "feature_gap",
+              "title": "模型提取到 2 项能力缺口",
+              "detail": "功能请求聚类指向产品能力与客户工作流不匹配。",
+              "weight": 28,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：功能缺口",
+              "detail": "访谈文本与功能请求形成一致的产品能力信号。",
+              "weight": 18,
+              "observedAt": "2026-07-19"
+            },
+            {
+              "source": "model",
+              "kind": "co_occurrence",
+              "title": "复合信号：功能 × 价格",
+              "detail": "功能缺口与预算约束共同出现，支持将产品能力保留为次因。",
+              "weight": 8,
+              "observedAt": "2026-07-19"
+            }
+          ]
+        }
+      ],
+      "note": "结合续费沟通复核：预算压力是首要决策因素；功能缺口保留为次因，使用下降视为结果性指标。",
+      "actor": "运营 贺青",
+      "basedOnVersionId": "U-1009-v02",
+      "changeSummary": "人工复核：主因由功能与产品能力调整为价格；原主因功能与产品能力转为次因；价格由次因升为主因；移除次因使用与价值感。"
+    },
+    {
+      "id": "U-1003-v02",
+      "userId": "U-1003",
+      "version": 2,
+      "createdAt": "2026-11-30T21:05:54Z",
+      "strategy": "hybrid",
+      "ruleVersion": "rules-2026.11",
+      "modelVersion": "mock-v3",
+      "primaryReason": "price",
+      "reasons": [
+        {
+          "code": "price",
+          "label": "价格",
+          "score": 80,
+          "rank": 1,
+          "summary": "本地模型判断价格阻力较强，需结合客户预算与价值感知复核。",
+          "evidence": [
+            {
+              "source": "rule",
+              "kind": "billing",
+              "title": "续约报价显著上涨",
+              "detail": "续约金额较上一周期上涨 46%，超过价格敏感阈值 30%。",
+              "weight": 44,
+              "observedAt": "2026-10-22"
+            },
+            {
+              "source": "rule",
+              "kind": "feedback",
+              "title": "客户反馈中出现价格信号",
+              "detail": "流失访谈提到“报价”，原声：今年报价涨幅超出预算，虽然产品还可以，但财务没有批准续费。",
+              "weight": 24,
+              "observedAt": "2026-10-22"
+            },
+            {
+              "source": "model",
+              "kind": "billing_anomaly",
+              "title": "模型识别到续约金额变化 +46%",
+              "detail": "金额变化是价格流失的基础特征，模型贡献 46 分。",
+              "weight": 46,
+              "observedAt": "2026-10-22"
+            },
+            {
+              "source": "model",
+              "kind": "text_intent",
+              "title": "文本意图：价格敏感",
+              "detail": "本地 mock 模型从流失访谈中提取到价格敏感意图。",
+              "weight": 20,
+              "observedAt": "2026-10-22"
+            }
+          ]
+        }
+      ],
+      "actor": "测试",
+      "basedOnVersionId": "U-1003-v01",
+      "changeSummary": "归因引擎更新，结论与上一版本一致，保留新版本用于审计。"
+    }
+  ]
+}

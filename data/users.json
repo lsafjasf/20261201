@@ -1,0 +1,279 @@
+{
+  "users": [
+    {
+      "id": "U-1001",
+      "name": "陈曦",
+      "company": "云帆科技",
+      "plan": "Enterprise",
+      "mrr": 12800,
+      "churnDate": "2026-11-06",
+      "tenureMonths": 22,
+      "owner": "周然",
+      "signals": {
+        "billingIncreasePct": 38,
+        "usageDropPct": 62,
+        "supportTickets": 2,
+        "unresolvedTickets": 0,
+        "featureRequests": [
+          "开放 API 批量导出",
+          "缺少多级审批工作流"
+        ],
+        "competitorMentions": 1,
+        "nps": 4,
+        "lastActiveDays": 18,
+        "feedback": "续费报价上涨太多，预算很难通过；另外 API 和审批功能一直没补齐，团队只能减少使用。"
+      }
+    },
+    {
+      "id": "U-1002",
+      "name": "梁宇",
+      "company": "星河制造",
+      "plan": "Pro",
+      "mrr": 6200,
+      "churnDate": "2026-11-14",
+      "tenureMonths": 11,
+      "owner": "宋妍",
+      "signals": {
+        "billingIncreasePct": 8,
+        "usageDropPct": 71,
+        "supportTickets": 4,
+        "unresolvedTickets": 2,
+        "featureRequests": [],
+        "competitorMentions": 0,
+        "nps": 3,
+        "lastActiveDays": 28,
+        "feedback": "工单响应太慢，两个问题拖了三周；系统没人再用，团队已经切回表格。"
+      }
+    },
+    {
+      "id": "U-1003",
+      "name": "杜晴",
+      "company": "青禾零售",
+      "plan": "Growth",
+      "mrr": 3400,
+      "churnDate": "2026-10-22",
+      "tenureMonths": 8,
+      "owner": "周然",
+      "signals": {
+        "billingIncreasePct": 46,
+        "usageDropPct": 25,
+        "supportTickets": 1,
+        "unresolvedTickets": 0,
+        "featureRequests": [],
+        "competitorMentions": 0,
+        "nps": 5,
+        "lastActiveDays": 6,
+        "feedback": "今年报价涨幅超出预算，虽然产品还可以，但财务没有批准续费。"
+      }
+    },
+    {
+      "id": "U-1004",
+      "name": "罗森",
+      "company": "极光医疗",
+      "plan": "Enterprise",
+      "mrr": 15800,
+      "churnDate": "2026-10-09",
+      "tenureMonths": 17,
+      "owner": "贺青",
+      "signals": {
+        "billingIncreasePct": 12,
+        "usageDropPct": 44,
+        "supportTickets": 2,
+        "unresolvedTickets": 1,
+        "featureRequests": [
+          "FHIR 标准集成",
+          "审计日志导出",
+          "临床数据审批流"
+        ],
+        "competitorMentions": 2,
+        "nps": 4,
+        "lastActiveDays": 12,
+        "feedback": "核心功能缺口太多，FHIR 集成和审计导出都做不了；已经在和竞品对标切换方案。"
+      }
+    },
+    {
+      "id": "U-1005",
+      "name": "江野",
+      "company": "北坡物流",
+      "plan": "Pro",
+      "mrr": 7600,
+      "churnDate": "2026-09-18",
+      "tenureMonths": 14,
+      "owner": "宋妍",
+      "signals": {
+        "billingIncreasePct": 0,
+        "usageDropPct": 83,
+        "supportTickets": 2,
+        "unresolvedTickets": 1,
+        "featureRequests": [
+          "运输轨迹异常提醒",
+          "批量对账"
+        ],
+        "competitorMentions": 1,
+        "nps": 2,
+        "lastActiveDays": 34,
+        "feedback": "系统使用率一直很低，价值感不强，团队正在评估切换到更轻量的竞品。"
+      }
+    },
+    {
+      "id": "U-1006",
+      "name": "苏禾",
+      "company": "海棠教育",
+      "plan": "Growth",
+      "mrr": 2900,
+      "churnDate": "2026-09-05",
+      "tenureMonths": 6,
+      "owner": "贺青",
+      "signals": {
+        "billingIncreasePct": 22,
+        "usageDropPct": 38,
+        "supportTickets": 3,
+        "unresolvedTickets": 0,
+        "featureRequests": [
+          "课程数据自动导出"
+        ],
+        "competitorMentions": 0,
+        "nps": 6,
+        "lastActiveDays": 12,
+        "feedback": "续费价格有压力，课程数据导出功能也要手工处理，整体效率没有达到预期。"
+      }
+    },
+    {
+      "id": "U-1007",
+      "name": "韩川",
+      "company": "云岭能源",
+      "plan": "Enterprise",
+      "mrr": 21000,
+      "churnDate": "2026-08-27",
+      "tenureMonths": 29,
+      "owner": "周然",
+      "signals": {
+        "billingIncreasePct": 5,
+        "usageDropPct": 20,
+        "supportTickets": 6,
+        "unresolvedTickets": 3,
+        "featureRequests": [
+          "自定义告警规则"
+        ],
+        "competitorMentions": 0,
+        "nps": 2,
+        "lastActiveDays": 9,
+        "feedback": "工单响应和升级机制都很差，三个关键问题一直没有闭环，管理层对支持团队失去信心。"
+      }
+    },
+    {
+      "id": "U-1008",
+      "name": "叶岚",
+      "company": "森汐传媒",
+      "plan": "Starter",
+      "mrr": 1200,
+      "churnDate": "2026-08-11",
+      "tenureMonths": 4,
+      "owner": "宋妍",
+      "signals": {
+        "billingIncreasePct": 0,
+        "usageDropPct": 55,
+        "supportTickets": 0,
+        "unresolvedTickets": 0,
+        "featureRequests": [],
+        "competitorMentions": 0,
+        "nps": 5,
+        "lastActiveDays": 31,
+        "feedback": "项目预算收紧，团队这几个月没有继续使用，暂时不再续费。"
+      }
+    },
+    {
+      "id": "U-1009",
+      "name": "魏宁",
+      "company": "辰星金融",
+      "plan": "Enterprise",
+      "mrr": 18600,
+      "churnDate": "2026-07-19",
+      "tenureMonths": 20,
+      "owner": "贺青",
+      "signals": {
+        "billingIncreasePct": 29,
+        "usageDropPct": 48,
+        "supportTickets": 2,
+        "unresolvedTickets": 1,
+        "featureRequests": [
+          "私有化报表导出",
+          "权限审批流"
+        ],
+        "competitorMentions": 1,
+        "nps": 3,
+        "lastActiveDays": 16,
+        "feedback": "报价上涨后预算压力很大，报表和权限功能也不满足；我们只是了解了竞品，并没有决定迁移。"
+      }
+    },
+    {
+      "id": "U-1010",
+      "name": "周桐",
+      "company": "远舟文旅",
+      "plan": "Pro",
+      "mrr": 5200,
+      "churnDate": "2026-07-02",
+      "tenureMonths": 10,
+      "owner": "周然",
+      "signals": {
+        "billingIncreasePct": 18,
+        "usageDropPct": 16,
+        "supportTickets": 1,
+        "unresolvedTickets": 0,
+        "featureRequests": [],
+        "competitorMentions": 0,
+        "nps": 7,
+        "lastActiveDays": 5,
+        "feedback": "预算审批没有通过，价格略高，业务团队本身对产品没有明显意见。"
+      }
+    },
+    {
+      "id": "U-1011",
+      "name": "唐可",
+      "company": "知行咨询",
+      "plan": "Growth",
+      "mrr": 3600,
+      "churnDate": "2026-06-16",
+      "tenureMonths": 7,
+      "owner": "宋妍",
+      "signals": {
+        "billingIncreasePct": 9,
+        "usageDropPct": 64,
+        "supportTickets": 3,
+        "unresolvedTickets": 1,
+        "featureRequests": [
+          "项目模板市场",
+          "客户门户",
+          "自动周报"
+        ],
+        "competitorMentions": 0,
+        "nps": 4,
+        "lastActiveDays": 21,
+        "feedback": "需要的模板和门户功能都没有，工单响应也慢，团队逐步改用其他工具。"
+      }
+    },
+    {
+      "id": "U-1012",
+      "name": "沈星",
+      "company": "鹿鸣电商",
+      "plan": "Pro",
+      "mrr": 8800,
+      "churnDate": "2026-06-03",
+      "tenureMonths": 13,
+      "owner": "贺青",
+      "signals": {
+        "billingIncreasePct": 37,
+        "usageDropPct": 52,
+        "supportTickets": 1,
+        "unresolvedTickets": 0,
+        "featureRequests": [
+          "多店铺库存同步"
+        ],
+        "competitorMentions": 2,
+        "nps": 3,
+        "lastActiveDays": 15,
+        "feedback": "价格上涨明显，功能也没有明显升级，团队已经在对比竞品并准备切换。"
+      }
+    }
+  ]
+}

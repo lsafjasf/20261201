@@ -1,0 +1,7 @@
+# 运行时生成的数据文件
+/data/
+*.json.tmp
+
+# 编译产物
+/freshness
+*.exe

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识条目新鲜度</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>知识条目新鲜度看板</h1>
+      <p class="subtitle">综合引用次数 · 来源版本 · 下次复核日，人工确认优先于自动判断</p>
+    </div>
+    <div class="clock">
+      <label for="clockInput">模拟当前时间</label>
+      <input type="datetime-local" id="clockInput" />
+      <button id="resetClock" class="btn ghost">恢复真实时间</button>
+    </div>
+  </header>
+
+  <section class="summary" id="summary"></section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="entries">条目</button>
+    <button class="tab" data-tab="sources">来源文件</button>
+    <button class="tab" data-tab="audit">状态变化日志</button>
+    <button class="tab" data-tab="rules">规则（本地 mock）</button>
+  </nav>
+
+  <main>
+    <section id="tab-entries" class="tab-panel active">
+      <div class="toolbar">
+        <div class="filters" id="filters"></div>
+        <button class="btn" id="newEntryBtn">+ 新建条目</button>
+      </div>
+      <div class="grid" id="entryGrid"></div>
+    </section>
+
+    <section id="tab-sources" class="tab-panel">
+      <div class="grid" id="sourceGrid"></div>
+    </section>
+
+    <section id="tab-audit" class="tab-panel">
+      <div class="toolbar">
+        <select id="auditFilter"></select>
+      </div>
+      <table class="audit-table">
+        <thead>
+          <tr><th>时间</th><th>条目</th><th>动作</th><th>变化</th><th>触发</th><th>说明</th><th>操作人</th></tr>
+        </thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-rules" class="tab-panel">
+      <pre id="rulesView" class="rules-view"></pre>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

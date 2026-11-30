@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ 增量聚类</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>FAQ 增量聚类</h1>
+    <div id="meta" class="meta"></div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>导入问题</h2>
+      <p class="hint">粘贴 JSON 数组，如 <code>[{"id":"q1","text":"如何重置密码？"}]</code>。id 可省略（按文本哈希去重）。文本含 <code>__FAIL__</code> 可模拟模型故障。</p>
+      <textarea id="import-input" rows="6" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="import-btn">导入</button>
+        <button id="sample-btn" type="button">填入示例</button>
+      </div>
+      <div id="import-result" class="result"></div>
+    </section>
+
+    <section class="panel">
+      <div class="row space-between">
+        <h2>主题分组</h2>
+        <button id="merge-btn" disabled>合并选中分组</button>
+      </div>
+      <div id="groups"></div>
+    </section>
+
+    <section class="panel">
+      <h2>分组历史</h2>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

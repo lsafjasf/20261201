@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Citation Desk · 引用核查工作台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5m0 3v.1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 0-1.5 4.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="/" aria-label="Citation Desk 首页">
+        <span class="brand-mark">C<span>D</span></span>
+        <span class="brand-copy"><strong>Citation Desk</strong><small>引用核查工作台</small></span>
+      </a>
+      <nav class="rail-nav" aria-label="工作区导航">
+        <button class="rail-link is-active" data-scroll="top">
+          <span class="rail-index">01</span><span>核查台</span>
+        </button>
+        <button class="rail-link" data-scroll="sources">
+          <span class="rail-index">02</span><span>来源库</span><span class="rail-count" id="source-count">0</span>
+        </button>
+        <button class="rail-link" data-scroll="activity">
+          <span class="rail-index">03</span><span>修订记录</span>
+        </button>
+      </nav>
+      <div class="rail-report">
+        <span class="mini-label">当前报告</span>
+        <strong id="rail-title">加载中</strong>
+        <div class="rail-progress"><span id="rail-progress-bar"></span></div>
+        <div class="rail-progress-copy"><span>核查进度</span><b id="rail-progress">—</b></div>
+      </div>
+      <div class="rail-bottom">
+        <div class="model-status">
+          <span class="pulse"></span>
+          <div><strong id="model-name">本地模型</strong><small id="model-version">mock</small></div>
+        </div>
+        <button class="text-button" id="reset-button">重置演示数据</button>
+      </div>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar">
+        <div class="breadcrumb"><span>工作台</span><i>/</i><b>报告引用核查</b></div>
+        <div class="topbar-actions">
+          <span class="sync-state"><span class="sync-dot"></span>JSON 已同步</span>
+          <button class="button button-dark" id="verify-button">
+            <svg><use href="#i-refresh"/></svg>重新核查
+          </button>
+        </div>
+      </header>
+
+      <div class="page">
+        <section class="hero">
+          <div>
+            <div class="eyebrow"><span>REPORT INTEGRITY</span><i></i><span id="issue-label">ISSUE 07</span></div>
+            <h1 id="report-title">正在打开核查工作台</h1>
+            <p class="hero-subtitle" id="report-subtitle">逐条对齐主张、原文与来源版本。</p>
+          </div>
+          <div class="hero-meta">
+            <div><span>编辑</span><strong id="report-author">—</strong></div>
+            <div><span>发布</span><strong id="report-date">—</strong></div>
+            <div><span>最近核查</span><strong id="checked-at">—</strong></div>
+          </div>
+        </section>
+
+        <section class="stat-strip" aria-label="核查概况">
+          <button class="stat-card stat-total is-active" data-filter="all">
+            <span class="stat-label">主张总数</span>
+            <strong id="stat-total">—</strong>
+            <small>全部条目</small>
+          </button>
+          <button class="stat-card stat-corroborated" data-filter="corroborated">
+            <span class="stat-label"><i class="dot dot-green"></i>多源互证</span>
+            <strong id="stat-corroborated">—</strong>
+            <small>独立来源 ≥ 2</small>
+          </button>
+          <button class="stat-card stat-single" data-filter="single_source">
+            <span class="stat-label"><i class="dot dot-blue"></i>单一来源</span>
+            <strong id="stat-single">—</strong>
+            <small>建议补充来源</small>
+          </button>
+          <button class="stat-card stat-conflict" data-filter="conflict">
+            <span class="stat-label"><i class="dot dot-red"></i>事实冲突</span>
+            <strong id="stat-conflict">—</strong>
+            <small>数值或表述不一致</small>
+          </button>
+          <button class="stat-card stat-review" data-filter="review">
+            <span class="stat-label"><i class="dot dot-amber"></i>待复核</span>
+            <strong id="stat-review">—</strong>
+            <small id="review-detail">失效 / 更新 / 重复</small>
+          </button>
+        </section>
+
+        <div class="view-bar">
+          <div class="view-title"><span class="view-kicker">MANUSCRIPT</span><h2>报告正文</h2></div>
+          <div class="filters" role="group" aria-label="筛选核查结果">
+            <button class="filter is-active" data-filter="all">全部 <span id="filter-all-count">0</span></button>
+            <button class="filter" data-filter="corroborated">多源互证</button>
+            <button class="filter" data-filter="single_source">单一来源</button>
+            <button class="filter" data-filter="conflict">事实冲突</button>
+            <button class="filter" data-filter="review">待复核</button>
+          </div>
+          <button class="legend-button" id="legend-button" title="查看状态说明">
+            <span class="legend-dots"><i class="dot dot-green"></i><i class="dot dot-blue"></i><i class="dot dot-red"></i></span>
+            状态说明
+          </button>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="document-panel" aria-label="报告正文">
+            <article class="paper">
+              <div class="paper-head">
+                <span>RESEARCH NOTE / <b id="paper-issue">07</b></span>
+                <span>内部核查稿</span>
+              </div>
+              <div class="claim-list" id="claim-list">
+                <div class="loading-block"><span></span><span></span><span></span></div>
+              </div>
+              <section class="manual-section" id="manual-section" hidden>
+                <div class="section-rule"><span>附注</span><i></i><small>MANUAL REVIEW</small></div>
+                <div id="manual-list"></div>
+              </section>
+              <footer class="paper-footer">
+                <span>Citation Desk · 证据链自动核查</span>
+                <span id="paper-footer-time">—</span>
+              </footer>
+            </article>
+          </section>
+
+          <aside class="inspector" id="inspector" aria-live="polite">
+            <div class="inspector-empty" id="inspector-empty">
+              <span class="inspector-orbit"><svg><use href="#i-book"/></svg></span>
+              <div class="mini-label">REVIEW PANEL</div>
+              <h3>选择一条主张</h3>
+              <p>查看模型逐条对齐的原文证据、引用状态和修订动作。</p>
+              <div class="empty-queue">
+                <span>优先处理</span>
+                <div id="empty-priority"></div>
+              </div>
+            </div>
+            <div class="inspector-content" id="inspector-content" hidden></div>
+          </aside>
+        </div>
+
+        <section class="library" id="sources">
+          <div class="section-heading">
+            <div><span class="view-kicker">SOURCE LIBRARY</span><h2>来源清单</h2></div>
+            <div class="library-note"><svg><use href="#i-link"/></svg><span>同源记录已合并展示，编号与正文引用一致</span></div>
+          </div>
+          <div class="source-list" id="source-list"></div>
+        </section>
+
+        <section class="activity-section" id="activity">
+          <div class="section-heading">
+            <div><span class="view-kicker">AUDIT LOG</span><h2>修订记录</h2></div>
+            <span class="section-caption">所有变更自动写入 data/report.json</span>
+          </div>
+          <div class="activity-list" id="activity-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div><span class="view-kicker" id="modal-kicker">FIX CITATION</span><h2 id="modal-title">修复引用</h2></div>
+        <button class="icon-button" id="modal-close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

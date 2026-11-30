@@ -1,0 +1,381 @@
+{
+  "report": {
+    "id": "rpt-energy-07",
+    "title": "全球能源与气候技术观察",
+    "subtitle": "第 07 期 · 数据核查版",
+    "author": "远见研究组",
+    "published_at": "2026-11-28",
+    "updated_at": "2026-11-30T09:30:00Z",
+    "issue": "07"
+  },
+  "sources": [
+    {
+      "id": "src-iea-ev",
+      "group_key": "iea-global-ev-outlook",
+      "title": "Global EV Outlook 2025",
+      "publisher": "IEA",
+      "url": "https://www.iea.org/reports/global-ev-outlook-2025",
+      "published_at": "2025-05-14",
+      "retrieved_at": "2026-11-20T08:10:00Z",
+      "updated_at": "2026-11-20T08:10:00Z",
+      "version": "2025.11",
+      "content": [
+        "《全球电动汽车展望 2025》显示，2025 年全球电动汽车销量突破 1,700 万辆，同比增长约 25%。中国仍是最大单一市场。",
+        "报告预计，到 2030 年全球电动汽车保有量将达到 2.5 亿辆。"
+      ]
+    },
+    {
+      "id": "src-reuters-ev",
+      "group_key": "reuters-global-ev-sales",
+      "title": "Global EV sales pass 17 million in 2025",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/business/autos-transportation/global-ev-sales-2025",
+      "published_at": "2026-01-12",
+      "retrieved_at": "2026-11-21T03:40:00Z",
+      "updated_at": "2026-11-21T03:40:00Z",
+      "version": "2026.01",
+      "content": [
+        "路透根据各国车辆注册数据测算，2025 年全球电动汽车销量超过 1,700 万辆，同比增幅约为 25%。",
+        "欧洲市场在下半年恢复增长，美国市场增速则有所放缓。"
+      ]
+    },
+    {
+      "id": "src-bnef-battery",
+      "group_key": "bnef-battery-price-survey",
+      "title": "Lithium-Ion Battery Price Survey 2025",
+      "publisher": "BloombergNEF",
+      "url": "https://about.bnef.com/lithium-ion-battery-price-survey-2025",
+      "published_at": "2025-12-09",
+      "retrieved_at": "2026-11-19T11:25:00Z",
+      "updated_at": "2026-11-19T11:25:00Z",
+      "version": "2025.12",
+      "content": [
+        "2025 年锂离子电池组平均价格降至每千瓦时 108 美元，较 2024 年下降 8%。",
+        "价格下降主要来自电芯制造效率提升和碳酸锂价格回落。"
+      ]
+    },
+    {
+      "id": "src-bnef-archive",
+      "group_key": "bnef-battery-price-survey",
+      "title": "Battery Price Survey · 数据快照",
+      "publisher": "BloombergNEF",
+      "url": "https://about.bnef.com/lithium-ion-battery-price-survey-2025",
+      "published_at": "2025-12-09",
+      "retrieved_at": "2026-10-02T07:30:00Z",
+      "updated_at": "2026-10-02T07:30:00Z",
+      "version": "2025.12",
+      "content": [
+        "2025 年锂离子电池组平均价格降至每千瓦时 108 美元，较 2024 年下降 8%。"
+      ]
+    },
+    {
+      "id": "src-gwec-offshore",
+      "group_key": "gwec-offshore-wind-2025",
+      "title": "Global Offshore Wind Report 2026",
+      "publisher": "GWEC",
+      "url": "https://gwec.net/global-offshore-wind-report-2026",
+      "published_at": "2026-03-18",
+      "retrieved_at": "2026-11-22T06:15:00Z",
+      "updated_at": "2026-11-22T06:15:00Z",
+      "version": "2026.03",
+      "content": [
+        "全球风能理事会统计，2025 年全球海上风电新增装机为 6.9 GW，较上一年下降 12%。",
+        "截至 2025 年底，全球海上风电累计装机达到 86 GW。"
+      ]
+    },
+    {
+      "id": "src-windeurope-offshore",
+      "group_key": "windeurope-offshore-2025",
+      "title": "Offshore Wind in Europe: Key Trends 2025",
+      "publisher": "WindEurope",
+      "url": "https://windeurope.org/intelligence-platform/product/offshore-wind-2025",
+      "published_at": "2026-02-06",
+      "retrieved_at": "2026-11-22T06:20:00Z",
+      "updated_at": "2026-11-22T06:20:00Z",
+      "version": "2026.02",
+      "content": [
+        "2025 年全球海上风电新增装机达到 8.0 GW，其中欧洲贡献 3.1 GW。",
+        "项目并网节奏在下半年明显加快。"
+      ]
+    },
+    {
+      "id": "src-qingtao",
+      "group_key": "qingtao-solid-state-2026",
+      "title": "清陶能源 2026 技术日纪要",
+      "publisher": "清陶能源",
+      "url": "https://www.qingtao.net/news/technology-day-2026",
+      "published_at": "2026-08-22",
+      "retrieved_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "version": "2026.08",
+      "content": [
+        "清陶能源在 2026 技术日披露，其硫化物固态电芯能量密度达到 500 Wh/kg，计划于 2027 年进入量产验证。",
+        "公司同时展示了循环寿命测试数据。"
+      ]
+    },
+    {
+      "id": "src-irena-renewables",
+      "group_key": "irena-renewable-capacity-2030",
+      "title": "Renewable Capacity Statistics 2026",
+      "publisher": "IRENA",
+      "url": "https://www.irena.org/publications/2026/renewable-capacity-statistics",
+      "published_at": "2026-03-26",
+      "retrieved_at": "2026-11-17T14:30:00Z",
+      "updated_at": "2026-11-17T14:30:00Z",
+      "version": "2026.03",
+      "content": [
+        "按照现行政策情景，2030 年全球可再生能源装机将达到 2022 年的 2.7 倍。",
+        "若要在 2030 年前实现三倍目标，仍需进一步扩大投资。"
+      ]
+    },
+    {
+      "id": "src-iea-pvps",
+      "group_key": "iea-pvps-snapshot-2026",
+      "title": "Snapshot of Global PV Markets 2026",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/snapshot-of-global-pv-markets-2026",
+      "published_at": "2026-04-21",
+      "retrieved_at": "2026-11-23T05:45:00Z",
+      "updated_at": "2026-11-23T05:45:00Z",
+      "version": "2026.04",
+      "content": [
+        "2025 年全球光伏新增装机约 600 GW，累计装机突破 3 TW。",
+        "全球光伏新增装机连续第三年创下纪录。"
+      ]
+    },
+    {
+      "id": "src-ember-solar",
+      "group_key": "ember-global-solar-2025",
+      "title": "Global Electricity Review 2026",
+      "publisher": "Ember",
+      "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026",
+      "published_at": "2026-04-15",
+      "retrieved_at": "2026-11-23T06:00:00Z",
+      "updated_at": "2026-11-23T06:00:00Z",
+      "version": "2026.04",
+      "content": [
+        "Ember 汇总各国并网数据估计，2025 年全球光伏新增装机约 600 GW，同比增长 18%。",
+        "太阳能连续第二年成为全球新增发电装机最大的来源。"
+      ]
+    },
+    {
+      "id": "src-hydrogen-council",
+      "group_key": "hydrogen-council-q3-investment",
+      "title": "Hydrogen Investment Monitor Q3 2025",
+      "publisher": "Hydrogen Council",
+      "url": "https://hydrogencouncil.com/en/hydrogen-investment-monitor-q3-2025",
+      "published_at": "2025-10-28",
+      "retrieved_at": "2026-11-24T10:10:00Z",
+      "updated_at": "2026-11-24T10:10:00Z",
+      "version": "2025.10",
+      "content": [
+        "2025 年第三季度全球氢能项目投资环比增长 34%，清洁氢项目占比过半。",
+        "其中电解槽制造环节获得的新增投资最多。"
+      ]
+    },
+    {
+      "id": "src-world-bank-carbon",
+      "group_key": "world-bank-state-trends-carbon-pricing",
+      "title": "State and Trends of Carbon Pricing 2026",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing-2026",
+      "published_at": "2026-05-27",
+      "retrieved_at": "2026-11-25T12:00:00Z",
+      "updated_at": "2026-11-25T12:00:00Z",
+      "version": "2026.01",
+      "previous_version": "2025.11",
+      "update_summary": "2025 年全球碳市场收入由初值修订为 1,020 亿美元。",
+      "content": [
+        "世界银行《碳定价现状与趋势 2026》将 2025 年全球碳市场收入修订为 1,020 亿美元，较初值上调 2%。",
+        "碳税和排放交易体系覆盖的全球排放份额继续上升。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-ev",
+      "section": "01",
+      "section_name": "执行摘要",
+      "order": 1,
+      "text": "2025 年全球电动汽车销量首次突破 1,700 万辆，同比增长约 25%{{cit-ev-iea}}{{cit-ev-reuters}}。",
+      "citations": [
+        {
+          "id": "cit-ev-iea",
+          "source_id": "src-iea-ev",
+          "source_version": "2025.11",
+          "created_at": "2026-11-28T02:10:00Z"
+        },
+        {
+          "id": "cit-ev-reuters",
+          "source_id": "src-reuters-ev",
+          "source_version": "2026.01",
+          "created_at": "2026-11-28T02:12:00Z"
+        }
+      ]
+    },
+    {
+      "id": "claim-battery-price",
+      "section": "02",
+      "section_name": "电动交通",
+      "order": 2,
+      "text": "锂离子电池组平均价格在 2025 年降至每千瓦时 108 美元，较上一年下降约 8%{{cit-bat-bnef}}{{cit-bat-archive}}。",
+      "citations": [
+        {
+          "id": "cit-bat-bnef",
+          "source_id": "src-bnef-battery",
+          "source_version": "2025.12",
+          "created_at": "2026-11-28T02:20:00Z"
+        },
+        {
+          "id": "cit-bat-archive",
+          "source_id": "src-bnef-archive",
+          "source_version": "2025.12",
+          "created_at": "2026-11-28T02:21:00Z"
+        }
+      ]
+    },
+    {
+      "id": "claim-solid-state",
+      "section": "02",
+      "section_name": "电动交通",
+      "order": 3,
+      "text": "清陶能源已将硫化物固态电芯能量密度提升至 500 Wh/kg，并计划于 2027 年进入量产验证{{cit-ssb}}。",
+      "citations": [
+        {
+          "id": "cit-ssb",
+          "source_id": "src-qingtao",
+          "source_version": "2026.08",
+          "created_at": "2026-11-28T02:26:00Z"
+        }
+      ]
+    },
+    {
+      "id": "claim-solar",
+      "section": "03",
+      "section_name": "电力系统",
+      "order": 4,
+      "text": "2025 年全球光伏新增装机约 600 GW，同比增长 18%{{cit-solar-pvps}}{{cit-solar-ember}}。",
+      "citations": [
+        {
+          "id": "cit-solar-pvps",
+          "source_id": "src-iea-pvps",
+          "source_version": "2026.04",
+          "created_at": "2026-11-28T02:34:00Z"
+        },
+        {
+          "id": "cit-solar-ember",
+          "source_id": "src-ember-solar",
+          "source_version": "2026.04",
+          "created_at": "2026-11-28T02:35:00Z"
+        }
+      ]
+    },
+    {
+      "id": "claim-offshore-wind",
+      "section": "03",
+      "section_name": "电力系统",
+      "order": 5,
+      "text": "2025 年全球海上风电新增装机达到 8.0 GW，下半年项目并网节奏明显加快{{cit-wind-gwec}}{{cit-wind-europe}}。",
+      "citations": [
+        {
+          "id": "cit-wind-gwec",
+          "source_id": "src-gwec-offshore",
+          "source_version": "2026.03",
+          "created_at": "2026-11-28T02:41:00Z"
+        },
+        {
+          "id": "cit-wind-europe",
+          "source_id": "src-windeurope-offshore",
+          "source_version": "2026.02",
+          "created_at": "2026-11-28T02:42:00Z"
+        }
+      ]
+    },
+    {
+      "id": "claim-renewables",
+      "section": "03",
+      "section_name": "电力系统",
+      "order": 6,
+      "text": "按照现行政策情景，2030 年全球可再生能源装机将达到 2022 年的 2.7 倍{{cit-renew-irena}}。",
+      "citations": [
+        {
+          "id": "cit-renew-irena",
+          "source_id": "src-irena-renewables",
+          "source_version": "2026.03",
+          "created_at": "2026-11-28T02:48:00Z"
+        }
+      ]
+    },
+    {
+      "id": "claim-hydrogen",
+      "section": "04",
+      "section_name": "新兴技术",
+      "order": 7,
+      "text": "2025 年第三季度全球氢能项目投资环比增长 34%，清洁氢项目占比过半{{cit-hydrogen}}。",
+      "citations": [
+        {
+          "id": "cit-hydrogen",
+          "source_id": "src-hydrogen-missing",
+          "source_version": "2025.10",
+          "original": "[9]",
+          "created_at": "2026-11-28T02:54:00Z"
+        }
+      ],
+      "note": "原有引用只保留了编号，来源链接在排版过程中缺失。"
+    },
+    {
+      "id": "claim-carbon-market",
+      "section": "04",
+      "section_name": "新兴技术",
+      "order": 8,
+      "text": "2025 年全球碳市场收入达到 1,000 亿美元，较初值小幅上调{{cit-carbon-wb}}。",
+      "citations": [
+        {
+          "id": "cit-carbon-wb",
+          "source_id": "src-world-bank-carbon",
+          "source_version": "2025.11",
+          "created_at": "2026-11-28T03:02:00Z"
+        }
+      ],
+      "note": "引用建立时使用的是 2025.11 版数据。"
+    }
+  ],
+  "manual_entries": [
+    {
+      "id": "manual-provincial-note",
+      "section": "04",
+      "section_name": "新兴技术",
+      "anchor_after": "claim-carbon-market",
+      "raw": "[12] 某省工信厅内部座谈，2026-07-12（原始引用缺失链接）",
+      "reason": "引用格式无法解析：只有编号和访谈时间，缺少可定位的 URL 或来源记录。",
+      "note": "",
+      "resolved": false
+    }
+  ],
+  "activity": [
+    {
+      "id": "act-01",
+      "kind": "source_updated",
+      "message": "World Bank 来源更新至 2026.01 版，2025 年碳市场收入数据被修订。",
+      "at": "2026-11-25T12:00:00Z"
+    },
+    {
+      "id": "act-02",
+      "kind": "duplicate_found",
+      "message": "BloombergNEF 电池价格调查存在 1 条重复快照，已按来源组合并。",
+      "at": "2026-11-24T09:18:00Z"
+    },
+    {
+      "id": "act-03",
+      "kind": "manual",
+      "message": "1 条附注引用无法解析，原文已保留并转人工处理。",
+      "at": "2026-11-28T03:08:00Z"
+    },
+    {
+      "id": "act-04",
+      "kind": "verified",
+      "message": "完成第 07 期报告首轮引用对齐。",
+      "at": "2026-11-30T09:30:00Z"
+    }
+  ]
+}

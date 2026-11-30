@@ -1,0 +1,6 @@
+# 运行期 JSON 数据与锁文件
+/data/
+
+# 本地构建产物
+/resume-server
+*.tmp

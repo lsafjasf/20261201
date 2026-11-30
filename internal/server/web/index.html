@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简历审核 · 版本化与并发确认</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>简历审核台</h1>
+    <div class="toolbar">
+      <label>当前审核人
+        <select id="reviewer">
+          <option value="reviewer-a">审核人 A</option>
+          <option value="reviewer-b">审核人 B</option>
+        </select>
+      </label>
+      <button id="refreshBtn" type="button">刷新</button>
+      <span id="pollHint" class="hint">每 5 秒自动同步</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>候选人</h2>
+        <details>
+          <summary>上传新简历（新建或加版本）</summary>
+          <div class="upload-form">
+            <input id="candidateId" type="hidden">
+            <label>来源标识 <input id="source" placeholder="例如 email-2026-12.txt"></label>
+            <label>简历内容（JSON 或 “字段: 值” 文本）
+              <textarea id="rawContent" rows="8"></textarea>
+            </label>
+            <div class="row">
+              <button id="uploadBtn" type="button">上传为新版本</button>
+              <button id="createBtn" type="button">为新候选人建首版</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      <table id="candidateTable">
+        <thead><tr><th>姓名</th><th>版本数</th><th>未解决冲突</th><th>最近活动</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="detail" class="panel hidden">
+      <div class="panel-head">
+        <h2 id="detailTitle">字段审核</h2>
+        <div class="tabs">
+          <button data-tab="fields" class="active">逐字段审核</button>
+          <button data-tab="compare">版本并排比较</button>
+          <button data-tab="audit">审计记录</button>
+          <button data-tab="conflicts">冲突</button>
+        </div>
+      </div>
+
+      <div id="tab-fields" class="tab">
+        <table id="fieldTable">
+          <thead><tr>
+            <th>字段</th><th>当前值（来源版本）</th><th>状态</th><th>Rev</th><th>操作</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="tab-compare" class="tab hidden">
+        <div class="row">
+          <label>左版 <select id="leftVer"></select></label>
+          <label>右版 <select id="rightVer"></select></label>
+        </div>
+        <table id="compareTable">
+          <thead><tr><th>字段</th><th id="leftHead">左版</th><th id="rightHead">右版</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="tab-audit" class="tab hidden">
+        <table id="auditTable">
+          <thead><tr><th>时间</th><th>记录 ID</th><th>操作</th><th>字段</th><th>审核人</th><th>说明</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="tab-conflicts" class="tab hidden">
+        <table id="conflictTable">
+          <thead><tr><th>时间</th><th>字段</th><th>尝试人</th><th>尝试操作</th><th>期望 Rev</th><th>实际 Rev</th><th>状态</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden"></div>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

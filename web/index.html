@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="内部资料冲突复核台：保留来源版本与双方原文，人工确认、合并或排除。" />
+    <title>资料矛盾复核台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-glow" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div>
+            <div class="brand-name">资料矛盾复核台</div>
+            <div class="brand-en">INTERNAL EVIDENCE DESK</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="model-pill" id="modelPill" title="本地确定性 Mock，不调用外部模型">
+            <span class="live-dot"></span>
+            <span id="modelLabel">本地 Mock 就绪</span>
+          </div>
+          <button class="button button-quiet" id="openDocsButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5zM15 4.5V8H19M8 12h8M8 15.5h6"/></svg>
+            资料版本
+            <span class="button-count" id="documentCount">0</span>
+          </button>
+          <button class="button button-primary" id="checkButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 1-2.3-5.7M20 4v7h-7"/></svg>
+            <span class="button-label">重新检查</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span>冲突工作台</span><i></i><span id="checkedAt">等待载入</span></div>
+            <h1>让每一处矛盾，<br /><em>都有据可查。</em></h1>
+            <p>系统按主题找出相互矛盾的资料，保留双方原文、来源版本、时间和权威度。结论始终由人处理，来源更新后自动重新打开。</p>
+          </div>
+          <div class="hero-side">
+            <div class="hero-rule">
+              <span class="rule-kicker">SYSTEM BOUNDARY</span>
+              <strong>配对，不裁决。</strong>
+              <p>权威度只用于复核排序，不会自动决定哪一方正确。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-strip" aria-label="冲突统计">
+          <article class="metric metric-accent">
+            <span class="metric-label">待复核</span>
+            <strong id="statActive">—</strong>
+            <div class="metric-meta"><span id="statPending">0</span> 待处理 · <span id="statReopened">0</span> 已重开</div>
+          </article>
+          <article class="metric">
+            <span class="metric-label">已确认冲突</span>
+            <strong id="statConfirmed">—</strong>
+            <div class="metric-meta">人工确认保留</div>
+          </article>
+          <article class="metric">
+            <span class="metric-label">已排除</span>
+            <strong id="statClosed">—</strong>
+            <div class="metric-meta">合并 <span id="statMerged">0</span> · 误报 <span id="statFalse">0</span></div>
+          </article>
+          <article class="metric">
+            <span class="metric-label">来源资料</span>
+            <strong id="statDocuments">—</strong>
+            <div class="metric-meta"><span id="statVersions">0</span> 个保留版本</div>
+          </article>
+        </section>
+
+        <div class="workspace">
+          <section class="queue-panel">
+            <div class="queue-head">
+              <div>
+                <div class="section-kicker">CONFLICT QUEUE</div>
+                <h2>冲突队列</h2>
+              </div>
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
+                <input id="searchInput" type="search" placeholder="搜索主题、来源或原文" autocomplete="off" />
+              </div>
+            </div>
+            <div class="queue-toolbar">
+              <div class="filters" id="filters" role="group" aria-label="筛选冲突">
+                <button class="filter is-active" data-filter="all" type="button">全部 <span data-count="all">0</span></button>
+                <button class="filter" data-filter="active" type="button">待复核 <span data-count="active">0</span></button>
+                <button class="filter" data-filter="confirmed" type="button">已确认 <span data-count="confirmed">0</span></button>
+                <button class="filter" data-filter="closed" type="button">已排除 <span data-count="closed">0</span></button>
+              </div>
+              <div class="queue-basis" id="queueBasis">按复核优先级排列</div>
+            </div>
+            <div class="conflict-list" id="conflictList">
+              <div class="loading-card">
+                <div class="loading-line"></div>
+                <div class="loading-line short"></div>
+              </div>
+            </div>
+            <div class="empty-state" id="emptyState" hidden>
+              <div class="empty-mark">∅</div>
+              <h3>没有符合条件的记录</h3>
+              <p>调整筛选条件或搜索关键词后再看。</p>
+            </div>
+          </section>
+
+          <aside class="side-column">
+            <section class="side-card rule-card">
+              <div class="side-heading">
+                <span class="section-kicker">REVIEW PRINCIPLES</span>
+                <h2>复核准则</h2>
+              </div>
+              <div class="principles">
+                <div class="principle">
+                  <span>01</span>
+                  <div><strong>双方证据并列</strong><p>原始表述不截断、不改写，左右口径同等呈现。</p></div>
+                </div>
+                <div class="principle">
+                  <span>02</span>
+                  <div><strong>来源上下文完整</strong><p>每侧都带版本、时间、来源与权威度，不用单一字段定输赢。</p></div>
+                </div>
+                <div class="principle">
+                  <span>03</span>
+                  <div><strong>人工写入结论</strong><p>确认、合并或误报均署名留痕；新版本到达时再复核。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="side-card activity-card">
+              <div class="side-heading with-action">
+                <div>
+                  <span class="section-kicker">AUDIT TRAIL</span>
+                  <h2>最近处理</h2>
+                </div>
+                <span class="history-count" id="historyCount">0 条记录</span>
+              </div>
+              <div class="activity-list" id="activityList">
+                <div class="activity-skeleton"></div>
+                <div class="activity-skeleton short"></div>
+              </div>
+            </section>
+
+            <section class="side-card model-card">
+              <div class="model-orbit" aria-hidden="true"><span></span><i></i></div>
+              <div class="section-kicker">LOCAL MODEL</div>
+              <h3>离线主题对照器</h3>
+              <p>由 Go 标准库在本地完成主题聚合与差异信号提取，规则可复现，不向外部发送资料。</p>
+              <div class="model-foot">
+                <span><i class="live-dot"></i><span id="modelVersion">mock 1.0.0</span></span>
+                <span id="modelChecked">—</span>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>资料矛盾复核台 · 只保留证据，不替代判断</span>
+        <span>Go 1.24 · JSON Store · Local Mock</span>
+      </footer>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <dialog class="dialog action-dialog" id="actionDialog">
+      <form method="dialog" id="actionForm">
+        <input type="hidden" id="actionConflictId" />
+        <input type="hidden" id="actionType" />
+        <div class="dialog-head">
+          <div>
+            <span class="section-kicker" id="actionKicker">HUMAN DECISION</span>
+            <h2 id="actionTitle">处理冲突</h2>
+          </div>
+          <button class="icon-button" type="button" data-close="actionDialog" aria-label="关闭">×</button>
+        </div>
+        <div class="action-topic" id="actionTopic"></div>
+        <div class="action-compare" id="actionCompare"></div>
+        <p class="action-description" id="actionDescription"></p>
+        <label class="field">
+          <span>处理说明 <small>选填，将写入永久记录</small></span>
+          <textarea id="actionNote" rows="4" maxlength="500" placeholder="例如：两套规则均现行有效，需明确适用边界……"></textarea>
+        </label>
+        <div class="dialog-note">
+          <span class="neutral-seal">不裁决</span>
+          <p>该操作只记录人工结论，不会自动修改任何来源资料。来源后续更新时，本结论会重新打开。</p>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-close="actionDialog">取消</button>
+          <button class="button button-primary" type="submit" id="actionSubmit">写入处理记录</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog history-dialog" id="historyDialog">
+      <div class="dialog-head">
+        <div>
+          <span class="section-kicker">HANDLING RECORD</span>
+          <h2 id="historyTitle">处理记录</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="historyDialog" aria-label="关闭">×</button>
+      </div>
+      <div class="history-summary" id="historySummary"></div>
+      <div class="timeline" id="historyTimeline"></div>
+    </dialog>
+
+    <dialog class="dialog docs-dialog" id="docsDialog">
+      <div class="dialog-head sticky-head">
+        <div>
+          <span class="section-kicker">SOURCE REGISTER</span>
+          <h2>资料版本</h2>
+        </div>
+        <div class="head-actions">
+          <span class="doc-total" id="docsTotal">0 份资料</span>
+          <button class="icon-button" type="button" data-close="docsDialog" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div class="docs-intro">
+        <p>更新任一侧资料会保留旧版本，并自动复核所有关联结论。已处理冲突将按新来源重新打开。</p>
+        <span class="neutral-seal">人工触发</span>
+      </div>
+      <div class="docs-list" id="docsList"></div>
+    </dialog>
+
+    <dialog class="dialog update-dialog" id="updateDialog">
+      <form method="dialog" id="updateForm">
+        <div class="dialog-head">
+          <div>
+            <span class="section-kicker">NEW SOURCE VERSION</span>
+            <h2>更新资料版本</h2>
+          </div>
+          <button class="icon-button" type="button" data-close="updateDialog" aria-label="关闭">×</button>
+        </div>
+        <input type="hidden" id="updateDocumentId" />
+        <div class="doc-context" id="updateContext"></div>
+        <div class="form-grid">
+          <label class="field">
+            <span>资料主题</span>
+            <input id="updateTopic" type="text" maxlength="80" required />
+          </label>
+          <label class="field">
+            <span>来源部门</span>
+            <input id="updateSource" type="text" maxlength="80" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>来源权威度 <small>仅用于队列排序</small></span>
+          <select id="updateAuthority">
+            <option value="5">5 · 制度基线</option>
+            <option value="4">4 · 正式规范</option>
+            <option value="3">3 · 部门指引</option>
+            <option value="2">2 · 工作备忘</option>
+            <option value="1">1 · 参考材料</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>最新原文 <small>旧版本会自动保留</small></span>
+          <textarea id="updateText" rows="6" maxlength="1200" required></textarea>
+        </label>
+        <label class="field">
+          <span>版本备注 <small>选填</small></span>
+          <input id="updateNote" type="text" maxlength="200" placeholder="例如：根据 11 月经营会决议修订" />
+        </label>
+        <div class="dialog-note warning-note">
+          <span class="neutral-seal">将触发复核</span>
+          <p>保存后系统会生成新版本并重新检查。所有已处理且关联本资料的结论将变为“已重新打开”。</p>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-close="updateDialog">取消</button>
+          <button class="button button-primary" type="submit" id="updateSubmit">保存并重新检查</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown 文档版本对比</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Markdown 文档版本对比</h1>
+    <p class="subtitle">选择两份 Markdown，查看段落级差异、AI 摘要并沉淀审核备注（模型为本地 mock）</p>
+  </header>
+
+  <main>
+    <section class="panel upload-panel" aria-labelledby="upload-title">
+      <h2 id="upload-title">1. 选择文档</h2>
+      <form id="upload-form">
+        <div class="file-grid">
+          <label class="file-pick">
+            <span>旧版本</span>
+            <input type="file" id="old-file" name="old" accept=".md,.markdown,text/markdown" required>
+            <span class="file-name" id="old-name">未选择文件</span>
+          </label>
+          <label class="file-pick">
+            <span>新版本</span>
+            <input type="file" id="new-file" name="new" accept=".md,.markdown,text/markdown" required>
+            <span class="file-name" id="new-name">未选择文件</span>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="compare-btn">开始对比</button>
+          <button type="button" id="summarize-btn" disabled>重新生成 AI 摘要</button>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel summary-panel hidden" id="summary-section" aria-labelledby="summary-title">
+      <h2 id="summary-title">2. AI 变更摘要 <small id="model-badge"></small></h2>
+      <div class="summary-groups" id="summary-groups">
+        <div class="summary-group" data-type="added">
+          <h3>新增 <span class="count" id="count-added">0</span></h3>
+          <ul id="list-added"></ul>
+        </div>
+        <div class="summary-group" data-type="removed">
+          <h3>删除 <span class="count" id="count-removed">0</span></h3>
+          <ul id="list-removed"></ul>
+        </div>
+        <div class="summary-group" data-type="modified">
+          <h3>语义修改 <span class="count" id="count-modified">0</span></h3>
+          <ul id="list-modified"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel diff-panel hidden" id="diff-section" aria-labelledby="diff-title">
+      <h2 id="diff-title">3. 并排原文对照</h2>
+      <div class="diff-header">
+        <span id="old-doc-name">旧版本</span>
+        <span id="new-doc-name">新版本</span>
+      </div>
+      <div class="diff-grid" id="diff-grid"></div>
+    </section>
+
+    <section class="panel notes-panel hidden" id="notes-section" aria-labelledby="notes-title">
+      <h2 id="notes-title">4. 审核备注</h2>
+      <form id="note-form" class="note-form">
+        <p class="note-target" id="note-target">点击任意 AI 摘要后，在此保存审核备注。</p>
+        <textarea id="note-content" rows="3" placeholder="填写审核意见，保存后写入服务器上的 JSON 文件…" required></textarea>
+        <div class="actions">
+          <button type="submit" id="save-note-btn" disabled>保存为审核备注</button>
+        </div>
+      </form>
+      <ul class="note-list" id="note-list"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

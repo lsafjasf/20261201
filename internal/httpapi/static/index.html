@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新人学习路径管理</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>新人学习路径管理</h1>
+    <p class="sub">前置关系排序 · 版本替换 · 下架替代 · 完成记录保持</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="row">
+        <label>课程
+          <select id="courseSelect"></select>
+        </label>
+        <label>版本
+          <select id="versionSelect"></select>
+        </label>
+        <label>学员
+          <select id="learnerSelect"></select>
+        </label>
+        <button id="reorderBtn">按前置关系重排</button>
+        <button id="switchBtn" class="secondary">学员切换到此版本</button>
+      </div>
+      <div id="statusBanner" class="banner hidden"></div>
+    </section>
+
+    <section class="panel">
+      <h2>路径节点</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>资料</th><th>前置</th><th>状态</th><th>完成</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="pathBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>系统提示</h2>
+      <ul id="issueList"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>资料库</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>标题</th><th>标签</th><th>状态</th><th>替代/版本</th><th>操作</th></tr>
+        </thead>
+        <tbody id="materialBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

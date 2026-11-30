@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #f4f6fa;
+  color: #1f2733;
+}
+header { padding: 20px 28px 8px; }
+header h1 { margin: 0; font-size: 22px; }
+.sub { color: #667085; margin: 6px 0 0; font-size: 13px; }
+main { padding: 12px 28px 40px; display: grid; gap: 16px; }
+.panel {
+  background: #fff;
+  border: 1px solid #e4e8ef;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+label { display: flex; flex-direction: column; font-size: 12px; color: #475467; gap: 4px; }
+select, button {
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid #cfd6e0;
+  border-radius: 8px;
+  background: #fff;
+}
+button { cursor: pointer; background: #2f6fed; color: #fff; border-color: #2f6fed; }
+button.secondary { background: #fff; color: #2f6fed; }
+button.danger { background: #d92d20; border-color: #d92d20; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+th { color: #667085; font-weight: 600; }
+.tag {
+  display: inline-block;
+  background: #eef3ff;
+  color: #2f55c8;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  margin: 1px 2px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+.badge.online { background: #e7f6ec; color: #1a7f37; }
+.badge.offline { background: #fdeceb; color: #b42318; }
+.badge.done { background: #e8f1ff; color: #175cd3; }
+.banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.banner.warn { background: #fff4e5; color: #b54708; border: 1px solid #f5c28b; }
+.banner.ok { background: #e7f6ec; color: #1a7f37; border: 1px solid #9ed8b2; }
+.hidden { display: none; }
+.issue-error { color: #b42318; }
+.issue-warning { color: #b54708; }
+.muted { color: #98a2b3; font-size: 12px; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.actions button { padding: 4px 8px; font-size: 12px; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }

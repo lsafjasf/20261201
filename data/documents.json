@@ -1,0 +1,682 @@
+{
+  "documents": [
+    {
+      "id": "doc-batch-001",
+      "title": "原料药批检验记录",
+      "docNo": "QC-BATCH-2026-1101",
+      "summary": "两页跨页检验表，包含重复表头、合并单元格及空白结果。",
+      "pages": [
+        {
+          "number": 1,
+          "label": "起始页",
+          "width": 1240,
+          "height": 1754,
+          "segments": [
+            {
+              "id": "p1-title",
+              "page": 1,
+              "kind": "heading",
+              "text": "原料药批检验记录",
+              "box": {"x": 90, "y": 70, "width": 1060, "height": 50}
+            },
+            {
+              "id": "p1-docno",
+              "page": 1,
+              "kind": "meta",
+              "text": "文件编号：QC-BATCH-2026-1101    批号：B-20261101",
+              "box": {"x": 90, "y": 132, "width": 1060, "height": 36}
+            },
+            {
+              "id": "p1-section",
+              "page": 1,
+              "kind": "heading",
+              "text": "2. 检验结果",
+              "box": {"x": 90, "y": 220, "width": 600, "height": 32}
+            },
+            {
+              "id": "p1-caption",
+              "page": 1,
+              "kind": "caption",
+              "text": "表 2-1  检验结果（第 1 / 2 页）",
+              "box": {"x": 90, "y": 260, "width": 760, "height": 30}
+            },
+            {
+              "id": "p1-h00",
+              "page": 1,
+              "kind": "table-header",
+              "text": "检验项目",
+              "box": {"x": 90, "y": 300, "width": 190, "height": 88}
+            },
+            {
+              "id": "p1-h01",
+              "page": 1,
+              "kind": "table-header",
+              "text": "标准规定",
+              "box": {"x": 280, "y": 300, "width": 250, "height": 88}
+            },
+            {
+              "id": "p1-h02",
+              "page": 1,
+              "kind": "table-header",
+              "text": "检验结果",
+              "box": {"x": 530, "y": 300, "width": 320, "height": 44}
+            },
+            {
+              "id": "p1-h12",
+              "page": 1,
+              "kind": "table-header",
+              "text": "第一次",
+              "box": {"x": 530, "y": 344, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-h13",
+              "page": 1,
+              "kind": "table-header",
+              "text": "第二次",
+              "box": {"x": 690, "y": 344, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-h04",
+              "page": 1,
+              "kind": "table-header",
+              "text": "判定",
+              "box": {"x": 850, "y": 300, "width": 220, "height": 88}
+            },
+            {
+              "id": "p1-r2-c0",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "性状",
+              "box": {"x": 90, "y": 388, "width": 190, "height": 44}
+            },
+            {
+              "id": "p1-r2-c1",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "白色至类白色粉末",
+              "box": {"x": 280, "y": 388, "width": 250, "height": 44}
+            },
+            {
+              "id": "p1-r2-c2",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "类白色粉末",
+              "box": {"x": 530, "y": 388, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-r2-c3",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "类白色粉末",
+              "box": {"x": 690, "y": 388, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-r2-c4",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "符合",
+              "box": {"x": 850, "y": 388, "width": 220, "height": 44}
+            },
+            {
+              "id": "p1-r3-c0",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "含量（%）",
+              "box": {"x": 90, "y": 432, "width": 190, "height": 44}
+            },
+            {
+              "id": "p1-r3-c1",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "98.0～102.0",
+              "box": {"x": 280, "y": 432, "width": 250, "height": 44}
+            },
+            {
+              "id": "p1-r3-c2",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "99.6",
+              "box": {"x": 530, "y": 432, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-r3-c3",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "",
+              "box": {"x": 690, "y": 432, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-r3-c4",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "暂缓",
+              "box": {"x": 850, "y": 432, "width": 220, "height": 44}
+            },
+            {
+              "id": "p1-r4-c0",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "水分（%）",
+              "box": {"x": 90, "y": 476, "width": 190, "height": 44}
+            },
+            {
+              "id": "p1-r4-c1",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "≤ 2.0",
+              "box": {"x": 280, "y": 476, "width": 250, "height": 44}
+            },
+            {
+              "id": "p1-r4-c2",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "1.8",
+              "box": {"x": 530, "y": 476, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-r4-c3",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "1.7",
+              "box": {"x": 690, "y": 476, "width": 160, "height": 44}
+            },
+            {
+              "id": "p1-r4-c4",
+              "page": 1,
+              "kind": "table-cell",
+              "text": "符合",
+              "box": {"x": 850, "y": 476, "width": 220, "height": 44}
+            },
+            {
+              "id": "p1-note",
+              "page": 1,
+              "kind": "note",
+              "text": "注：空白结果须核对原始记录后补录。",
+              "box": {"x": 90, "y": 540, "width": 980, "height": 28}
+            },
+            {
+              "id": "p1-footer",
+              "page": 1,
+              "kind": "footer",
+              "text": "QC-BATCH-2026-1101  ·  第 1 页 / 共 2 页",
+              "box": {"x": 90, "y": 1680, "width": 1060, "height": 24}
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "label": "续页",
+          "width": 1240,
+          "height": 1754,
+          "segments": [
+            {
+              "id": "p2-title",
+              "page": 2,
+              "kind": "heading",
+              "text": "原料药批检验记录（续）",
+              "box": {"x": 90, "y": 70, "width": 1060, "height": 50}
+            },
+            {
+              "id": "p2-docno",
+              "page": 2,
+              "kind": "meta",
+              "text": "文件编号：QC-BATCH-2026-1101    批号：B-20261101",
+              "box": {"x": 90, "y": 132, "width": 1060, "height": 36}
+            },
+            {
+              "id": "p2-section",
+              "page": 2,
+              "kind": "heading",
+              "text": "2. 检验结果（续）",
+              "box": {"x": 90, "y": 220, "width": 600, "height": 32}
+            },
+            {
+              "id": "p2-caption",
+              "page": 2,
+              "kind": "caption",
+              "text": "表 2-1  检验结果（第 2 / 2 页，续）",
+              "box": {"x": 90, "y": 260, "width": 760, "height": 30}
+            },
+            {
+              "id": "p2-h00",
+              "page": 2,
+              "kind": "table-header",
+              "text": "检验项目",
+              "box": {"x": 90, "y": 300, "width": 190, "height": 88}
+            },
+            {
+              "id": "p2-h01",
+              "page": 2,
+              "kind": "table-header",
+              "text": "标准规定",
+              "box": {"x": 280, "y": 300, "width": 250, "height": 88}
+            },
+            {
+              "id": "p2-h02",
+              "page": 2,
+              "kind": "table-header",
+              "text": "检验结果",
+              "box": {"x": 530, "y": 300, "width": 320, "height": 44}
+            },
+            {
+              "id": "p2-h12",
+              "page": 2,
+              "kind": "table-header",
+              "text": "第一次",
+              "box": {"x": 530, "y": 344, "width": 160, "height": 44}
+            },
+            {
+              "id": "p2-h13",
+              "page": 2,
+              "kind": "table-header",
+              "text": "第二次",
+              "box": {"x": 690, "y": 344, "width": 160, "height": 44}
+            },
+            {
+              "id": "p2-h04",
+              "page": 2,
+              "kind": "table-header",
+              "text": "判定",
+              "box": {"x": 850, "y": 300, "width": 220, "height": 88}
+            },
+            {
+              "id": "p2-r5-c0",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "重金属",
+              "box": {"x": 90, "y": 388, "width": 190, "height": 44}
+            },
+            {
+              "id": "p2-r5-c1",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "≤ 10 ppm",
+              "box": {"x": 280, "y": 388, "width": 250, "height": 44}
+            },
+            {
+              "id": "p2-r5-c2",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "未检出",
+              "box": {"x": 530, "y": 388, "width": 160, "height": 44}
+            },
+            {
+              "id": "p2-r5-c3",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "未检出",
+              "box": {"x": 690, "y": 388, "width": 160, "height": 44}
+            },
+            {
+              "id": "p2-r5-c4",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "符合",
+              "box": {"x": 850, "y": 388, "width": 220, "height": 44}
+            },
+            {
+              "id": "p2-r6-c0",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "微生物限度",
+              "box": {"x": 90, "y": 432, "width": 190, "height": 44}
+            },
+            {
+              "id": "p2-r6-c1",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "符合规定",
+              "box": {"x": 280, "y": 432, "width": 250, "height": 44}
+            },
+            {
+              "id": "p2-r6-c2",
+              "page": 2,
+              "kind": "table-merged",
+              "text": "符合规定",
+              "box": {"x": 530, "y": 432, "width": 320, "height": 44}
+            },
+            {
+              "id": "p2-r6-c4",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "符合",
+              "box": {"x": 850, "y": 432, "width": 220, "height": 44}
+            },
+            {
+              "id": "p2-r7-c0",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "可见异物",
+              "box": {"x": 90, "y": 476, "width": 190, "height": 44}
+            },
+            {
+              "id": "p2-r7-c1",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "不得检出",
+              "box": {"x": 280, "y": 476, "width": 250, "height": 44}
+            },
+            {
+              "id": "p2-r7-c2",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "未检出",
+              "box": {"x": 530, "y": 476, "width": 160, "height": 44}
+            },
+            {
+              "id": "p2-r7-c3",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "未检出",
+              "box": {"x": 690, "y": 476, "width": 160, "height": 44}
+            },
+            {
+              "id": "p2-r7-c4",
+              "page": 2,
+              "kind": "table-cell",
+              "text": "符合",
+              "box": {"x": 850, "y": 476, "width": 220, "height": 44}
+            },
+            {
+              "id": "p2-note",
+              "page": 2,
+              "kind": "note",
+              "text": "检验员：周明    复核员：张岚    日期：2026-11-01",
+              "box": {"x": 90, "y": 540, "width": 980, "height": 28}
+            },
+            {
+              "id": "p2-footer",
+              "page": 2,
+              "kind": "footer",
+              "text": "QC-BATCH-2026-1101  ·  第 2 页 / 共 2 页",
+              "box": {"x": 90, "y": 1680, "width": 1060, "height": 24}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mockTables": [
+    {
+      "id": "tbl-batch-results",
+      "documentId": "doc-batch-001",
+      "name": "表 2-1 检验结果",
+      "rowCount": 8,
+      "colCount": 5,
+      "headerRows": 2,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "rowSpan": 2,
+          "value": "检验项目",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-h00", "p2-h00"]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "rowSpan": 2,
+          "value": "标准规定",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-h01", "p2-h01"]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "colSpan": 2,
+          "value": "检验结果",
+          "confidence": 0.98,
+          "sourceSegments": ["p1-h02", "p2-h02"]
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "rowSpan": 2,
+          "value": "判定",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-h04", "p2-h04"]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "value": "第一次",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-h12", "p2-h12"]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "value": "第二次",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-h13", "p2-h13"]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "value": "性状",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-r2-c0"]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "value": "白色至类白色粉末",
+          "confidence": 0.97,
+          "sourceSegments": ["p1-r2-c1"]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "value": "类白色粉末",
+          "confidence": 0.96,
+          "sourceSegments": ["p1-r2-c2"]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "value": "类白色粉末",
+          "confidence": 0.96,
+          "sourceSegments": ["p1-r2-c3"]
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "value": "符合",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-r2-c4"]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "value": "含量（%）",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-r3-c0"]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "value": "98.0～102.0",
+          "confidence": 0.94,
+          "sourceSegments": ["p1-r3-c1"]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "value": "99.6",
+          "confidence": 0.93,
+          "sourceSegments": ["p1-r3-c2"]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "value": "",
+          "rawValue": "",
+          "confidence": 0.31,
+          "needsReview": true,
+          "issue": "第二次检验结果为空，无法确认数值",
+          "sourceSegments": ["p1-r3-c3"]
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "value": "暂缓",
+          "confidence": 0.88,
+          "sourceSegments": ["p1-r3-c4"]
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "value": "水分（%）",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-r4-c0"]
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "value": "≤ 2.0",
+          "confidence": 0.96,
+          "sourceSegments": ["p1-r4-c1"]
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "value": "1.8",
+          "confidence": 0.94,
+          "sourceSegments": ["p1-r4-c2"]
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "value": "1.7",
+          "confidence": 0.94,
+          "sourceSegments": ["p1-r4-c3"]
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "value": "符合",
+          "confidence": 0.99,
+          "sourceSegments": ["p1-r4-c4"]
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "value": "重金属",
+          "confidence": 0.98,
+          "sourceSegments": ["p2-r5-c0"]
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "value": "≤ 10 ppm",
+          "confidence": 0.94,
+          "sourceSegments": ["p2-r5-c1"]
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "value": "未检出",
+          "confidence": 0.92,
+          "sourceSegments": ["p2-r5-c2"]
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "value": "未检出",
+          "confidence": 0.92,
+          "sourceSegments": ["p2-r5-c3"]
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "value": "符合",
+          "confidence": 0.98,
+          "sourceSegments": ["p2-r5-c4"]
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "value": "微生物限度",
+          "confidence": 0.96,
+          "sourceSegments": ["p2-r6-c0"]
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "value": "符合规定",
+          "confidence": 0.95,
+          "sourceSegments": ["p2-r6-c1"]
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "colSpan": 2,
+          "value": "符合规定",
+          "rawValue": "符合规定",
+          "confidence": 0.71,
+          "needsReview": true,
+          "issue": "合并区域边界存在重影，请确认是否为一个值",
+          "alternatives": ["符合规定", "符合规走"],
+          "sourceSegments": ["p2-r6-c2"]
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "value": "符合",
+          "confidence": 0.98,
+          "sourceSegments": ["p2-r6-c4"]
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "value": "可见异物",
+          "confidence": 0.99,
+          "sourceSegments": ["p2-r7-c0"]
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "value": "不得检出",
+          "confidence": 0.96,
+          "sourceSegments": ["p2-r7-c1"]
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "value": "未检出",
+          "confidence": 0.94,
+          "sourceSegments": ["p2-r7-c2"]
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "value": "未检出",
+          "confidence": 0.94,
+          "sourceSegments": ["p2-r7-c3"]
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "value": "符合",
+          "confidence": 0.99,
+          "sourceSegments": ["p2-r7-c4"]
+        }
+      ],
+      "headerOccurrences": [
+        {
+          "id": "hdr-p1",
+          "page": 1,
+          "label": "第 1 页起始表头",
+          "segmentIds": ["p1-h00", "p1-h01", "p1-h02", "p1-h12", "p1-h13", "p1-h04"]
+        },
+        {
+          "id": "hdr-p2",
+          "page": 2,
+          "label": "第 2 页续页表头",
+          "segmentIds": ["p2-h00", "p2-h01", "p2-h02", "p2-h12", "p2-h13", "p2-h04"]
+        }
+      ]
+    }
+  ]
+}

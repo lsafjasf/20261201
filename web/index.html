@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>表格提取审核台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="brand-title">表格提取审核台</div>
+          <div class="brand-subtitle">坐标溯源 · 人工修正保护</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="connection-pill"><i></i>JSON 已连接</span>
+        <button class="button ghost" id="reparseButton" type="button">
+          <span aria-hidden="true">↻</span> 重新解析
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="rail" aria-label="文件与待确认项">
+        <section class="rail-section">
+          <div class="section-heading">
+            <p class="eyebrow">资料文件</p>
+          </div>
+          <div id="documentList" class="document-list"></div>
+        </section>
+        <section class="rail-section queue-section">
+          <div class="section-heading">
+            <p class="eyebrow">待确认区</p>
+            <span class="count-badge" id="queueCount">0</span>
+          </div>
+          <div id="queueList" class="queue-list"></div>
+        </section>
+      </aside>
+
+      <section class="sheet" aria-label="提取结果">
+        <div class="sheet-header">
+          <div class="breadcrumb" id="breadcrumb">资料 / 表格</div>
+          <div class="sheet-title-row">
+            <div>
+              <h1 id="tableTitle">正在载入</h1>
+              <p class="table-meta" id="tableMeta">连接本地 mock 解析结果</p>
+            </div>
+            <span class="parser-badge" id="parserBadge">mock</span>
+          </div>
+          <div class="stats" aria-label="表格统计">
+            <div class="stat">
+              <span class="stat-value" id="statPending">0</span>
+              <span class="stat-label">待确认</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="statConfirmed">0</span>
+              <span class="stat-label">已修正</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="statMerges">0</span>
+              <span class="stat-label">合并区</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="statCells">0</span>
+              <span class="stat-label">单元格</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-frame">
+          <div class="grid-hint">点击单元格查看原文定位与修正入口</div>
+          <div class="table-scroll" id="tableScroll">
+            <div class="skeleton-table" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot ok"></i>已提取</span>
+          <span><i class="dot pending"></i>待确认</span>
+          <span><i class="dot confirmed"></i>人工确认</span>
+          <span class="legend-spacer"></span>
+          <span id="parseRunLabel">解析批次 —</span>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="来源与修正">
+        <div class="inspector-heading">
+          <div>
+            <p class="eyebrow">上下文</p>
+            <h2>来源与修正</h2>
+          </div>
+          <span class="coordinate-chip" id="selectedCoord">未选择</span>
+        </div>
+
+        <div class="empty-inspector" id="inspectorEmpty">
+          <div class="empty-glyph" aria-hidden="true">⌖</div>
+          <p>选择一个单元格</p>
+          <span>系统将按行列坐标返回原始页段、合并范围或续页表头。</span>
+        </div>
+
+        <div class="inspector-content" id="inspectorContent" hidden>
+          <div class="status-line">
+            <span class="status-badge" id="selectedStatus">已提取</span>
+            <span class="confidence" id="selectedConfidence"></span>
+          </div>
+
+          <section class="inspector-block">
+            <div class="block-heading">
+              <h3>来源定位</h3>
+              <span id="sourceCount">0 处</span>
+            </div>
+            <div class="source-chips" id="sourceChips"></div>
+            <div class="page-tabs" id="pageTabs" aria-label="来源页"></div>
+            <div class="page-viewport">
+              <div class="page-canvas" id="pageCanvas"></div>
+            </div>
+            <p class="page-caption" id="pageCaption">原页预览</p>
+          </section>
+
+          <section class="inspector-block merge-block" id="mergeBlock" hidden>
+            <div class="block-heading">
+              <h3>结构定位</h3>
+              <span id="mergeLabel"></span>
+            </div>
+            <div class="merge-visual">
+              <div class="merge-grid" id="mergeGrid"></div>
+              <p id="mergeDescription"></p>
+            </div>
+            <div class="header-locations" id="headerLocations"></div>
+          </section>
+
+          <section class="issue-block" id="issueBlock" hidden>
+            <div class="issue-title"><span aria-hidden="true">!</span> 需要人工判断</div>
+            <p id="issueText"></p>
+            <div class="alternatives" id="alternatives"></div>
+          </section>
+
+          <section class="correction-block" id="correctionBlock">
+            <div class="block-heading">
+              <h3>人工修正</h3>
+              <span>按坐标固化</span>
+            </div>
+            <form id="correctionForm">
+              <label for="correctionValue">确认值</label>
+              <input id="correctionValue" name="value" autocomplete="off" maxlength="4096">
+              <label for="correctionNote">审核备注 <span>可选</span></label>
+              <textarea id="correctionNote" name="note" rows="2" maxlength="1000"></textarea>
+              <button class="button primary" id="confirmButton" type="submit">确认并固化</button>
+              <p class="form-hint">修正会生成独立记录，重新解析后仍按行列坐标保留。</p>
+            </form>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

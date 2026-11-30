@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容日历 · 依赖与延期传播</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📅</span>
+      <div>
+        <h1>内容日历</h1>
+        <p>依赖管理 · 延期传播 · 人工锁定保护</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-scan" class="btn">重排体检</button>
+      <button id="btn-deps" class="btn">依赖关系</button>
+      <button id="btn-new" class="btn btn-primary">新建任务</button>
+    </div>
+  </header>
+
+  <section class="filterbar">
+    <input id="f-q" type="search" placeholder="搜索标题 / 活动 / 负责人 / 标签 / 编号">
+    <select id="f-type"><option value="">全部类型</option></select>
+    <select id="f-status"><option value="">全部状态</option></select>
+    <select id="f-activity"><option value="">全部活动</option></select>
+    <select id="f-locked">
+      <option value="">锁定状态</option>
+      <option value="true">仅人工锁定</option>
+      <option value="false">仅未锁定</option>
+    </select>
+    <label class="range">起 <input id="f-from" type="date"></label>
+    <label class="range">止 <input id="f-to" type="date"></label>
+    <button id="f-clear" class="btn btn-ghost">清空筛选</button>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="calendar">日历视图</button>
+    <button class="tab" data-tab="list">任务列表</button>
+  </nav>
+
+  <main>
+    <section id="view-calendar" class="view">
+      <div class="weeknav">
+        <button id="wk-prev" class="btn btn-ghost">← 上一周</button>
+        <strong id="wk-label"></strong>
+        <button id="wk-today" class="btn btn-ghost">本周</button>
+        <button id="wk-next" class="btn btn-ghost">下一周 →</button>
+        <span id="wk-count" class="muted"></span>
+      </div>
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <section id="view-list" class="view hidden">
+      <div class="table-wrap">
+        <table id="task-table">
+          <thead>
+            <tr>
+              <th>编号</th><th>标题</th><th>类型</th><th>活动</th>
+              <th>负责人</th><th>状态</th><th>计划日期</th><th>原始日期</th>
+              <th>锁定</th><th>依赖</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 任务编辑弹窗 -->
+  <dialog id="dlg-task">
+    <form method="dialog" id="form-task">
+      <h2 id="dlg-title">新建任务</h2>
+      <input type="hidden" id="t-id">
+      <label>标题 <input id="t-title" required maxlength="80"></label>
+      <div class="grid2">
+        <label>类型
+          <select id="t-type"></select>
+        </label>
+        <label>状态
+          <select id="t-status"></select>
+        </label>
+        <label>所属活动 <input id="t-activity" list="dl-activities"></label>
+        <label>负责人 <input id="t-owner" list="dl-owners"></label>
+        <label>渠道 <input id="t-channel" placeholder="如 社媒 / 官网 / App Push"></label>
+        <label>计划日期 <input id="t-date" type="date" required></label>
+      </div>
+      <datalist id="dl-activities"></datalist>
+      <datalist id="dl-owners"></datalist>
+      <label>标签（逗号分隔） <input id="t-tags" placeholder="视觉, 新品"></label>
+      <label>备注 <textarea id="t-note" rows="2"></textarea></label>
+      <label>前置依赖（按住 Ctrl 多选）
+        <select id="t-deps" multiple size="5"></select>
+      </label>
+      <p id="t-error" class="error" hidden></p>
+      <menu>
+        <button value="cancel" class="btn btn-ghost">取消</button>
+        <button id="t-save" value="save" class="btn btn-primary">保存</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- 延期模拟弹窗 -->
+  <dialog id="dlg-preview">
+    <h2>延期重排模拟</h2>
+    <p id="pv-summary" class="muted"></p>
+    <div id="pv-changes"></div>
+    <menu>
+      <button value="cancel" class="btn btn-ghost">取消</button>
+      <button id="pv-apply" class="btn btn-primary">应用全部非锁定建议</button>
+    </menu>
+  </dialog>
+
+  <!-- 依赖关系弹窗 -->
+  <dialog id="dlg-deps" class="wide">
+    <h2>依赖关系导出</h2>
+    <div class="dlg-toolbar">
+      <input id="d-q" type="search" placeholder="搜索任务标题 / 编号">
+      <select id="d-activity"><option value="">全部活动</option></select>
+      <button id="d-export" class="btn">导出 JSON</button>
+      <button id="d-export-csv" class="btn">导出 CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table id="deps-table">
+        <thead><tr><th>活动</th><th>前置任务</th><th>类型</th><th>前置日期</th>
+          <th>后续任务</th><th>类型</th><th>后续日期</th><th>后续锁定</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <menu><button value="close" class="btn btn-ghost">关闭</button></menu>
+  </dialog>
+
+  <!-- 体检弹窗 -->
+  <dialog id="dlg-scan" class="wide">
+    <h2>重排体检</h2>
+    <div id="scan-body"></div>
+    <menu><button value="close" class="btn btn-ghost">关闭</button></menu>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="api.js"></script>
+  <script src="calendar-view.js"></script>
+  <script src="dialogs-view.js"></script>
+  <script src="deps-scan-view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

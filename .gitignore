@@ -1,0 +1,6 @@
+# Runtime data (auto-seeded on first run)
+/data/*.json
+
+# Built binaries
+/calendar
+*.tmp

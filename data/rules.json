@@ -1,0 +1,313 @@
+{
+  "model": {
+    "provider": "local-mock",
+    "name": "mock-signal-engine",
+    "version": "1.0.0",
+    "deterministic": true,
+    "description": "本地确定性信号分析，不调用外部模型"
+  },
+  "versions": [
+    {
+      "id": "news-rules-v2",
+      "articleType": "news",
+      "typeLabel": "新闻稿",
+      "version": 2,
+      "effectiveDate": "2026-09-01",
+      "active": true,
+      "rules": [
+        {
+          "id": "news-v2-title-clickbait",
+          "name": "避免标题党",
+          "description": "新闻标题不得使用震惊、重磅、必看等煽动性表达。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "title",
+          "priority": 100,
+          "conflictGroup": "news-title-style",
+          "conflictNote": "正式新闻标题优先于画面感表达",
+          "check": {"kind": "model_signal", "signal": "clickbait", "threshold": 0, "direction": "above"}
+        },
+        {
+          "id": "news-v2-title-chars",
+          "name": "标题长度",
+          "description": "标题长度应为 12 至 34 个字符。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "title",
+          "priority": 90,
+          "check": {"kind": "title_chars", "min": 12, "max": 34}
+        },
+        {
+          "id": "news-v2-title-vivid",
+          "name": "标题画面感建议",
+          "description": "建议使用有动作感的动词增强标题表现力。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "title",
+          "priority": 60,
+          "conflictGroup": "news-title-style",
+          "conflictNote": "与“避免标题党”冲突时以正式表达优先",
+          "check": {"kind": "model_signal", "signal": "vividAction", "threshold": 1, "direction": "below"}
+        },
+        {
+          "id": "news-v2-source",
+          "name": "消息来源",
+          "description": "新闻正文必须标注消息来源或署名。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "body",
+          "priority": 85,
+          "check": {"kind": "body_requires_any", "terms": ["来源", "记者", "通讯员", "据"]}
+        },
+        {
+          "id": "news-v2-promotion",
+          "name": "正文推广语气",
+          "description": "正文应保持客观，出现过多推广词时提示修改。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "body",
+          "priority": 70,
+          "check": {"kind": "model_signal", "signal": "promotion", "threshold": 2, "direction": "above"}
+        },
+        {
+          "id": "news-v2-body-length",
+          "name": "正文完整度",
+          "description": "新闻正文建议不少于 180 个字符。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "body",
+          "priority": 50,
+          "check": {"kind": "body_chars", "min": 180}
+        },
+        {
+          "id": "news-v2-link-https",
+          "name": "链接安全",
+          "description": "正文中的链接应使用 HTTPS。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "body",
+          "priority": 40,
+          "check": {"kind": "body_links_https"}
+        },
+        {
+          "id": "news-v2-attachment-type",
+          "name": "附件格式",
+          "description": "新闻附件建议使用 PDF、DOCX 或常见图片格式。",
+          "severity": "advisory",
+          "channel": "attachments",
+          "scope": "attachment",
+          "priority": 30,
+          "check": {"kind": "attachment_extensions", "extensions": ["pdf", "doc", "docx", "txt", "png", "jpg", "jpeg"]}
+        }
+      ]
+    },
+    {
+      "id": "tutorial-rules-v3",
+      "articleType": "tutorial",
+      "typeLabel": "教程",
+      "version": 3,
+      "effectiveDate": "2026-10-15",
+      "active": true,
+      "rules": [
+        {
+          "id": "tutorial-v3-title-place",
+          "name": "标题地点前缀",
+          "description": "教程标题不建议使用【城市】等地名前缀。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "title",
+          "priority": 75,
+          "conflictGroup": "tutorial-title-focus",
+          "conflictNote": "收益点规则优先级更高时，应先给出读者收益",
+          "check": {"kind": "title_has_prefix", "terms": ["【", "["]}
+        },
+        {
+          "id": "tutorial-v3-title-benefit",
+          "name": "标题收益点",
+          "description": "教程标题应直接说明读者能学会或完成什么。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "title",
+          "priority": 90,
+          "conflictGroup": "tutorial-title-focus",
+          "conflictNote": "与地点前缀规则冲突时，优先满足收益点",
+          "check": {"kind": "title_requires_any", "terms": ["学会", "搞定", "掌握", "实现", "拆解", "指南", "完成"]}
+        },
+        {
+          "id": "tutorial-v3-title-chars",
+          "name": "标题长度",
+          "description": "教程标题不超过 32 个字符。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "title",
+          "priority": 55,
+          "check": {"kind": "title_chars", "max": 32}
+        },
+        {
+          "id": "tutorial-v3-steps",
+          "name": "步骤结构",
+          "description": "教程正文必须包含清晰的步骤说明。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "body",
+          "priority": 85,
+          "check": {"kind": "body_requires_any", "terms": ["步骤", "第 1 步", "第一步", "Step 1"]}
+        },
+        {
+          "id": "tutorial-v3-body-length",
+          "name": "正文完整度",
+          "description": "教程正文建议不少于 300 个字符。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "body",
+          "priority": 80,
+          "check": {"kind": "body_chars", "min": 300}
+        },
+        {
+          "id": "tutorial-v3-forbidden",
+          "name": "避免含糊表述",
+          "description": "教程应避免“显然”“众所周知”等缺少解释的表达。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "body",
+          "priority": 65,
+          "check": {"kind": "body_terms", "terms": ["显然", "众所周知", "不言而喻"]}
+        },
+        {
+          "id": "tutorial-v3-readability",
+          "name": "句子可读性",
+          "description": "教程长句较多时建议拆分说明。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "body",
+          "priority": 45,
+          "check": {"kind": "model_signal", "signal": "readableScore", "threshold": 55, "direction": "below"}
+        },
+        {
+          "id": "tutorial-v3-attachment-required",
+          "name": "配套附件",
+          "description": "教程建议至少提供一份示例文件或截图。",
+          "severity": "advisory",
+          "channel": "attachments",
+          "scope": "article",
+          "priority": 50,
+          "check": {"kind": "attachment_count", "min": 1}
+        },
+        {
+          "id": "tutorial-v3-attachment-type",
+          "name": "附件格式",
+          "description": "教程附件应使用便于复用的文档、示例或图片格式。",
+          "severity": "advisory",
+          "channel": "attachments",
+          "scope": "attachment",
+          "priority": 35,
+          "check": {"kind": "attachment_extensions", "extensions": ["pdf", "md", "txt", "docx", "zip", "png", "jpg", "jpeg"]}
+        }
+      ]
+    },
+    {
+      "id": "marketing-rules-v4",
+      "articleType": "marketing",
+      "typeLabel": "营销内容",
+      "version": 4,
+      "effectiveDate": "2026-11-01",
+      "active": true,
+      "rules": [
+        {
+          "id": "marketing-v4-ad-label",
+          "name": "广告标识",
+          "description": "营销内容必须明确标注广告、赞助或商业合作。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "body",
+          "priority": 95,
+          "check": {"kind": "body_requires_any", "terms": ["广告", "赞助", "商业合作"]}
+        },
+        {
+          "id": "marketing-v4-absolute-claim",
+          "name": "绝对化用语",
+          "description": "不得使用最低价、全网第一、100% 等无法证实的绝对化承诺。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "title_body",
+          "priority": 100,
+          "conflictGroup": "marketing-title-claim",
+          "conflictNote": "避免绝对化承诺优先于优惠表达建议",
+          "check": {"kind": "text_terms", "terms": ["全网第一", "最低价", "100%", "永不", "零风险"]}
+        },
+        {
+          "id": "marketing-v4-title-offer",
+          "name": "标题优惠信息",
+          "description": "营销标题建议直接给出优惠、立减或免费信息。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "title",
+          "priority": 85,
+          "conflictGroup": "marketing-title-claim",
+          "conflictNote": "与绝对化用语规则冲突时优先删除不可证实承诺",
+          "check": {"kind": "title_requires_any", "terms": ["优惠", "立减", "折扣", "免费"]}
+        },
+        {
+          "id": "marketing-v4-body-length",
+          "name": "正文完整度",
+          "description": "营销正文不少于 120 个字符。",
+          "severity": "blocking",
+          "channel": "content",
+          "scope": "body",
+          "priority": 80,
+          "check": {"kind": "body_chars", "min": 120}
+        },
+        {
+          "id": "marketing-v4-title-chars",
+          "name": "标题长度",
+          "description": "营销标题建议不超过 28 个字符。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "title",
+          "priority": 60,
+          "check": {"kind": "title_chars", "max": 28}
+        },
+        {
+          "id": "marketing-v4-promo-density",
+          "name": "推广词密度",
+          "description": "推广词过于密集时建议补充具体产品信息。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "body",
+          "priority": 55,
+          "check": {"kind": "model_signal", "signal": "promotion", "threshold": 4, "direction": "above"}
+        },
+        {
+          "id": "marketing-v4-link-https",
+          "name": "链接安全",
+          "description": "落地页和正文链接应使用 HTTPS。",
+          "severity": "advisory",
+          "channel": "content",
+          "scope": "body",
+          "priority": 45,
+          "check": {"kind": "body_links_https"}
+        },
+        {
+          "id": "marketing-v4-attachment-count",
+          "name": "附件数量",
+          "description": "营销稿件最多附带 3 个附件。",
+          "severity": "advisory",
+          "channel": "attachments",
+          "scope": "article",
+          "priority": 40,
+          "check": {"kind": "attachment_count", "max": 3}
+        },
+        {
+          "id": "marketing-v4-attachment-type",
+          "name": "附件格式",
+          "description": "营销附件应使用 PDF 或常见图片格式。",
+          "severity": "advisory",
+          "channel": "attachments",
+          "scope": "attachment",
+          "priority": 30,
+          "check": {"kind": "attachment_extensions", "extensions": ["pdf", "png", "jpg", "jpeg"]}
+        }
+      ]
+    }
+  ]
+}

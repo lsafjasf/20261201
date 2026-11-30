@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>发布检查台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7.4"/></svg>
+      </span>
+      <div>
+        <h1>发布检查台</h1>
+        <p>按稿件类型执行规则，逐项留痕</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="ghost-button" id="rules-button" type="button">
+        <span class="status-dot"></span>
+        <span id="model-label">本地 Mock 模型</span>
+      </button>
+      <span class="topbar-date" id="current-date"></span>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside class="article-rail">
+      <div class="rail-heading">
+        <div>
+          <span class="eyebrow">稿件队列</span>
+          <strong id="article-count">0 篇</strong>
+        </div>
+        <button class="icon-button" id="new-article-button" type="button" title="新建稿件" aria-label="新建稿件">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="article-list" id="article-list"></div>
+      <div class="rail-footnote">
+        <span class="rail-key">增量检查</span>
+        <p>正文或附件变更后，只重跑对应通道；历史解决项不会被清除。</p>
+      </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <section class="empty-state" id="empty-state">
+        <span class="empty-icon">∅</span>
+        <h2>选择一篇稿件开始检查</h2>
+        <p>系统会按文章类型自动应用当前生效规则版本。</p>
+      </section>
+
+      <div class="article-view" id="article-view" hidden>
+        <header class="article-header">
+          <div class="article-title-block">
+            <div class="title-meta">
+              <span class="type-pill" id="type-pill">新闻稿</span>
+              <span class="version-pill" id="version-pill">规则 v2</span>
+              <span class="save-state" id="save-state">已保存</span>
+            </div>
+            <h2 id="article-heading">未命名稿件</h2>
+            <p id="article-subline">最近检查 —</p>
+          </div>
+          <div class="decision-block" id="decision-block">
+            <span class="decision-label" id="decision-label">检查中</span>
+            <p id="decision-note">正在读取检查结果</p>
+          </div>
+        </header>
+
+        <div class="metric-row">
+          <article class="metric metric-blocking">
+            <span>阻断问题</span>
+            <strong id="metric-blocking">0</strong>
+            <small>必须修复或留理由忽略</small>
+          </article>
+          <article class="metric metric-advisory">
+            <span>建议问题</span>
+            <strong id="metric-advisory">0</strong>
+            <small>不阻断发布，可优化</small>
+          </article>
+          <article class="metric metric-ignored">
+            <span>人工忽略</span>
+            <strong id="metric-ignored">0</strong>
+            <small>理由已进入审计记录</small>
+          </article>
+          <article class="metric metric-resolved">
+            <span>已解决保留</span>
+            <strong id="metric-resolved">0</strong>
+            <small>重跑后仍保留历史状态</small>
+          </article>
+        </div>
+
+        <div class="main-grid">
+          <section class="panel editor-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">稿件编辑</span>
+                <h3>正文与附件</h3>
+              </div>
+              <span class="channel-note" id="channel-note">未修改</span>
+            </div>
+
+            <div class="form-row two-columns">
+              <label class="field">
+                <span>文章类型</span>
+                <select id="article-type"></select>
+              </label>
+              <label class="field">
+                <span>标题</span>
+                <input id="article-title" type="text" autocomplete="off" placeholder="输入稿件标题">
+              </label>
+            </div>
+            <label class="field body-field">
+              <span>正文</span>
+              <textarea id="article-body" spellcheck="false" placeholder="输入正文内容"></textarea>
+            </label>
+
+            <div class="attachment-heading">
+              <div>
+                <span class="field-label">附件</span>
+                <span class="muted" id="attachment-count">0 个</span>
+              </div>
+              <button class="text-button" id="add-attachment-button" type="button">+ 添加附件</button>
+            </div>
+            <div class="attachment-list" id="attachment-list"></div>
+
+            <div class="editor-actions">
+              <button class="primary-button" id="save-review-button" type="button">
+                保存并检查受影响项
+              </button>
+              <button class="secondary-button" id="full-review-button" type="button">
+                全量重跑
+              </button>
+              <p class="action-hint">正文变更只跑正文规则，附件变更只跑附件规则。</p>
+            </div>
+          </section>
+
+          <section class="panel review-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">检查结果</span>
+                <h3 id="findings-heading">待处理问题</h3>
+              </div>
+              <button class="text-button" id="rules-inline-button" type="button">查看规则版本</button>
+            </div>
+
+            <div class="conflict-stack" id="conflict-stack"></div>
+
+            <div class="finding-tabs" id="finding-tabs" role="tablist">
+              <button type="button" data-filter="open" class="active">待处理 <span>0</span></button>
+              <button type="button" data-filter="advisory">建议 <span>0</span></button>
+              <button type="button" data-filter="ignored">已忽略 <span>0</span></button>
+              <button type="button" data-filter="resolved">已解决 <span>0</span></button>
+              <button type="button" data-filter="all">全部 <span>0</span></button>
+            </div>
+            <div class="findings-list" id="findings-list"></div>
+
+            <div class="history-section">
+              <button class="history-toggle" id="history-toggle" type="button" aria-expanded="false">
+                <span>检查历史</span>
+                <span id="history-summary">0 次运行</span>
+                <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+              </button>
+              <div class="history-body" id="history-body" hidden></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="loading-mask" id="loading-mask" hidden>
+    <div class="loading-card"><span class="spinner"></span><span>正在执行本地检查…</span></div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <dialog class="modal" id="ignore-modal">
+    <form method="dialog" id="ignore-form">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">人工忽略</span>
+          <h3 id="ignore-rule-name">忽略问题</h3>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="ignore-modal" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-copy" id="ignore-copy"></p>
+      <label class="field">
+        <span>忽略理由 <b class="required">必填</b></span>
+        <textarea id="ignore-reason" rows="4" maxlength="500" placeholder="说明为什么可以接受该问题，例如：已在事实核查流程中确认，正文数据有测试报告支撑。"></textarea>
+      </label>
+      <label class="field">
+        <span>操作人</span>
+        <input id="ignore-actor" type="text" value="内容编辑" maxlength="40">
+      </label>
+      <p class="form-error" id="ignore-error"></p>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" data-close-modal="ignore-modal">取消</button>
+        <button class="danger-button" type="submit">确认忽略并留痕</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="attachment-modal">
+    <form method="dialog" id="attachment-form">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">附件</span>
+          <h3>添加附件</h3>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="attachment-modal" aria-label="关闭">×</button>
+      </div>
+      <label class="field">
+        <span>文件名</span>
+        <input id="attachment-name" type="text" placeholder="例如：发布版本.pdf" required>
+      </label>
+      <div class="form-row two-columns">
+        <label class="field">
+          <span>大小（KB）</span>
+          <input id="attachment-size" type="number" min="0" step="1" value="256">
+        </label>
+        <label class="field">
+          <span>扩展名</span>
+          <input id="attachment-extension" type="text" placeholder="pdf" maxlength="12">
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" data-close-modal="attachment-modal">取消</button>
+        <button class="primary-button" type="submit">添加并标记待检查</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="new-article-modal">
+    <form method="dialog" id="new-article-form">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">新建稿件</span>
+          <h3>创建发布检查</h3>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="new-article-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="form-row two-columns">
+        <label class="field">
+          <span>文章类型</span>
+          <select id="new-article-type"></select>
+        </label>
+        <label class="field">
+          <span>标题</span>
+          <input id="new-article-title" type="text" placeholder="输入标题" required>
+        </label>
+      </div>
+      <label class="field">
+        <span>正文</span>
+        <textarea id="new-article-body" rows="8" placeholder="粘贴正文后，系统会立即应用对应规则版本。"></textarea>
+      </label>
+      <p class="form-error" id="new-article-error"></p>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" data-close-modal="new-article-modal">取消</button>
+        <button class="primary-button" type="submit">创建并运行检查</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="rules-modal">
+    <div class="modal-heading">
+      <div>
+        <span class="eyebrow">规则与模型</span>
+        <h3>当前生效版本</h3>
+      </div>
+      <button class="icon-button" type="button" data-close-modal="rules-modal" aria-label="关闭">×</button>
+    </div>
+    <div id="rules-content" class="rules-content"></div>
+    <div class="modal-actions">
+      <button class="secondary-button" type="button" data-close-modal="rules-modal">关闭</button>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

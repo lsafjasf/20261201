@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目资料摘要</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="project-name">项目资料摘要</h1>
+    <p class="subtitle">多来源合并 · 冲突并列 · 锁定保护 · 逐段恢复</p>
+  </header>
+
+  <main>
+    <section class="panel" id="merge-panel">
+      <h2>导入新资料</h2>
+      <div class="merge-form">
+        <input id="material-name" type="text" placeholder="资料名称，如：会议纪要v2">
+        <textarea id="material-text" rows="5"
+          placeholder="粘贴资料内容，每行或每句一条事实。系统会自动分组、去重并识别冲突。"></textarea>
+        <button id="merge-btn">合并资料</button>
+      </div>
+      <div id="merge-report" class="merge-report hidden"></div>
+    </section>
+
+    <div id="groups"></div>
+
+    <section class="panel" id="versions-panel">
+      <h2>版本历史</h2>
+      <ul id="versions" class="versions"></ul>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

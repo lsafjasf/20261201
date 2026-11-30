@@ -1,0 +1,171 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #f4f5f7;
+  color: #24292f;
+}
+
+header {
+  background: #1f2937;
+  color: #fff;
+  padding: 20px 32px;
+}
+header h1 { margin: 0; font-size: 22px; }
+.subtitle { margin: 6px 0 0; font-size: 13px; color: #9ca3af; }
+
+main { max-width: 960px; margin: 24px auto; padding: 0 16px 48px; }
+
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+
+.merge-form { display: flex; flex-direction: column; gap: 10px; }
+.merge-form input, .merge-form textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.merge-form textarea { resize: vertical; }
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+}
+button:hover { background: #1d4ed8; }
+button.ghost { background: #e5e7eb; color: #374151; }
+button.ghost:hover { background: #d1d5db; }
+
+.merge-report { margin-top: 12px; font-size: 13px; line-height: 1.7; }
+.merge-report .tag { font-weight: 600; margin-right: 6px; }
+.merge-report .added { color: #15803d; }
+.merge-report .deduped { color: #6b7280; }
+.merge-report .conflicted { color: #b45309; }
+.merge-report .skipped { color: #b91c1c; }
+
+.group { margin-bottom: 20px; }
+.group-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.group-title .count {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+}
+.empty-tip { color: #9ca3af; font-size: 13px; margin: 0 0 8px; }
+
+.item {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #93c5fd;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.item.locked { border-left-color: #f59e0b; background: #fffbeb; }
+.item.has-conflict { border-left-color: #ef4444; }
+
+.item-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.badge {
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #e5e7eb;
+  color: #374151;
+}
+.badge.lock { background: #fef3c7; color: #92400e; }
+.badge.conflict { background: #fee2e2; color: #b91c1c; }
+.spacer { flex: 1; }
+
+.item-actions { display: flex; gap: 6px; }
+.item-actions button {
+  padding: 3px 10px;
+  font-size: 12px;
+  background: #f3f4f6;
+  color: #374151;
+}
+.item-actions button:hover { background: #e5e7eb; }
+
+.item-text { margin: 0; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+
+.sources { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.source {
+  font-size: 11px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.variants { margin-top: 10px; border-top: 1px dashed #e5e7eb; padding-top: 8px; }
+.variants-title { font-size: 12px; color: #b91c1c; font-weight: 600; margin-bottom: 6px; }
+.variant {
+  font-size: 13px;
+  background: #fef2f2;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+}
+.variant .sources { margin-top: 4px; }
+
+.edit-area { width: 100%; font-size: 14px; font-family: inherit; padding: 6px; }
+
+.versions { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.versions li {
+  padding: 6px 0;
+  border-bottom: 1px solid #f3f4f6;
+  display: flex;
+  gap: 10px;
+}
+.versions .vid { color: #6b7280; min-width: 36px; }
+.versions .vtime { color: #9ca3af; margin-left: auto; }
+
+.hidden { display: none; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  width: min(640px, 92vw);
+  max-height: 80vh;
+  overflow: auto;
+}
+.modal-box h3 { margin: 0 0 12px; font-size: 16px; }
+.modal-actions { margin-top: 16px; text-align: right; }
+
+.history-entry {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.history-entry .meta { color: #6b7280; font-size: 12px; margin-bottom: 6px; }
+.history-entry .text { margin: 0 0 8px; white-space: pre-wrap; }

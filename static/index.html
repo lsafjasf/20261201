@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然语言资料筛选器</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>自然语言资料筛选器</h1>
+  <p class="sub">嵌套条件 · 歧义澄清 · 可编辑条件树 · 保存与共享</p>
+</header>
+
+<main id="app">
+  <section class="card" id="query-card">
+    <h2>查询</h2>
+    <div class="row">
+      <input id="query" type="text" placeholder='例如：标签为 go 并且 (作者为 张三 或者 不是 李雷写的)，2026年11月1日之后'>
+      <button id="btn-parse">解析</button>
+    </div>
+    <p class="hint">支持：日期（之后/之前/区间/最近N天/去年/今年）、标签（#go、标签为 X）、作者（X 写的）、否定（不/排除，作用于紧随的一个条件或括号组）、并且/或者、括号嵌套。</p>
+  </section>
+
+  <section class="card hidden" id="amb-card">
+    <h2>需要澄清</h2>
+    <div id="ambiguities"></div>
+  </section>
+
+  <section class="card hidden" id="tree-card">
+    <h2>条件树（可编辑）</h2>
+    <div id="unknown-warning" class="warn hidden"></div>
+    <div id="tree"></div>
+    <div class="row">
+      <span id="estimate" class="estimate"></span>
+      <button id="btn-apply">应用筛选</button>
+      <button id="btn-save">保存筛选</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <h2>结果 <span id="result-count"></span></h2>
+    <table id="results">
+      <thead><tr><th>标题</th><th>作者</th><th>标签</th><th>日期</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="saved-card">
+    <h2>已保存的筛选</h2>
+    <ul id="saved-list"></ul>
+  </section>
+
+  <section class="card" id="docs-card">
+    <h2>源资料 <span id="doc-total"></span></h2>
+    <details>
+      <summary>新增资料（保存的筛选会自动重算）</summary>
+      <div class="doc-form">
+        <input id="doc-title" placeholder="标题">
+        <input id="doc-author" placeholder="作者">
+        <input id="doc-tags" placeholder="标签（逗号分隔）">
+        <input id="doc-date" type="date">
+        <button id="btn-add-doc">添加</button>
+      </div>
+    </details>
+    <table id="docs">
+      <thead><tr><th>标题</th><th>作者</th><th>标签</th><th>日期</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<div id="toast" class="hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

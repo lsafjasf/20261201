@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户反馈聚类工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>用户反馈聚类工作台</h1>
+      <p class="subtitle">本地 mock 模型按主题分组 · JSON 文件持久化 · 无运行时框架</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="updatedAt" class="updated-at"></span>
+      <button id="resetBtn" class="btn btn-ghost" type="button">清空工作台</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel import-panel">
+      <h2>导入反馈</h2>
+      <p class="hint">每行一条反馈，可粘贴多条；也支持上传 JSON 数组（字段 content / source）。</p>
+      <textarea id="feedbackInput" rows="8"
+        placeholder="例如：&#10;登录时一直收不到验证码，急！&#10;自动续费扣费了怎么申请退款？&#10;新版本启动有点卡顿，但深色模式很好看"></textarea>
+      <div class="import-actions">
+        <button id="importBtn" class="btn btn-primary" type="button">导入并聚类</button>
+        <label class="btn btn-ghost file-btn">
+          上传 JSON
+          <input id="fileInput" type="file" accept=".json,application/json" hidden />
+        </label>
+        <button id="sampleBtn" class="btn btn-ghost" type="button">填入示例</button>
+      </div>
+      <pre id="importMessage" class="message" hidden></pre>
+    </section>
+
+    <section class="panel summary-panel">
+      <h2>总览</h2>
+      <div class="summary-cards">
+        <div class="card">
+          <span class="card-label">反馈总数</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="card">
+          <span class="card-label">主题数</span>
+          <strong id="clusterCount">0</strong>
+        </div>
+        <div class="card">
+          <span class="card-label">已忽略反馈</span>
+          <strong id="ignoredCount">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel clusters-panel">
+      <div class="panel-head">
+        <h2>主题分组</h2>
+        <div class="merge-box">
+          <label for="mergeTarget">合并到</label>
+          <select id="mergeTarget"></select>
+          <button id="mergeBtn" class="btn btn-small" type="button" disabled>合并选中主题</button>
+        </div>
+      </div>
+      <p class="hint">勾选主题后选择目标分组即可合并；点击卡片可查看组内全部原话。</p>
+      <div id="clusterList" class="cluster-list">
+        <div class="empty-state">还没有数据，先在左侧导入反馈吧。</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-head">
+      <h3 id="detailTitle">主题详情</h3>
+      <button id="detailClose" class="btn btn-ghost btn-small" type="button">关闭</button>
+    </div>
+    <ul id="detailList" class="detail-list"></ul>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>客户跟进建议</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>客户跟进建议</h1>
+    <div class="topbar-actions">
+      <button id="btn-generate" class="primary">重新生成候选动作</button>
+      <button id="btn-reset" class="ghost">重置演示数据</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>客户列表</h2>
+      <ul id="customer-list" class="customer-list"></ul>
+    </aside>
+
+    <section class="content">
+      <div id="customer-header"></div>
+
+      <div class="columns">
+        <section class="panel">
+          <div class="panel-head">
+            <h3>候选动作</h3>
+            <button id="btn-generate-one" class="small">刷新该客户候选</button>
+          </div>
+          <div id="suggestions" class="card-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>待办任务</h3>
+          <div id="tasks" class="card-list"></div>
+        </section>
+      </div>
+
+      <div class="columns">
+        <section class="panel">
+          <h3>最近沟通</h3>
+          <div id="communications"></div>
+        </section>
+        <section class="panel">
+          <h3>日历安排（近 3 个工作日）</h3>
+          <div id="calendar"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

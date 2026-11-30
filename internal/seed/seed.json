@@ -1,0 +1,189 @@
+{
+  "customers": [
+    {
+      "id": "cus-1",
+      "name": "张明",
+      "company": "蓝海科技",
+      "stage": "需求确认",
+      "status": "active",
+      "owner": "销售-林悦",
+      "updatedAt": "2026-11-30T17:30:00+08:00"
+    },
+    {
+      "id": "cus-2",
+      "name": "李娜",
+      "company": "恒信金融",
+      "stage": "方案报价",
+      "status": "active",
+      "owner": "销售-林悦",
+      "updatedAt": "2026-11-27T18:10:00+08:00"
+    },
+    {
+      "id": "cus-3",
+      "name": "王强",
+      "company": "远景制造",
+      "stage": "商务谈判",
+      "status": "churned",
+      "owner": "销售-周凯",
+      "updatedAt": "2026-11-30T11:00:00+08:00"
+    },
+    {
+      "id": "cus-4",
+      "name": "陈静",
+      "company": "悦享零售",
+      "stage": "成交",
+      "status": "converted",
+      "owner": "销售-林悦",
+      "updatedAt": "2026-11-27T16:00:00+08:00"
+    }
+  ],
+  "communications": [
+    {
+      "id": "com-1",
+      "customerId": "cus-1",
+      "channel": "电话",
+      "summary": "客户询问报价细节，希望尽快收到报价单和产品资料，收到后内部评审。",
+      "at": "2026-11-30T16:40:00+08:00"
+    },
+    {
+      "id": "com-2",
+      "customerId": "cus-1",
+      "channel": "微信",
+      "summary": "已预约下周的产品演示，客户邀请技术负责人一起参加。",
+      "at": "2026-11-28T10:20:00+08:00"
+    },
+    {
+      "id": "com-3",
+      "customerId": "cus-2",
+      "channel": "邮件",
+      "summary": "客户回复方案报价，提出两点疑问，希望本周内电话沟通确认。",
+      "at": "2026-11-27T17:50:00+08:00"
+    },
+    {
+      "id": "com-4",
+      "customerId": "cus-2",
+      "channel": "拜访",
+      "summary": "现场拜访进展顺利，客户对试点方案感兴趣，约好报价后再谈折扣。",
+      "at": "2026-11-25T14:00:00+08:00"
+    },
+    {
+      "id": "com-5",
+      "customerId": "cus-3",
+      "channel": "电话",
+      "summary": "客户表示明年预算暂停，本季度合作终止，后续有需要再联系。",
+      "at": "2026-11-29T15:30:00+08:00"
+    },
+    {
+      "id": "com-6",
+      "customerId": "cus-4",
+      "channel": "会议",
+      "summary": "合同签署完成，客户已转为成交状态，等待交付团队对接。",
+      "at": "2026-11-26T15:00:00+08:00"
+    }
+  ],
+  "calendarEvents": [
+    {
+      "id": "evt-1",
+      "title": "团队周会",
+      "start": "2026-12-01T10:00:00+08:00",
+      "end": "2026-12-01T11:00:00+08:00"
+    },
+    {
+      "id": "evt-2",
+      "title": "客户演示：蓝海科技",
+      "start": "2026-12-01T14:00:00+08:00",
+      "end": "2026-12-01T15:00:00+08:00"
+    },
+    {
+      "id": "evt-3",
+      "title": "部门季度复盘",
+      "start": "2026-12-02T15:00:00+08:00",
+      "end": "2026-12-02T16:30:00+08:00"
+    },
+    {
+      "id": "evt-4",
+      "title": "产品培训",
+      "start": "2026-12-03T09:30:00+08:00",
+      "end": "2026-12-03T11:30:00+08:00"
+    },
+    {
+      "id": "evt-5",
+      "title": "大客户评审会",
+      "start": "2026-12-03T14:00:00+08:00",
+      "end": "2026-12-03T15:30:00+08:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "customerId": "cus-1",
+      "type": "schedule_demo",
+      "title": "产品演示：蓝海科技（含技术负责人）",
+      "status": "not_started",
+      "reason": "客户已预约下周演示，需提前确认参会名单与演示环境。",
+      "basis": [
+        {
+          "type": "communication",
+          "detail": "微信沟通：已预约下周的产品演示",
+          "refId": "com-2",
+          "at": "2026-11-28T10:20:00+08:00"
+        }
+      ],
+      "scheduledAt": "2026-12-01T14:00:00+08:00",
+      "createdAt": "2026-11-28T11:00:00+08:00",
+      "updatedAt": "2026-11-28T11:00:00+08:00"
+    },
+    {
+      "id": "task-2",
+      "customerId": "cus-2",
+      "type": "followup_call",
+      "title": "电话解答恒信金融的报价疑问",
+      "status": "in_progress",
+      "reason": "客户邮件提出两点疑问，需电话确认。",
+      "basis": [
+        {
+          "type": "communication",
+          "detail": "邮件：客户提出报价疑问，希望本周电话沟通",
+          "refId": "com-3",
+          "at": "2026-11-27T17:50:00+08:00"
+        }
+      ],
+      "scheduledAt": "2026-12-02T10:00:00+08:00",
+      "createdAt": "2026-11-28T09:00:00+08:00",
+      "updatedAt": "2026-11-30T09:00:00+08:00"
+    },
+    {
+      "id": "task-3",
+      "customerId": "cus-4",
+      "type": "handoff",
+      "title": "向交付团队移交悦享零售资料",
+      "status": "not_started",
+      "reason": "合同已签署，需要完成交付对接。",
+      "basis": [
+        {
+          "type": "communication",
+          "detail": "会议：合同签署完成，等待交付对接",
+          "refId": "com-6",
+          "at": "2026-11-26T15:00:00+08:00"
+        }
+      ],
+      "createdAt": "2026-11-27T09:30:00+08:00",
+      "updatedAt": "2026-11-27T09:30:00+08:00"
+    }
+  ],
+  "statusChanges": [
+    {
+      "customerId": "cus-3",
+      "from": "active",
+      "to": "churned",
+      "at": "2026-11-30T11:00:00+08:00"
+    },
+    {
+      "customerId": "cus-4",
+      "from": "active",
+      "to": "converted",
+      "at": "2026-11-27T16:00:00+08:00"
+    }
+  ],
+  "suggestions": []
+}

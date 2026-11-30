@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业知识库问答</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>企业知识库问答</h1>
+    <span class="badge">本地 Mock 模型 · JSON 存储</span>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="文档与会话">
+      <section class="panel">
+        <h2>知识库文档</h2>
+        <form id="upload-form">
+          <label class="file-picker">
+            <input type="file" id="file-input" accept=".md,.markdown,.txt" hidden />
+            <span id="file-label">选择 Markdown / 文本文件</span>
+          </label>
+          <button type="submit" id="upload-btn">上传文档</button>
+          <p class="hint">同名文件再次上传会生成新版本，旧引用自动标记过期。</p>
+        </form>
+        <ul id="document-list" class="doc-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>历史会话</h2>
+        <ul id="session-list" class="session-list"></ul>
+      </section>
+    </aside>
+
+    <section class="chat" aria-label="问答区">
+      <div id="messages" class="messages">
+        <div class="empty-state">
+          <p>先上传文档，然后基于知识库连续提问。</p>
+          <p class="hint">回答中的引用可点击，右侧会定位到原文段落。</p>
+        </div>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <textarea id="question-input" rows="2"
+          placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+        <button type="submit">发送</button>
+      </form>
+    </section>
+
+    <aside class="preview" aria-label="文档预览">
+      <div class="preview-head">
+        <h2 id="preview-title">文档预览</h2>
+        <span id="preview-meta" class="hint"></span>
+      </div>
+      <div id="preview-body" class="preview-body">
+        <p class="hint">点击回答中的引用后，这里会高亮对应段落。</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

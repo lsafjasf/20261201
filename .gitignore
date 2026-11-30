@@ -1,0 +1,7 @@
+/data/*.tmp
+/data/documents/
+/data/comparisons/
+
+/policy-diff
+*.test
+*.out

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>制度文件对照工具</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>制度文件对照工具</h1>
+    <p class="subtitle">选择两份制度文本，按条款查看相同、新增、删除与表述变化</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. 选择制度文本</h2>
+      <div class="doc-grid">
+        <div class="doc-col">
+          <label for="oldDoc">旧版制度</label>
+          <select id="oldDoc"></select>
+        </div>
+        <div class="doc-col">
+          <label for="newDoc">新版制度</label>
+          <select id="newDoc"></select>
+        </div>
+        <div class="doc-col doc-actions">
+          <button id="compareBtn" class="primary">开始对照</button>
+        </div>
+      </div>
+      <p class="hint">下拉框中没有合适文本时，可粘贴内容新建文档。</p>
+
+      <details class="upload-box">
+        <summary>粘贴 / 上传新制度文本</summary>
+        <div class="upload-form">
+          <input id="docTitle" type="text" placeholder="制度标题，如：差旅管理办法（2025版）" />
+          <textarea id="docContent" rows="6" placeholder="粘贴制度全文，条款以「第一条」「一、」或「1.」开头即可自动拆分"></textarea>
+          <div class="upload-actions">
+            <input id="docFile" type="file" accept=".txt,.md" />
+            <button id="saveDocBtn">保存为文档</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div class="result-head">
+        <h2>2. 对照结果</h2>
+        <div id="statsBar" class="stats-bar"></div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="same">相同</button>
+        <button class="chip" data-filter="modified">表述变化</button>
+        <button class="chip" data-filter="added">新增</button>
+        <button class="chip" data-filter="deleted">删除</button>
+      </div>
+
+      <div id="groupsPanel" class="groups-panel"></div>
+
+      <div class="diff-table" id="diffTable">
+        <div class="diff-row diff-head-row">
+          <div class="diff-type-col">类型</div>
+          <div class="diff-clause-col">旧版条款</div>
+          <div class="diff-clause-col">新版条款</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

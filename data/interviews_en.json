@@ -1,0 +1,47 @@
+{
+  "interviews": [
+    {
+      "id": "iv-en-01",
+      "title": "Sarah Chen Interview: Design Org",
+      "date": "2026-11-04",
+      "language": "en",
+      "interviewee": { "id": "p-sarah", "name": "Sarah Chen", "role": "Design Lead" },
+      "segments": [
+        { "id": "iv-en-01-s01", "time": "00:01:32", "speaker": "interviewee", "text": "Remote work is more flexible and I honestly love it, my focus improved a lot." },
+        { "id": "iv-en-01-s02", "time": "00:03:08", "speaker": "interviewee", "text": "But I worry that remote work hurts spontaneous collaboration and design critiques." },
+        { "id": "iv-en-01-s03", "time": "00:05:41", "speaker": "interviewee", "text": "Overtime should be compensated properly; unpaid overtime is a red flag for me." },
+        { "id": "iv-en-01-s04", "time": "00:08:15", "speaker": "interviewee", "text": "AI tools are great for exploration, but I am concerned they make design outputs generic." },
+        { "id": "iv-en-01-s05", "time": "00:10:50", "speaker": "interviewee", "text": "Salary transparency builds trust. I support publishing compensation bands." }
+      ]
+    },
+    {
+      "id": "iv-en-02",
+      "title": "David Kim Interview: Operations",
+      "date": "2026-11-06",
+      "language": "en",
+      "interviewee": { "id": "p-david", "name": "David Kim", "role": "Ops Manager" },
+      "segments": [
+        { "id": "iv-en-02-s01", "time": "00:00:58", "speaker": "interviewee", "text": "I am against fully remote work. Our ops team needs to be on site, period." },
+        { "id": "iv-en-02-s02", "time": "00:02:36", "speaker": "interviewee", "text": "Remote work is more flexible and I honestly love it, my focus improved a lot." },
+        { "id": "iv-en-02-s03", "time": "00:02:59", "speaker": "interviewee", "text": "That quote above was from a survey, not my own view, to be clear." },
+        { "id": "iv-en-02-s04", "time": "00:04:47", "speaker": "interviewee", "text": "Occasional overtime during launches is fine, but a permanent 996 culture is unacceptable." },
+        { "id": "iv-en-02-s05", "time": "00:07:22", "speaker": "interviewee", "text": "AI scheduling tools cut our planning time in half. Big supporter here." },
+        { "id": "iv-en-02-s06", "time": "00:09:40", "speaker": "interviewee", "text": "Publishing salary bands would cause more conflict than it solves, I am against it." }
+      ]
+    },
+    {
+      "id": "iv-en-03",
+      "title": "Maria Lopez Interview: People Team",
+      "date": "2026-11-09",
+      "language": "en",
+      "interviewee": { "id": "p-maria", "name": "Maria Lopez", "role": "HR Partner" },
+      "segments": [
+        { "id": "iv-en-03-s01", "time": "00:01:20", "speaker": "interviewee", "text": "Work from home is here to stay, but onboarding remotely is our biggest weakness." },
+        { "id": "iv-en-03-s02", "time": "00:03:55", "speaker": "interviewee", "text": "New hires tell me remote onboarding feels like self-study, we must fix that." },
+        { "id": "iv-en-03-s03", "time": "00:06:12", "speaker": "interviewee", "text": "Chronic overtime drives attrition. I oppose any policy that normalizes it." },
+        { "id": "iv-en-03-s04", "time": "00:08:48", "speaker": "interviewee", "text": "Compensation transparency reduces suspicion and I support publishing salary ranges." },
+        { "id": "iv-en-03-s05", "time": "00:11:03", "speaker": "interviewee", "text": "AI can help screen resumes, but final decisions must stay with humans." }
+      ]
+    }
+  ]
+}

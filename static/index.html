@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>访谈观点检索</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>访谈观点检索</h1>
+  <p class="sub">多人 · 多主题 · 矛盾观点 · 跨语言归并 · 全文搜索</p>
+</header>
+
+<main>
+  <section class="toolbar">
+    <input id="q" type="search" placeholder='全文搜索，如 "远程办公" 或 "remote work"（跨语言同义自动扩展）'>
+    <select id="f-person"><option value="">全部受访者</option></select>
+    <select id="f-topic"><option value="">全部主题</option></select>
+    <button id="btn-search">搜索</button>
+  </section>
+  <p id="expand-info" class="hint hidden"></p>
+
+  <section id="relations-panel" class="card">
+    <h2>观点关系 <span class="hint">按主题展示一致 / 冲突</span></h2>
+    <div id="relations"></div>
+  </section>
+
+  <section id="results"></section>
+</main>
+
+<aside id="tray" class="collapsed">
+  <div id="tray-header">
+    <strong>临时对比表</strong> <span id="tray-count">0</span>
+    <button id="tray-toggle">展开</button>
+    <button id="tray-clear">清空</button>
+  </div>
+  <div id="tray-body">
+    <table id="tray-table">
+      <thead><tr><th>受访者</th><th>主题</th><th>立场</th><th>摘录</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</aside>
+
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <div id="modal-head">
+      <strong id="modal-title">完整上下文</strong>
+      <button id="modal-close">关闭</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+<script src="/tray.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "interviews": [
+    {
+      "id": "iv-zh-01",
+      "title": "张伟访谈：工程团队效率",
+      "date": "2026-11-03",
+      "language": "zh",
+      "interviewee": { "id": "p-zhangwei", "name": "张伟", "role": "高级工程师" },
+      "segments": [
+        { "id": "iv-zh-01-s01", "time": "00:01:10", "speaker": "interviewer", "text": "我们先聊聊远程办公这件事。" },
+        { "id": "iv-zh-01-s02", "time": "00:01:25", "speaker": "interviewee", "text": "我非常支持远程办公，它让我更专注，效率明显更高。" },
+        { "id": "iv-zh-01-s03", "time": "00:02:40", "speaker": "interviewee", "text": "不过远程办公也有代价，团队沟通变少了，新人很难融入。" },
+        { "id": "iv-zh-01-s04", "time": "00:05:12", "speaker": "interviewee", "text": "加班文化是个大问题，长期 996 让大家很疲惫，我反对强制加班。" },
+        { "id": "iv-zh-01-s05", "time": "00:08:30", "speaker": "interviewee", "text": "AI 工具确实提升了我的编码效率，特别是写测试和文档。" },
+        { "id": "iv-zh-01-s06", "time": "00:11:02", "speaker": "interviewee", "text": "薪酬应该更透明，现在的调薪机制让人不满。" }
+      ]
+    },
+    {
+      "id": "iv-zh-02",
+      "title": "李娜访谈：产品与协作",
+      "date": "2026-11-05",
+      "language": "zh",
+      "interviewee": { "id": "p-lina", "name": "李娜", "role": "产品经理" },
+      "segments": [
+        { "id": "iv-zh-02-s01", "time": "00:00:48", "speaker": "interviewee", "text": "我反对全面远程办公，产品讨论需要面对面的碰撞，远程让协作效率下降。" },
+        { "id": "iv-zh-02-s02", "time": "00:03:15", "speaker": "interviewee", "text": "我非常支持远程办公，它让我更专注，效率明显更高。" },
+        { "id": "iv-zh-02-s03", "time": "00:04:02", "speaker": "interviewee", "text": "抱歉，上面那句是引用别人的观点，我本人还是倾向于混合办公。" },
+        { "id": "iv-zh-02-s04", "time": "00:06:20", "speaker": "interviewee", "text": "适度加班在项目冲刺期可以接受，但常态化加班我坚决反对。" },
+        { "id": "iv-zh-02-s05", "time": "00:09:44", "speaker": "interviewee", "text": "我担心团队过度依赖 AI 工具，新人的基本功会变差。" },
+        { "id": "iv-zh-02-s06", "time": "00:12:10", "speaker": "interviewee", "text": "薪酬透明能减少猜忌，我支持公开薪酬区间。" }
+      ]
+    },
+    {
+      "id": "iv-zh-03",
+      "title": "王强访谈：新人视角",
+      "date": "2026-11-07",
+      "language": "zh",
+      "interviewee": { "id": "p-wangqiang", "name": "王强", "role": "初级工程师" },
+      "segments": [
+        { "id": "iv-zh-03-s01", "time": "00:01:05", "speaker": "interviewee", "text": "作为新人，我觉得居家办公让我很难问问题，成长变慢了。" },
+        { "id": "iv-zh-03-s02", "time": "00:02:50", "speaker": "interviewee", "text": "入职培训太仓促，onboarding 基本靠自己摸索。" },
+        { "id": "iv-zh-03-s03", "time": "00:05:33", "speaker": "interviewee", "text": "AI 工具对我帮助很大，相当于随时有个师傅在旁边。" },
+        { "id": "iv-zh-03-s04", "time": "00:07:18", "speaker": "interviewee", "text": "加班我无所谓，反正年轻，但我理解老同事的反对。" },
+        { "id": "iv-zh-03-s05", "time": "00:09:26", "speaker": "interviewee", "text": "工资倒挂让我有点不舒服，希望薪酬更透明。" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品牌风格检查</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>品牌风格检查</h1>
+  <nav>
+    <button class="tab active" data-tab="check">检查</button>
+    <button class="tab" data-tab="rulesets">规则集</button>
+    <button class="tab" data-tab="exceptions">例外审批</button>
+    <button class="tab" data-tab="impact">影响分析</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-check" class="panel active">
+    <div class="row">
+      <label>渠道
+        <select id="channel">
+          <option value="wechat">微信公众号</option>
+          <option value="website">官网</option>
+        </select>
+      </label>
+      <label>受众
+        <select id="audience">
+          <option value="consumer">消费者</option>
+          <option value="developer">开发者</option>
+        </select>
+      </label>
+      <label>文章类型
+        <select id="articleType">
+          <option value="promo">推广</option>
+          <option value="news">资讯</option>
+          <option value="whitepaper">白皮书</option>
+        </select>
+      </label>
+      <label>规范（可手动切换）
+        <select id="ruleSetSelect"><option value="">自动匹配</option></select>
+      </label>
+    </div>
+    <div class="row">
+      <input id="articleTitle" placeholder="标题（保存为草稿时必填）">
+      <button id="saveDraftBtn">保存草稿</button>
+      <select id="articleSelect"><option value="">载入已有文章…</option></select>
+      <button id="publishBtn">发布</button>
+    </div>
+    <textarea id="editor" rows="8" placeholder="在此输入或粘贴正文…"></textarea>
+    <button id="checkBtn" class="primary">开始检查</button>
+    <div id="checkMeta"></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="tab-rulesets" class="panel">
+    <div id="rulesetList"></div>
+    <h3>编辑规则集（JSON）</h3>
+    <p class="hint">保存后版本号自动 +1，可在「影响分析」中找出受影响的已发布内容。</p>
+    <textarea id="rulesetEditor" rows="14" spellcheck="false"></textarea>
+    <button id="saveRuleSetBtn" class="primary">保存并升版</button>
+  </section>
+
+  <section id="tab-exceptions" class="panel">
+    <div id="exceptionList"></div>
+  </section>
+
+  <section id="tab-impact" class="panel">
+    <div class="row">
+      <label>规则集 <select id="impactRuleSet"></select></label>
+      <button id="impactBtn" class="primary">分析受影响内容</button>
+    </div>
+    <div id="impactResults"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

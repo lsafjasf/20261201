@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议行动项再提取</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>会议行动项再提取</h1>
+  <p class="sub">转写修订后重新提取 · 稳定标识匹配 · 人工确认保护 · 版本留痕</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>转写稿</h2>
+    <p class="hint">以 <code>- </code> 或 <code>TODO:</code> 开头的行会被识别为行动项；<code>@姓名</code> 为负责人，<code>YYYY-MM-DD</code> 为截止日期。</p>
+    <textarea id="transcript" rows="10" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="saveTranscript">保存转写稿</button>
+      <button id="runExtract" class="primary">重新提取</button>
+      <span id="extractMsg" class="msg"></span>
+    </div>
+  </section>
+
+  <section class="card" id="diffCard" hidden>
+    <h2>本次提取差异 <span id="diffVer" class="tag"></span></h2>
+    <div class="diff-cols">
+      <div>
+        <h3 class="added">新增</h3>
+        <ul id="diffAdded"></ul>
+      </div>
+      <div>
+        <h3 class="deleted">删除</h3>
+        <ul id="diffDeleted"></ul>
+      </div>
+      <div>
+        <h3 class="rewritten">改写</h3>
+        <ul id="diffRewritten"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="pendingCard" hidden>
+    <h2>待确认冲突</h2>
+    <p class="hint">提取结果试图修改人工已确认的字段，需人工裁决。</p>
+    <ul id="pendingList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>当前行动项</h2>
+    <table id="itemsTable">
+      <thead>
+        <tr><th>内容</th><th>负责人</th><th>截止日期</th><th>来源行</th><th>操作</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="noItems" class="hint" hidden>暂无行动项，请先保存转写稿并提取。</p>
+  </section>
+
+  <section class="card">
+    <h2>历史版本</h2>
+    <ul id="versionsList"></ul>
+    <div id="versionDetail" hidden>
+      <h3 id="versionTitle"></h3>
+      <div class="diff-cols">
+        <div><h3 class="added">新增</h3><ul id="vAdded"></ul></div>
+        <div><h3 class="deleted">删除</h3><ul id="vDeleted"></ul></div>
+        <div><h3 class="rewritten">改写</h3><ul id="vRewritten"></ul></div>
+      </div>
+      <h3>快照</h3>
+      <table id="versionItems">
+        <thead><tr><th>内容</th><th>负责人</th><th>截止日期</th><th>来源行</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

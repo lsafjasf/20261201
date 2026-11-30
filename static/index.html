@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>表格对话 · 自然语言表格操作</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">表</div>
+        <div>
+          <div class="brand-name">表格对话</div>
+          <div class="brand-subtitle">可复核的表格操作</div>
+        </div>
+      </div>
+
+      <button class="upload-button" id="uploadButton" type="button">
+        <span aria-hidden="true">＋</span>
+        选择 CSV 表格
+      </button>
+      <input id="fileInput" type="file" accept=".csv,text/csv" hidden>
+      <p class="upload-hint">UTF-8 编码，最大 5 MB</p>
+
+      <div class="sidebar-heading">
+        <span>我的表格</span>
+        <span class="count-badge" id="tableCount">0</span>
+      </div>
+      <nav class="table-list" id="tableList" aria-label="表格列表"></nav>
+
+      <div class="local-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>本地 Mock</strong>
+          <span>数据与计划仅保存在本机 JSON 文件</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="loading-screen" id="initialLoading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>正在读取工作区…</p>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-illustration" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <h1>从一张 CSV 开始</h1>
+        <p>导入销售明细或任意带表头的表格，然后用自然语言生成操作计划。</p>
+        <button class="primary-button" id="emptyUploadButton" type="button">选择 CSV 表格</button>
+      </div>
+
+      <div class="workspace" id="workspace" hidden>
+        <header class="workspace-header">
+          <div>
+            <div class="eyebrow">当前表格</div>
+            <h1 id="tableName">—</h1>
+            <p class="table-meta" id="tableMeta"></p>
+          </div>
+          <div class="header-actions">
+            <button class="ghost-button" id="undoButton" type="button" disabled>撤销上一步</button>
+            <a class="ghost-button" id="exportLink" href="#" download>导出 CSV</a>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <div class="conversation-column">
+            <section class="prompt-card" aria-labelledby="promptTitle">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">自然语言操作</div>
+                  <h2 id="promptTitle">你想怎样整理这张表？</h2>
+                </div>
+                <span class="mock-chip">规则 Mock</span>
+              </div>
+              <label class="sr-only" for="promptInput">表格操作需求</label>
+              <textarea id="promptInput" rows="3" maxlength="1000"
+                placeholder="例如：按部门汇总销售额并增加占比列"></textarea>
+              <div class="prompt-footer">
+                <span class="keyboard-hint">⌘ / Ctrl + Enter</span>
+                <button class="primary-button" id="planButton" type="button">
+                  生成操作计划
+                  <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="suggestions" aria-label="示例指令">
+                <button type="button" class="suggestion-chip">按部门汇总销售额并增加占比列</button>
+                <button type="button" class="suggestion-chip">按员工汇总销售额</button>
+              </div>
+            </section>
+
+            <div id="planArea" aria-live="polite"></div>
+          </div>
+
+          <aside class="side-column">
+            <section class="data-card" aria-labelledby="dataTitle">
+              <div class="section-heading compact">
+                <div>
+                  <div class="eyebrow">表格预览</div>
+                  <h2 id="dataTitle">当前数据</h2>
+                </div>
+                <span class="row-count" id="rowCount"></span>
+              </div>
+              <div class="table-scroller" id="currentTableWrap"></div>
+              <p class="table-footnote" id="tableFootnote"></p>
+            </section>
+
+            <section class="history-card" aria-labelledby="historyTitle">
+              <div class="section-heading compact">
+                <div>
+                  <div class="eyebrow">版本记录</div>
+                  <h2 id="historyTitle">操作历史</h2>
+                </div>
+              </div>
+              <ol class="history-list" id="historyList"></ol>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="confirm-dialog" id="applyDialog">
+    <form method="dialog">
+      <div class="dialog-icon" aria-hidden="true">✓</div>
+      <h2>应用这份操作计划？</h2>
+      <p id="dialogSummary"></p>
+      <div class="dialog-preview" id="dialogPreview"></div>
+      <p class="dialog-note">应用后会生成新版本，可随时撤销。当前表格不会在确认前改变。</p>
+      <div class="dialog-actions">
+        <button class="ghost-button" value="cancel">返回检查</button>
+        <button class="primary-button" id="confirmApplyButton" type="button">确认并应用</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

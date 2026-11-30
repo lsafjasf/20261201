@@ -1,0 +1,4 @@
+*.test
+*.out
+reports.tmp
+data/.reports-*.tmp

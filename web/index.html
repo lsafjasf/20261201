@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>引证 · 来源报告工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">引</div>
+        <div>
+          <strong>引证</strong>
+          <span>来源报告工作台</span>
+        </div>
+      </div>
+      <div class="sidebar-actions">
+        <button class="button button-dark" id="newReportBtn" type="button">
+          <span aria-hidden="true">＋</span> 新建报告
+        </button>
+        <button class="button button-quiet" id="openImportBtn" type="button">
+          <span aria-hidden="true">↥</span> 导入 Markdown
+        </button>
+      </div>
+      <div class="list-heading">
+        <span>我的报告</span>
+        <span class="count-badge" id="reportCount">0</span>
+      </div>
+      <nav class="report-list" id="reportList" aria-label="报告列表"></nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>JSON 本地存储</span>
+        <span class="footer-sep">·</span>
+        <span>mock 模型</span>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="sidebarToggle" type="button" aria-label="打开报告列表">☰</button>
+        <div class="breadcrumb">
+          <span>工作台</span>
+          <span aria-hidden="true">/</span>
+          <strong id="breadcrumbTitle">选择报告</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="save-state" id="saveState">已保存</span>
+          <button class="button button-quiet danger-text" id="deleteBtn" type="button" hidden>删除</button>
+          <a class="button button-quiet" id="exportBtn" href="#" role="button" hidden>导出 .md</a>
+          <button class="button button-primary" id="saveBtn" type="button" hidden>
+            保存并整理
+          </button>
+        </div>
+      </header>
+
+      <section class="empty-state" id="emptyState">
+        <div class="empty-illustration" aria-hidden="true">
+          <span>[1]</span>
+          <i></i>
+          <span>来源</span>
+        </div>
+        <p class="eyebrow">SOURCE-AWARE REPORTS</p>
+        <h1>让每一条引用<br>都有着落。</h1>
+        <p class="empty-copy">编辑正文、整理来源、修复缺失引用。编号与来源始终随正文自动同步。</p>
+        <button class="button button-primary" id="emptyCreateBtn" type="button">开始一份报告</button>
+      </section>
+
+      <div class="report-view" id="reportView" hidden>
+        <section class="report-heading">
+          <div class="title-field">
+            <label for="titleInput">报告标题</label>
+            <input id="titleInput" type="text" autocomplete="off" placeholder="输入报告标题">
+          </div>
+          <div class="stats" aria-label="报告统计">
+            <div class="stat">
+              <strong id="paragraphStat">0</strong>
+              <span>段落</span>
+            </div>
+            <div class="stat">
+              <strong id="sourceStat">0</strong>
+              <span>有效来源</span>
+            </div>
+            <div class="stat stat-warning">
+              <strong id="missingStat">0</strong>
+              <span>缺失来源</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="warning-banner" id="missingBanner" hidden>
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <div>
+            <strong>有引用缺少来源记录</strong>
+            <p>缺失来源会以醒目占位保留。补全信息后保存，正文编号不会丢失。</p>
+          </div>
+        </div>
+
+        <div class="report-layout">
+          <section class="panel body-panel">
+            <header class="panel-heading">
+              <div>
+                <p class="eyebrow">BODY</p>
+                <h2>正文</h2>
+              </div>
+              <span class="panel-hint">用 [1] 或 [1][2] 引用来源</span>
+            </header>
+            <div class="paragraph-list" id="paragraphList"></div>
+            <button class="add-paragraph" id="addParagraphBtn" type="button">
+              <span aria-hidden="true">＋</span> 添加段落
+            </button>
+          </section>
+
+          <aside class="panel source-panel">
+            <header class="panel-heading">
+              <div>
+                <p class="eyebrow">SOURCES</p>
+                <h2>来源</h2>
+              </div>
+              <span class="panel-hint">保存时自动编号</span>
+            </header>
+            <div class="merge-bar" id="mergeBar">
+              <span id="mergeHint">勾选两条以上来源可合并引用</span>
+              <button class="button button-small" id="mergeBtn" type="button" disabled>合并所选</button>
+            </div>
+            <div class="source-list" id="sourceList"></div>
+            <p class="source-note">
+              仅保留正文实际引用的来源。编辑段落并保存后，孤立来源会自动移除。
+            </p>
+          </aside>
+        </div>
+
+        <section class="preview-panel">
+          <header class="preview-heading">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <h2>一致性预览</h2>
+            </div>
+            <span class="preview-badge" id="previewBadge">编号待整理</span>
+          </header>
+          <article class="preview-document" id="previewDocument"></article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="createDialog">
+    <form method="dialog" id="createForm">
+      <div class="modal-heading">
+        <p class="eyebrow">NEW REPORT</p>
+        <h2>新建来源报告</h2>
+        <p>先为报告命名，随后添加正文和来源。</p>
+      </div>
+      <label class="field-label" for="newReportTitle">报告标题</label>
+      <input class="text-input" id="newReportTitle" name="title" type="text" maxlength="120"
+             placeholder="例如：2026 年行业观察" required>
+      <div class="modal-actions">
+        <button class="button button-quiet" value="cancel" type="button" data-close-dialog>取消</button>
+        <button class="button button-primary" id="createSubmit" value="create" type="submit">创建报告</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="importDialog">
+    <form method="dialog" id="importForm">
+      <div class="modal-heading">
+        <p class="eyebrow">IMPORT</p>
+        <h2>导入 Markdown</h2>
+        <p>上传导出文件，或在下方粘贴 Markdown。导入后会立即整理引用编号。</p>
+      </div>
+      <label class="drop-zone" for="importFile">
+        <span class="drop-icon" aria-hidden="true">↥</span>
+        <strong>选择 .md 文件</strong>
+        <small id="importFileName">或把文件拖到这里</small>
+        <input id="importFile" type="file" accept=".md,.markdown,text/markdown,text/plain">
+      </label>
+      <label class="field-label" for="importText">Markdown 内容</label>
+      <textarea class="markdown-input" id="importText" placeholder="# 报告标题&#10;&#10;正文引用 [1]&#10;&#10;## 来源&#10;&#10;### 1. 来源标题"></textarea>
+      <p class="form-error" id="importError" role="alert"></p>
+      <div class="modal-actions">
+        <button class="button button-quiet" value="cancel" type="button" data-close-dialog>取消</button>
+        <button class="button button-primary" id="importSubmit" value="import" type="submit">导入并整理</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

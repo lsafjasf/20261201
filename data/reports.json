@@ -1,0 +1,87 @@
+{
+  "reports": [
+    {
+      "id": "report-demo-sources",
+      "title": "来源缺口排查清单",
+      "paragraphs": [
+        {
+          "id": "p-demo-4",
+          "text": "这份清单用于演示：编辑正文后，引用会自动重排；没有正文引用的来源会被清理 [1]。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s-demo-4",
+          "number": 1,
+          "title": "来源维护规范",
+          "url": "https://example.com/source-policy",
+          "publisher": "编辑部",
+          "accessedAt": "2026-11-28",
+          "missing": false
+        }
+      ],
+      "createdAt": "2026-11-29T20:25:41.88530797Z",
+      "updatedAt": "2026-11-30T18:55:41.88530797Z"
+    },
+    {
+      "id": "report-demo-city",
+      "title": "城市更新与社区韧性：季度观察",
+      "paragraphs": [
+        {
+          "id": "p-demo-1",
+          "text": "本季度城市更新项目更强调步行可达性与公共空间连续性，社区参与被纳入方案评审的前置环节 [1]。"
+        },
+        {
+          "id": "p-demo-2",
+          "text": "交通评估显示，跨区通勤时间仍是居民最关心的指标；慢行网络改善对短途出行意愿影响明显 [2][3]。"
+        },
+        {
+          "id": "p-demo-3",
+          "text": "综合访谈与公开材料，下一阶段应优先补齐社区级服务设施，并建立季度复盘机制 [1][4]。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s-demo-1",
+          "number": 1,
+          "title": "2026 年城市更新行动观察",
+          "url": "https://example.com/urban-renewal-2026",
+          "publisher": "城市研究观察站",
+          "publishedAt": "2026-10-18",
+          "accessedAt": "2026-11-30",
+          "note": "样本为本地演示数据。",
+          "missing": false
+        },
+        {
+          "id": "s-demo-2",
+          "number": 2,
+          "title": "居民通勤与慢行网络调查",
+          "url": "https://example.com/commute-survey",
+          "author": "联合调研组",
+          "publisher": "社区发展中心",
+          "publishedAt": "2026-09-22",
+          "accessedAt": "2026-11-30",
+          "missing": false
+        },
+        {
+          "id": "s-demo-3",
+          "number": 3,
+          "title": "城市交通年度数据摘要",
+          "url": "https://example.com/transport-data",
+          "publisher": "交通数据实验室",
+          "publishedAt": "2026-08-05",
+          "accessedAt": "2026-11-29",
+          "missing": false
+        },
+        {
+          "id": "src-06056df01a5b",
+          "number": 4,
+          "title": "缺失来源",
+          "missing": true
+        }
+      ],
+      "createdAt": "2026-11-27T20:25:41.88530797Z",
+      "updatedAt": "2026-11-30T18:25:41.88530797Z"
+    }
+  ]
+}

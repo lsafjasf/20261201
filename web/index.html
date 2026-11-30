@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17221f">
+  <title>回声台 · 客户异议应答工作台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="回声台首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M8 20.5c0-6.1 3.6-11 8-11s8 4.9 8 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 20.5c0-7.4 4.9-13 11-13s11 5.6 11 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".42"/>
+            <circle cx="16" cy="22" r="2.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>
+          <strong>回声台</strong>
+          <small>回应有据，表达有温度</small>
+        </span>
+      </a>
+
+      <div class="workspace">
+        <span class="workspace-avatar">售</span>
+        <span class="workspace-copy">
+          <small>当前工作区</small>
+          <strong>售前顾问 · 上海一组</strong>
+        </span>
+        <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="nav-label">应答工作</div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" type="button" data-view="match">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.2 10.8h5.2M10.8 8.2v5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <span>异议匹配</span>
+          <kbd>1</kbd>
+        </button>
+        <button class="nav-item" type="button" data-view="history">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 6.5h14M5 12h14M5 17.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m16.4 16.3 1.6 1.6 3-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>采纳记录</span>
+          <span class="nav-count" id="navReviewCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="knowledge">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5.5 5.2h5.2c1.6 0 2.8 1.2 2.8 2.7v11c0-1.5-1.2-2.7-2.8-2.7H5.5V5.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 5.2h-2.2c-1.6 0-2.8 1.2-2.8 2.7v11c0-1.5 1.2-2.7 2.8-2.7h2.2V5.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </span>
+          <span>知识版本</span>
+          <span class="nav-count conflict" id="navConflictCount">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-label nav-label-spaced">运营</div>
+      <nav class="main-nav" aria-label="运营导航">
+        <button class="nav-item muted" type="button" disabled>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4.8 17.5h14.4M7 14.5v3M12 9.5v8M17 6.5v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>质量看板</span>
+          <span class="soon">即将上线</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="mock-card">
+        <div class="mock-heading">
+          <span class="live-dot"></span>
+          <strong>本地 Mock 模型</strong>
+          <span class="mock-version">v1</span>
+        </div>
+        <p>不连接外部模型，全部匹配在本机完成。</p>
+      </div>
+      <div class="user-card">
+        <span class="avatar avatar-coral">陈</span>
+        <span>
+          <strong>陈然</strong>
+          <small>资深课程顾问</small>
+        </span>
+        <button class="icon-button" type="button" aria-label="更多账户选项">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="4" cy="10" r="1.3" fill="currentColor"/><circle cx="10" cy="10" r="1.3" fill="currentColor"/><circle cx="16" cy="10" r="1.3" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="page-heading">
+          <div class="eyebrow">CUSTOMER RESPONSE DESK</div>
+          <h1 id="pageTitle">异议匹配</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="review-shortcut" id="reviewShortcut" type="button">
+            <span class="review-icon">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M10 3.2 2.8 16h14.4L10 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 7.3v4M10 14h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span>历史回复复核</span>
+            <strong id="topReviewCount">0</strong>
+          </button>
+          <div class="today" id="todayLabel"></div>
+          <span class="avatar top-avatar">陈</span>
+        </div>
+      </header>
+
+      <div id="flashRoot" class="flash-root" aria-live="polite"></div>
+      <div id="viewRoot" class="view-root">
+        <div class="loading-state">
+          <span class="spinner"></span>
+          <p>正在读取本地知识库…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

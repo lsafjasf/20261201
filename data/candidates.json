@@ -1,0 +1,14 @@
+[
+  {
+    "id": "cand-1001",
+    "question_id": "q-refund-window",
+    "knowledge_id": "kn-rf-window-v40",
+    "reference": "KB-REF-2025-040",
+    "policy_version": "v4.0",
+    "content": "以首次开课时间为起点计算 7 个自然日，已开课订单按剩余课时核算。建议在回复中主动说明审核时限已调整为 48 小时。",
+    "note": "面向已购未开课学员的补充说明，待政策运营确认后沉淀。",
+    "status": "pending_review",
+    "submitted_by": "陈然",
+    "submitted_at": "2025-06-16T17:20:00+08:00"
+  }
+]

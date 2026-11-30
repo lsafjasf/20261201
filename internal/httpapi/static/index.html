@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>销售线索评分台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>销售线索评分台</h1>
+    <div class="threshold-box">
+      <label for="threshold">漂移阈值</label>
+      <input id="threshold" type="number" min="1" max="100" />
+      <button id="saveThreshold" class="btn small">保存</button>
+      <span id="thresholdMsg" class="hint"></span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="leads">线索列表</button>
+    <button class="tab" data-tab="duplicates">重复线索</button>
+    <button class="tab" data-tab="merges">合并审计</button>
+  </nav>
+
+  <main>
+    <section id="tab-leads" class="tab-panel active">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="搜索公司 / 联系人 / 邮箱" />
+        <select id="filterStatus">
+          <option value="all">全部状态</option>
+          <option value="active">有效</option>
+          <option value="merged">已合并</option>
+          <option value="frozen">人工冻结</option>
+          <option value="drift">发生漂移</option>
+        </select>
+        <button id="refreshLeads" class="btn small">刷新</button>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>ID</th><th>公司</th><th>联系人</th><th>来源</th>
+            <th>模型评分</th><th>状态</th><th>最近更新</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="leadRows"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-duplicates" class="tab-panel">
+      <div class="toolbar">
+        <button id="refreshDup" class="btn small">重新检测</button>
+        <span class="hint">按归一化公司名 / 邮箱 / 电话匹配</span>
+      </div>
+      <div id="dupGroups"></div>
+    </section>
+
+    <section id="tab-merges" class="tab-panel">
+      <div class="toolbar">
+        <button id="refreshMerges" class="btn small">刷新审计</button>
+        <span class="hint">每次合并保存完整快照，撤销按快照还原并记录操作人</span>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>合并ID</th><th>保留线索</th><th>被并线索</th><th>操作人</th>
+            <th>时间</th><th>撤销状态</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="mergeRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="api.js"></script>
+  <script src="render.js"></script>
+  <script src="lead-modal.js"></script>
+  <script src="duplicates.js"></script>
+  <script src="merges.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

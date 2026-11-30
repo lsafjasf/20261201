@@ -1,0 +1,105 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f6f8;
+  color: #222;
+}
+header {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 12px 24px;
+}
+header h1 { font-size: 18px; margin: 0 0 8px; }
+nav button {
+  background: transparent;
+  border: 1px solid #7d9cc4;
+  color: #dce8f7;
+  padding: 6px 14px;
+  margin-right: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+nav button.active { background: #fff; color: #1f3a5f; }
+main { padding: 20px 24px; }
+.tab { display: none; }
+.tab.active { display: block; }
+.hidden { display: none; }
+.tip { color: #666; font-size: 13px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-top: 10px;
+}
+th, td {
+  border: 1px solid #e2e5ea;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+th { background: #eef1f5; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover { background: #f0f6ff; }
+form label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+input, textarea, select {
+  width: 100%;
+  max-width: 480px;
+  padding: 6px 8px;
+  border: 1px solid #c8cdd4;
+  border-radius: 4px;
+  font-size: 14px;
+  display: block;
+  margin-top: 4px;
+}
+button {
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button.danger { background: #b3382e; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.badge.open { background: #e3f2e5; color: #1d6b2a; }
+.badge.resolved { background: #ececec; color: #555; }
+.badge.merged { background: #fde8e8; color: #a02c22; }
+.badge.candidate { background: #fde8e8; color: #a02c22; }
+.badge.hint { background: #fff4d6; color: #8a6d00; }
+.panel {
+  background: #fff;
+  border: 1px solid #e2e5ea;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+.panel h3 { margin-top: 0; font-size: 15px; }
+.msg { padding: 6px 10px; margin: 6px 0; border-radius: 6px; font-size: 14px; }
+.msg.customer { background: #eef4fc; }
+.msg.agent { background: #f2f2f2; }
+.msg .meta { font-size: 12px; color: #888; margin-right: 6px; }
+#merge-bar {
+  background: #fff8e6;
+  border: 1px solid #ecd9a0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-top: 10px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+#merge-bar label { font-size: 13px; }
+#merge-bar input, #merge-bar select { max-width: 320px; }
+.score { font-variant-numeric: tabular-nums; }

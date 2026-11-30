@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户重复问题识别</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>客户重复问题识别</h1>
+    <nav>
+      <button data-tab="issues" class="active">客户请求</button>
+      <button data-tab="new">新建请求</button>
+      <button data-tab="merges">合并记录</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-issues" class="tab active">
+      <h2>客户请求列表</h2>
+      <p class="tip">勾选多个未合并请求后可合并；点击请求查看相似匹配。</p>
+      <div id="merge-bar" class="hidden">
+        <label>主请求
+          <select id="merge-primary"></select>
+        </label>
+        <label>合并原因
+          <input id="merge-reason" type="text" placeholder="例如：同一客户重复反馈同一问题">
+        </label>
+        <button id="do-merge">确认合并</button>
+      </div>
+      <table id="issue-table">
+        <thead>
+          <tr><th></th><th>ID</th><th>客户</th><th>产品</th><th>标题</th><th>状态</th><th>未解决承诺</th><th>合并状态</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="issue-detail"></div>
+    </section>
+
+    <section id="tab-new" class="tab">
+      <h2>新建客户请求</h2>
+      <form id="new-form">
+        <label>客户 <input name="customer" required></label>
+        <label>产品 <input name="product" required></label>
+        <label>标题 <input name="title" required></label>
+        <label>客户消息 <textarea name="message" rows="3"></textarea></label>
+        <label>承诺（每行一条，可选）<textarea name="commitments" rows="2" placeholder="例如：本周内回复处理结果"></textarea></label>
+        <button type="submit">提交并匹配历史对话</button>
+      </form>
+      <div id="new-result"></div>
+    </section>
+
+    <section id="tab-merges" class="tab">
+      <h2>合并记录</h2>
+      <table id="merge-table">
+        <thead>
+          <tr><th>ID</th><th>主请求</th><th>被合并请求</th><th>合并原因</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="merge-detail"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

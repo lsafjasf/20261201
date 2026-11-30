@@ -1,0 +1,4 @@
+data/store.json
+data/*.tmp
+/ticketcopilot
+.DS_Store

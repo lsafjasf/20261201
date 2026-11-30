@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <title>Relay 工单副驾驶</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Relay 工单副驾驶">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <strong>Relay</strong>
+          <small>工单副驾驶</small>
+        </span>
+      </a>
+      <div class="topbar-route">
+        <span>服务台</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+        <strong id="top-ticket-id">工单</strong>
+      </div>
+      <div class="topbar-actions">
+        <span class="sync-state" id="sync-state">
+          <span class="sync-dot"></span>
+          <span>已同步</span>
+        </span>
+        <div class="identity-control">
+          <span class="identity-label">当前身份</span>
+          <select id="actor-select" aria-label="切换客服身份"></select>
+        </div>
+        <div class="agent-cluster" id="agent-cluster" aria-label="在线客服"></div>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace" aria-live="polite">
+      <div class="loading-state">
+        <span class="loading-orbit"></span>
+        <p>正在载入协作草稿…</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="assertive"></div>
+  <div class="modal-root" id="modal-root"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

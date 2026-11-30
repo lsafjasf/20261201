@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户消息摘要面板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>客户消息摘要面板</h1>
+    <span id="status" class="status"></span>
+  </header>
+  <main>
+    <aside id="conv-list-panel">
+      <h2>对话列表</h2>
+      <ul id="conv-list"></ul>
+    </aside>
+    <section id="chat-panel">
+      <h2 id="chat-title">请选择对话</h2>
+      <div id="messages"></div>
+    </section>
+    <section id="summary-panel">
+      <div class="summary-toolbar">
+        <h2>摘要</h2>
+        <div>
+          <button id="btn-generate" disabled>生成摘要</button>
+          <button id="btn-save" disabled>保存修改</button>
+        </div>
+      </div>
+      <div id="summary-meta" class="summary-meta"></div>
+      <div id="columns"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f4f5f7;
+  color: #222;
+}
+header {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 16px 24px;
+}
+header h1 { margin: 0 0 4px; font-size: 20px; }
+header p { margin: 0; font-size: 13px; opacity: 0.85; }
+main {
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 16px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.card h2 { margin-top: 0; font-size: 16px; }
+form label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+input, textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+button {
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+button.small { padding: 4px 10px; font-size: 12px; margin-right: 6px; }
+button.gray { background: #6b7280; }
+#submit-result { margin-top: 10px; font-size: 13px; color: #1f3a5f; }
+.task {
+  border: 1px solid #e2e5ea;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.task.closed { opacity: 0.65; }
+.task-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e8eef7;
+  color: #1f3a5f;
+  margin-right: 6px;
+}
+.badge.closed { background: #e5e7eb; color: #555; }
+.badge.reopen { background: #fde8e8; color: #b91c1c; }
+.meta { font-size: 13px; color: #555; margin: 8px 0; }
+.meta div { margin-bottom: 3px; }
+.actions li.done { text-decoration: line-through; color: #888; }
+.actions li { cursor: pointer; font-size: 13px; margin-bottom: 3px; }
+.notes { font-size: 12px; color: #666; border-top: 1px dashed #ddd; margin-top: 8px; padding-top: 6px; }
+.notes div { margin-bottom: 3px; }
+.note-form { display: flex; gap: 6px; margin-top: 6px; }
+.note-form input { margin-top: 0; }
+.survey-item { font-size: 13px; border-bottom: 1px solid #eee; padding: 6px 0; }
+.low { color: #b91c1c; font-weight: 600; }

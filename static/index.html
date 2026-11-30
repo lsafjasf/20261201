@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>低分调查跟进</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>低分调查跟进系统</h1>
+    <p>同一客户多轮反馈自动去重 · 本地 mock 模型提取原因/联系/承诺</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>提交调查反馈</h2>
+      <form id="survey-form">
+        <label>客户 ID <input name="customer_id" required placeholder="C-1001"></label>
+        <label>客户名称 <input name="customer_name" placeholder="张三"></label>
+        <label>评分 (1-10) <input name="score" type="number" min="1" max="10" required></label>
+        <label>负责人 <input name="owner" placeholder="李四"></label>
+        <label>反馈内容
+          <textarea name="comment" rows="3" placeholder="服务态度差，物流延迟。客服承诺会尽快回电，联系电话 13800001111"></textarea>
+        </label>
+        <button type="submit">提交</button>
+      </form>
+      <div id="submit-result"></div>
+    </section>
+
+    <section class="card">
+      <h2>跟进任务</h2>
+      <div id="task-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>调查记录</h2>
+      <div id="survey-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

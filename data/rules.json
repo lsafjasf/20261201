@@ -1,0 +1,83 @@
+{
+  "activeVersion": "2026-12-01.1",
+  "versions": [
+    {
+      "version": "2026-11-20.1",
+      "effectiveAt": "2026-11-20T09:00:00+08:00",
+      "note": "初版渠道约束，适用于节前预热。",
+      "changes": [
+        "微博正文上限为 160 字符。",
+        "小红书允许附带 1 个外链。",
+        "微信正文上限为 800 字符。"
+      ],
+      "channels": {
+        "xiaohongshu": {
+          "channel": "xiaohongshu",
+          "name": "小红书",
+          "description": "生活场景种草，允许 1 个外链。",
+          "maxLength": 320,
+          "linkPolicy": "allowed",
+          "maxLinks": 1,
+          "forbiddenPhrases": ["绝对", "第一", "国家级", "保证"]
+        },
+        "weibo": {
+          "channel": "weibo",
+          "name": "微博",
+          "description": "短评传播，正文必须包含 1 个链接。",
+          "maxLength": 160,
+          "linkPolicy": "required",
+          "maxLinks": 1,
+          "forbiddenPhrases": ["绝对", "第一", "100%", "秒杀"]
+        },
+        "wechat": {
+          "channel": "wechat",
+          "name": "微信公众号",
+          "description": "长文摘要，允许 1 个外链。",
+          "maxLength": 800,
+          "linkPolicy": "allowed",
+          "maxLinks": 1,
+          "forbiddenPhrases": ["绝对", "保证", "100%", "国家级"]
+        }
+      }
+    },
+    {
+      "version": "2026-12-01.1",
+      "effectiveAt": "2026-12-01T09:00:00+08:00",
+      "note": "冬季轻量装备项目专用规则。",
+      "changes": [
+        "微博上限收紧至 140 字符，确保移动端完整展示。",
+        "小红书改为禁止外链，导流统一走主页。",
+        "微信上限收紧至 600 字符，并补充禁用表述。"
+      ],
+      "channels": {
+        "xiaohongshu": {
+          "channel": "xiaohongshu",
+          "name": "小红书",
+          "description": "生活场景种草，禁止外链，引导用户查看主页。",
+          "maxLength": 280,
+          "linkPolicy": "forbidden",
+          "maxLinks": 0,
+          "forbiddenPhrases": ["绝对", "第一", "国家级", "保证"]
+        },
+        "weibo": {
+          "channel": "weibo",
+          "name": "微博",
+          "description": "短评传播，正文必须包含 1 个链接。",
+          "maxLength": 140,
+          "linkPolicy": "required",
+          "maxLinks": 1,
+          "forbiddenPhrases": ["绝对", "第一", "100%", "秒杀"]
+        },
+        "wechat": {
+          "channel": "wechat",
+          "name": "微信公众号",
+          "description": "长文摘要，允许 1 个外链。",
+          "maxLength": 600,
+          "linkPolicy": "allowed",
+          "maxLinks": 1,
+          "forbiddenPhrases": ["绝对", "保证", "100%", "国家级"]
+        }
+      }
+    }
+  ]
+}

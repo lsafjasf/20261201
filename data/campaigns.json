@@ -1,0 +1,116 @@
+{
+  "campaigns": [
+    {
+      "id": "cmp-dc1c95f8536f",
+      "title": "AirSip 冬季轻量计划",
+      "brief": "面向早八通勤与健身人群，强调轻量、可核验参数和日常清洁。三条内容分别负责场景共鸣、参数核验与顾虑回应，不重复同一卖点。",
+      "facts": [
+        {
+          "key": "product",
+          "label": "产品名称",
+          "value": "AirSip 轻量随行杯"
+        },
+        {
+          "key": "audience",
+          "label": "目标人群",
+          "value": "早八通勤与健身人群"
+        },
+        {
+          "key": "feature",
+          "label": "核心事实",
+          "value": "360ml 容量，整杯约 210g"
+        },
+        {
+          "key": "offer",
+          "label": "活动信息",
+          "value": "12 月 1–7 日下单赠杯刷"
+        },
+        {
+          "key": "url",
+          "label": "落地页",
+          "value": "https://example.com/airsip"
+        }
+      ],
+      "variants": [
+        {
+          "channel": "xiaohongshu",
+          "channelName": "小红书",
+          "angle": {
+            "id": "scene",
+            "label": "通勤场景",
+            "hook": "从早八与健身时的负重感切入",
+            "claimId": "portable",
+            "claim": "轻装出门"
+          },
+          "content": "早八赶车、下班去健身，包已经够满了。AirSip 轻量随行杯把「360ml 容量，整杯约 210g」做成随手带走的日常配置，早八通勤与健身人群轻装出门，也能按自己的节奏补水。12 月 1–7 日下单赠杯刷，主页看看日常用法。",
+          "rulesVersion": "2026-12-01.1",
+          "check": {
+            "valid": true,
+            "length": 112,
+            "limit": 280,
+            "linkCount": 0,
+            "issues": [],
+            "checkedAt": "2026-11-30T21:20:56.11057016Z"
+          },
+          "generatedAt": "2026-11-30T21:20:56.110557371Z",
+          "updatedAt": "2026-11-30T21:20:56.110557371Z"
+        },
+        {
+          "channel": "weibo",
+          "channelName": "微博",
+          "angle": {
+            "id": "evidence",
+            "label": "参数核验",
+            "hook": "先列容量、重量与杯口结构",
+            "claimId": "spec",
+            "claim": "规格可核验"
+          },
+          "content": "把参数说清楚：AirSip 轻量随行杯，360ml 容量，整杯约 210g。先看容量、重量与杯口结构，再判断是否适合你的通勤路线。12 月 1–7 日下单赠杯刷 详情：https://example.com/airsip",
+          "rulesVersion": "2026-12-01.1",
+          "check": {
+            "valid": true,
+            "length": 110,
+            "limit": 140,
+            "linkCount": 1,
+            "issues": [],
+            "checkedAt": "2026-11-30T21:20:56.110594969Z"
+          },
+          "generatedAt": "2026-11-30T21:20:56.110557371Z",
+          "updatedAt": "2026-11-30T21:20:56.110557371Z"
+        },
+        {
+          "channel": "wechat",
+          "channelName": "微信公众号",
+          "angle": {
+            "id": "objection",
+            "label": "顾虑回应",
+            "hook": "回应清洗与密封两个日常顾虑",
+            "claimId": "care",
+            "claim": "清洁与密封可确认"
+          },
+          "content": "自带杯的顾虑通常有两个：杯口难清洗、放包里不放心。AirSip 轻量随行杯围绕「360ml 容量，整杯约 210g」做结构取舍，并给出清洁与密封说明。早八通勤与健身人群可以先看步骤，再判断它是否适合每天使用。12 月 1–7 日下单赠杯刷。详情与尺寸：https://example.com/airsip",
+          "rulesVersion": "2026-12-01.1",
+          "check": {
+            "valid": true,
+            "length": 152,
+            "limit": 600,
+            "linkCount": 1,
+            "issues": [],
+            "checkedAt": "2026-11-30T21:20:56.110598019Z"
+          },
+          "generatedAt": "2026-11-30T21:20:56.110557371Z",
+          "updatedAt": "2026-11-30T21:20:56.110557371Z"
+        }
+      ],
+      "angleReview": {
+        "valid": true,
+        "summary": "3 条变体角度与核心主张均不重复：通勤场景 / 参数核验 / 顾虑回应",
+        "details": [],
+        "checkedAt": "2026-11-30T21:20:56.110600669Z"
+      },
+      "revision": 1,
+      "createdAt": "2026-11-30T21:20:56.110532387Z",
+      "updatedAt": "2026-11-30T21:20:56.110532387Z"
+    }
+  ]
+}

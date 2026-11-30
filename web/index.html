@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按渠道约束生成、校验和独立改写社媒文案变体。">
+  <title>折页 · 社媒文案工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="折页首页">
+        <span class="brand-mark">折</span>
+        <span>
+          <strong>折页</strong>
+          <small>CHANNEL COPY</small>
+        </span>
+      </a>
+
+      <div class="sidebar-section-head">
+        <span>项目</span>
+        <button class="icon-button light" id="new-project-top" type="button" aria-label="新建项目">+</button>
+      </div>
+      <nav class="project-list" id="project-list" aria-label="项目列表"></nav>
+      <button class="new-project-button" id="new-project-button" type="button">
+        <span>＋</span> 新建文案项目
+      </button>
+
+      <div class="sidebar-footer">
+        <button class="rules-link" id="rules-button" type="button">
+          <span class="rules-glyph">§</span>
+          <span>
+            <strong>渠道规则</strong>
+            <small id="active-rule-label">读取版本中</small>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+        <div class="mock-status">
+          <span class="status-dot"></span>
+          <span>LOCAL MOCK · 无外部请求</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>社媒工作台</span>
+          <span class="slash">/</span>
+          <span id="project-code">载入中</span>
+        </div>
+        <div class="top-actions">
+          <button class="text-button" id="top-rules-button" type="button">
+            <span class="tiny-lock">▣</span> 规则版本
+          </button>
+          <button class="primary-button compact" id="new-project-compact" type="button">＋ 新项目</button>
+        </div>
+      </header>
+
+      <div id="loading-state" class="loading-state">
+        <div class="loader"></div>
+        <p>正在读取本地文案项目…</p>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-index">01</span>
+        <h1>从一组可靠事实开始。</h1>
+        <p>创建项目后，本地 mock 会生成三条角度不同、各自匹配渠道规则的文案。</p>
+        <button class="primary-button" id="empty-create-button" type="button">创建第一个项目</button>
+      </div>
+
+      <div id="project-view" hidden>
+        <section class="project-head">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            THREE-ANGLE MODE · 本地生成
+          </div>
+          <div class="title-line">
+            <div>
+              <h1 id="project-title"></h1>
+              <p id="project-brief" class="project-brief"></p>
+            </div>
+            <div class="head-meta" id="project-meta"></div>
+          </div>
+        </section>
+
+        <section class="fact-panel" aria-labelledby="facts-title">
+          <div class="fact-panel-head">
+            <div>
+              <span class="section-kicker">SHARED TRUTH</span>
+              <h2 id="facts-title">共享事实</h2>
+            </div>
+            <span class="locked-note">▣ 已锁定 · 单渠道改写不会修改</span>
+          </div>
+          <div class="fact-list" id="fact-list"></div>
+        </section>
+
+        <section class="review-banner" id="angle-review" aria-live="polite"></section>
+
+        <div class="variants-heading">
+          <div>
+            <span class="section-kicker">THREE DISTINCT ANGLES</span>
+            <h2>渠道变体</h2>
+          </div>
+          <p>每个渠道独立保存；规则以生成时版本为准。</p>
+        </div>
+        <section class="variant-grid" id="variant-grid" aria-label="渠道文案变体"></section>
+
+        <footer class="workspace-footer">
+          <span>规则检查：长度 · 链接策略 · 禁用表述 · 跨变体角度</span>
+          <span id="last-updated"></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="dialog create-dialog" id="create-dialog">
+    <form id="create-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="section-kicker">NEW BRIEF</span>
+          <h2>新建文案项目</h2>
+        </div>
+        <button class="icon-button dialog-close" type="button" data-close="create-dialog" aria-label="关闭">×</button>
+      </div>
+      <p class="dialog-intro">先确认共享事实。三条渠道变体会从场景、参数与顾虑三个角度展开。</p>
+      <div class="form-grid">
+        <label class="field full">
+          <span>项目名称</span>
+          <input name="title" required maxlength="80" placeholder="例：AirSip 冬季轻量计划">
+        </label>
+        <label class="field full">
+          <span>传播简报</span>
+          <textarea name="brief" rows="3" placeholder="目标、语气与本次传播重点"></textarea>
+        </label>
+        <label class="field">
+          <span>产品名称</span>
+          <input name="product" required data-fact-key="product" placeholder="AirSip 轻量随行杯">
+        </label>
+        <label class="field">
+          <span>目标人群</span>
+          <input name="audience" required data-fact-key="audience" placeholder="早八通勤与健身人群">
+        </label>
+        <label class="field">
+          <span>核心事实</span>
+          <input name="feature" required data-fact-key="feature" placeholder="360ml 容量，整杯约 210g">
+        </label>
+        <label class="field">
+          <span>活动信息</span>
+          <input name="offer" required data-fact-key="offer" placeholder="12 月 1–7 日下单赠杯刷">
+        </label>
+        <label class="field full">
+          <span>落地页</span>
+          <input name="url" type="url" required data-fact-key="url" placeholder="https://example.com/launch">
+        </label>
+      </div>
+      <p class="form-error" id="create-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" data-close="create-dialog">取消</button>
+        <button class="primary-button" type="submit" id="create-submit">生成三条变体</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog rules-dialog" id="rules-dialog">
+    <div class="rules-layout">
+      <header class="dialog-head">
+        <div>
+          <span class="section-kicker">RULEBOOK</span>
+          <h2>渠道规则版本</h2>
+        </div>
+        <button class="icon-button dialog-close" type="button" data-close="rules-dialog" aria-label="关闭">×</button>
+      </header>
+      <div class="rules-columns">
+        <nav class="version-list" id="version-list" aria-label="规则版本历史"></nav>
+        <section class="version-detail" id="version-detail"></section>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

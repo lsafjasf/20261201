@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户会议预约</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>客户会议预约</h1>
+    <label class="tz-picker">显示时区
+      <select id="displayTz"></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="card" id="bookingFormCard">
+      <h2>新建预约</h2>
+      <div class="field">
+        <label for="title">会议主题</label>
+        <input id="title" type="text" placeholder="例如：季度业务回顾">
+      </div>
+      <div class="field">
+        <label>参与人（跨日历时区）</label>
+        <div id="participantList" class="participant-list"></div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="duration">时长（分钟）</label>
+          <select id="duration">
+            <option value="30">30</option>
+            <option value="60" selected>60</option>
+            <option value="90">90</option>
+            <option value="120">120</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prep">准备时间（分钟）</label>
+          <select id="prep">
+            <option value="0">0</option>
+            <option value="15" selected>15</option>
+            <option value="30">30</option>
+            <option value="60">60</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="days">查找范围（天）</label>
+          <select id="days">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>议程</label>
+        <div id="agendaEditor"></div>
+        <button type="button" id="addAgendaItem" class="link-btn">+ 添加议程项</button>
+      </div>
+      <button id="findSlots" class="primary">查找候选时隙</button>
+      <p id="formError" class="error" hidden></p>
+    </section>
+
+    <section class="card" id="slotsCard" hidden>
+      <h2 id="slotsTitle">候选时隙</h2>
+      <p class="hint">每个时隙标注了参与人冲突与准备时间；选定后系统会再次校验占用。</p>
+      <div id="slotList"></div>
+    </section>
+
+    <section class="card" id="confirmCard" hidden>
+      <h2>确认预约</h2>
+      <div id="confirmSummary"></div>
+      <div class="actions">
+        <button id="confirmBooking" class="primary">确认预约</button>
+        <button id="cancelConfirm">返回时隙列表</button>
+      </div>
+      <p id="confirmError" class="error" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>预约记录</h2>
+      <div id="bookingList"></div>
+    </section>
+  </main>
+
+  <div id="rescheduleModal" class="modal" hidden>
+    <div class="modal-body">
+      <h3>改期</h3>
+      <p id="rescheduleInfo" class="hint"></p>
+      <div id="rescheduleSlots"></div>
+      <p id="rescheduleError" class="error" hidden></p>
+      <div class="actions">
+        <button id="closeReschedule">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

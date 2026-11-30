@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户续约计划</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>客户续约计划</h1>
+    <p>续约任务与合同变更、负责人切换联动；锁定任务不会被自动调整。</p>
+  </header>
+  <main>
+    <section>
+      <h2>合同</h2>
+      <table id="contracts">
+        <thead>
+          <tr><th>编号</th><th>客户</th><th>客户经理</th><th>到期日</th><th>金额</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>续约任务</h2>
+      <table id="tasks">
+        <thead>
+          <tr><th>编号</th><th>合同</th><th>任务</th><th>到期日</th><th>负责人</th><th>状态</th><th>依赖</th><th>来源</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>事件日志</h2>
+      <ul id="events"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

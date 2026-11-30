@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>摘要工作台 · 本地 mock</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>摘要工作台</h1>
+    <div class="view-switch">
+      <button class="view-btn active" data-view="workspace">编辑视图</button>
+      <button class="view-btn" data-view="compare">比较视图</button>
+      <button class="view-btn" data-view="activity">操作日志</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-workspace" class="view active">
+      <div class="panel source-panel">
+        <div class="panel-head">
+          <h2>来源正文</h2>
+          <span id="source-status" class="badge muted">未修改</span>
+        </div>
+        <input id="title-input" type="text" placeholder="文章标题" />
+        <textarea id="body-input" rows="14" placeholder="在此编辑正文，保存后触发未锁定摘要重算"></textarea>
+        <div class="row">
+          <button id="save-body" class="primary">保存正文并重算</button>
+          <button id="reset-body" class="ghost">放弃修改</button>
+        </div>
+      </div>
+
+      <div class="panel summary-panel">
+        <div class="panel-head">
+          <h2>摘要版本</h2>
+          <div id="length-tabs" class="tabs"></div>
+        </div>
+        <div id="summary-meta"></div>
+        <textarea id="summary-editor" rows="12"></textarea>
+        <div id="check-panel"></div>
+        <div id="diff-panel"></div>
+        <div class="row wrap">
+          <button id="regenerate" class="primary">重新生成</button>
+          <button id="toggle-lock"></button>
+          <button id="save-edit" class="ghost">保存编辑</button>
+          <button id="discard-edit" class="ghost">放弃草稿</button>
+        </div>
+        <p class="hint">切换长度标签或顶部视图不会丢失未保存草稿，草稿保存在浏览器本地。</p>
+      </div>
+    </section>
+
+    <section id="view-compare" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>版本比较</h2>
+          <div class="row">
+            <select id="compare-left"></select>
+            <select id="compare-right"></select>
+          </div>
+        </div>
+        <div id="compare-content"></div>
+      </div>
+    </section>
+
+    <section id="view-activity" class="view">
+      <div class="panel">
+        <div class="panel-head"><h2>操作日志</h2>
+          <button id="refresh-log" class="ghost">刷新</button>
+        </div>
+        <ul id="activity-list" class="activity"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

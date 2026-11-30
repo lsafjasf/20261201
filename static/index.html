@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>销售账户简报</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>销售账户简报</h1>
+    <div class="picker">
+      <label for="accountSelect">选择客户</label>
+      <select id="accountSelect"></select>
+      <button id="generateBtn">生成简报</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="accountMeta" class="card hidden"></section>
+
+    <section id="briefSection" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>账户结论</h2>
+          <span id="editedBadge" class="badge hidden">已人工编辑</span>
+          <button id="editConclusionBtn" class="link-btn">编辑</button>
+        </div>
+        <p id="conclusionText"></p>
+        <div id="conclusionEditor" class="hidden">
+          <textarea id="conclusionInput" rows="4"></textarea>
+          <div class="editor-actions">
+            <button id="saveConclusionBtn">保存</button>
+            <button id="cancelConclusionBtn" class="link-btn">取消</button>
+          </div>
+        </div>
+        <p class="meta" id="generatedAt"></p>
+      </div>
+
+      <div class="card" id="pinnedCard">
+        <h2>收藏重点</h2>
+        <ul id="pinnedList" class="item-list"></ul>
+        <p id="pinnedEmpty" class="meta">暂无收藏，点击条目右侧 ☆ 收藏重点。</p>
+      </div>
+
+      <div class="card">
+        <h2>摘要明细（含来源）</h2>
+        <ul id="itemList" class="item-list"></ul>
+      </div>
+    </section>
+
+    <section id="contextSection" class="hidden">
+      <div class="columns">
+        <div class="card">
+          <h2>历史商机</h2>
+          <ul id="oppList" class="raw-list"></ul>
+        </div>
+        <div class="card">
+          <h2>联系记录</h2>
+          <ul id="contactList" class="raw-list"></ul>
+        </div>
+        <div class="card">
+          <h2>未完成任务</h2>
+          <ul id="taskList" class="raw-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <p id="status" class="meta"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

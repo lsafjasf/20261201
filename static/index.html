@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资料自动打标签</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>资料自动打标签</h1>
+    <nav>
+      <button data-tab="articles" class="active">文章</button>
+      <button data-tab="taxonomy">标签体系</button>
+      <button data-tab="runs">运行历史</button>
+      <button data-tab="migration">标签迁移</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-articles" class="tab active">
+      <div class="panel">
+        <h2>批量导入</h2>
+        <textarea id="import-input" rows="6" placeholder='[{"title":"...","content":"...","source":"..."}]'></textarea>
+        <div class="row">
+          <button id="btn-sample">填入示例</button>
+          <button id="btn-import" class="primary">导入并自动打标</button>
+          <button id="btn-rerun">重跑（仅未确认）</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>文章列表</h2>
+        <div id="article-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-taxonomy" class="tab">
+      <div class="panel">
+        <h2>标签体系（管理员维护）</h2>
+        <div class="row">
+          <input id="tag-name" placeholder="标签名">
+          <select id="tag-dim">
+            <option value="theme">主题</option>
+            <option value="object">对象</option>
+            <option value="source">来源</option>
+          </select>
+          <input id="tag-synonyms" placeholder="同义词，逗号分隔">
+          <button id="btn-add-tag" class="primary">新增标签</button>
+        </div>
+        <div id="tag-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-runs" class="tab">
+      <div class="panel">
+        <h2>运行历史（每次标签差异）</h2>
+        <div id="run-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-migration" class="tab">
+      <div class="panel">
+        <h2>旧标签迁移</h2>
+        <p class="hint">选择旧标签与新标签生成映射，预览受影响文章后再应用。人工标签不会被迁移。</p>
+        <div class="row">
+          <select id="mig-old"></select>
+          <span>→</span>
+          <select id="mig-new"></select>
+          <button id="btn-preview" class="primary">生成映射并预览</button>
+        </div>
+        <div id="mig-result"></div>
+        <h3>历史迁移</h3>
+        <div id="mig-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

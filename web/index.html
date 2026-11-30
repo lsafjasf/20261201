@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="提交仓库、分支和基线，异步完成代码审查并逐条处理问题。">
+  <title>ReviewLoop · 异步代码审查</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow page-glow-one" aria-hidden="true"></div>
+  <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ReviewLoop 首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>
+          <span class="brand-name">ReviewLoop</span>
+          <span class="brand-subtitle">异步代码审查</span>
+        </span>
+      </a>
+      <div class="mock-badge">
+        <span class="mock-dot" aria-hidden="true"></span>
+        本地 mock 模型
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="create-title">
+        <div class="hero-copy">
+          <p class="section-label">NEW REVIEW</p>
+          <h1 id="create-title">让每一次审查<br><span>都有始有终。</span></h1>
+          <p class="hero-description">提交仓库、分支和基线，后台按队列完成审查。所有状态与处理结论都会保存，随时刷新都能接着工作。</p>
+          <div class="hero-notes" aria-label="服务特点">
+            <span>异步队列</span>
+            <span>问题定位</span>
+            <span>结论持久化</span>
+          </div>
+        </div>
+
+        <form id="create-form" class="create-card" novalidate>
+          <div class="card-heading">
+            <div>
+              <p class="section-label">CREATE TASK</p>
+              <h2>新建审查任务</h2>
+            </div>
+            <span class="card-index" aria-hidden="true">01</span>
+          </div>
+
+          <label class="field">
+            <span>仓库</span>
+            <input id="repository" name="repository" type="text" placeholder="acme/payments" maxlength="500" autocomplete="off" required>
+          </label>
+          <div class="field-pair">
+            <label class="field">
+              <span>分支</span>
+              <input id="branch" name="branch" type="text" placeholder="feature/retry-policy" maxlength="200" autocomplete="off" required>
+            </label>
+            <label class="field">
+              <span>基线</span>
+              <input id="baseline" name="baseline" type="text" placeholder="main 或 commit SHA" maxlength="200" autocomplete="off" required>
+            </label>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button id="create-button" class="primary-button" type="submit">
+            <span>开始异步审查</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="form-hint">提交后即可关闭页面，审查会在服务端继续执行。</p>
+        </form>
+      </section>
+
+      <div class="workspace">
+        <aside class="queue-panel" aria-labelledby="queue-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">REVIEW QUEUE</p>
+              <h2 id="queue-title">审查任务</h2>
+            </div>
+            <span id="task-count" class="count-badge">0</span>
+          </div>
+          <div id="task-list" class="task-list" aria-live="polite">
+            <div class="list-skeleton" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="detail-panel" aria-labelledby="detail-title">
+          <div id="detail-empty" class="detail-empty">
+            <div class="empty-orbit" aria-hidden="true"><span></span></div>
+            <p class="section-label">REVIEW DETAIL</p>
+            <h2>选择一个任务查看详情</h2>
+            <p>完成审查后，问题会按文件与行号列出，你可以逐条接受或忽略。</p>
+          </div>
+
+          <div id="detail-content" hidden>
+            <div class="detail-heading">
+              <div>
+                <p class="section-label">REVIEW DETAIL</p>
+                <h2 id="detail-title"></h2>
+                <p id="detail-context" class="detail-context"></p>
+              </div>
+              <span id="detail-status" class="status-pill"></span>
+            </div>
+
+            <div class="meta-grid" aria-label="任务信息">
+              <div>
+                <span class="meta-label">分支</span>
+                <code id="detail-branch"></code>
+              </div>
+              <div>
+                <span class="meta-label">基线</span>
+                <code id="detail-baseline"></code>
+              </div>
+              <div>
+                <span class="meta-label">创建时间</span>
+                <span id="detail-created"></span>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div id="status-track" class="status-track" aria-label="审查进度"></div>
+              <div id="stage-message" class="stage-message"></div>
+            </div>
+
+            <div id="findings-section" class="findings-section">
+              <div class="findings-heading">
+                <div>
+                  <p class="section-label">FINDINGS</p>
+                  <h2>问题清单</h2>
+                </div>
+                <div id="finding-summary" class="finding-summary" aria-live="polite"></div>
+              </div>
+              <div id="findings-list" class="findings-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>ReviewLoop · Go 标准库驱动</span>
+      <span>进度保存在服务端 JSON 文件中</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

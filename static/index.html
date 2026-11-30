@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容再利用工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>内容再利用工作台</h1>
+    <span class="hint">来源 → 摘要 / 社媒帖 / 邮件导语 · 本地 mock 模型</span>
+  </header>
+  <main>
+    <aside id="sidebar">
+      <div class="side-head">
+        <h2>来源文档</h2>
+        <button id="newDocBtn">+ 新建</button>
+      </div>
+      <ul id="docList"></ul>
+    </aside>
+    <section id="workspace">
+      <div id="emptyState">请选择或新建一个来源文档</div>
+      <div id="docView" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>来源 <span id="srcVer" class="tag"></span></h2>
+            <div>
+              <button id="saveDocBtn">保存来源</button>
+              <button id="genBtn" class="primary">生成/再生成全部变体</button>
+              <button id="delDocBtn" class="danger">删除文档</button>
+            </div>
+          </div>
+          <input id="docTitle" placeholder="标题">
+          <textarea id="docContent" rows="8" placeholder="粘贴来源内容…"></textarea>
+          <div id="srcFacts" class="facts"></div>
+        </section>
+        <section id="variants"></section>
+      </div>
+    </section>
+  </main>
+
+  <div id="versionModal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="panel-head">
+        <h2 id="vmTitle">版本历史</h2>
+        <button id="vmClose">✕</button>
+      </div>
+      <div class="vm-body">
+        <ul id="versionList"></ul>
+        <div id="diffPane">
+          <div class="hint">勾选两个版本进行对比,或点击「回滚到此版本」。</div>
+          <pre id="diffOut"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

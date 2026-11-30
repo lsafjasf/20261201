@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV 数据分析</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CSV 数据分析</h1>
+    <p>提问 → 字段映射与查询计划 → 确认执行 → 表格结果 → 保存 / 追问</p>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <section class="panel">
+        <h2>数据集</h2>
+        <div id="upload-row">
+          <input type="file" id="csv-file" accept=".csv">
+          <button id="upload-btn">上传</button>
+        </div>
+        <ul id="dataset-list" class="item-list"></ul>
+      </section>
+      <section class="panel">
+        <h2>已保存结果</h2>
+        <ul id="result-list" class="item-list"></ul>
+      </section>
+    </aside>
+
+    <section id="workspace">
+      <div id="dataset-info" class="panel hidden"></div>
+      <div id="turns"></div>
+      <div id="ask-row" class="panel hidden">
+        <input type="text" id="question-input"
+               placeholder="例如：每个城市的销售额总和，只要年龄大于30的">
+        <button id="ask-btn">提问</button>
+      </div>
+      <div id="empty-state" class="panel">请先上传或选择一个 CSV 数据集。</div>
+    </section>
+  </main>
+
+  <template id="tpl-turn">
+    <div class="panel turn">
+      <div class="turn-question"></div>
+      <div class="turn-mapping"></div>
+      <div class="turn-plan"></div>
+      <div class="turn-error"></div>
+      <div class="turn-result"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

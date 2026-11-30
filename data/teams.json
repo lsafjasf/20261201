@@ -1,0 +1,121 @@
+[
+  {
+    "id": "team-refund",
+    "name": "退款与支付组",
+    "shortName": "退款",
+    "accent": "#2563eb",
+    "skills": ["退款", "支付", "账户"],
+    "queues": [
+      {
+        "id": "queue-refund",
+        "name": "退款支付队列",
+        "channel": "在线",
+        "capacity": 8,
+        "load": 6,
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "team-account",
+    "name": "账户安全组",
+    "shortName": "安全",
+    "accent": "#7c3aed",
+    "skills": ["账户", "支付", "安全", "实名"],
+    "queues": [
+      {
+        "id": "queue-account",
+        "name": "账户安全队列",
+        "channel": "在线",
+        "capacity": 6,
+        "load": 2,
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "team-member",
+    "name": "会员权益组",
+    "shortName": "会员",
+    "accent": "#4f6fd6",
+    "skills": ["退款", "支付", "账户", "会员"],
+    "queues": [
+      {
+        "id": "queue-member",
+        "name": "会员权益队列",
+        "channel": "在线",
+        "capacity": 7,
+        "load": 3,
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "team-logistics",
+    "name": "物流体验组",
+    "shortName": "物流",
+    "accent": "#0891b2",
+    "skills": ["物流", "配送", "地址"],
+    "queues": [
+      {
+        "id": "queue-logistics",
+        "name": "物流工单队列",
+        "channel": "全渠道",
+        "capacity": 10,
+        "load": 9,
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "team-aftercare",
+    "name": "售后综合组",
+    "shortName": "售后",
+    "accent": "#d97706",
+    "skills": ["退款", "物流", "售后", "投诉"],
+    "queues": [
+      {
+        "id": "queue-aftercare",
+        "name": "售后综合队列",
+        "channel": "全渠道",
+        "capacity": 12,
+        "load": 12,
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "team-enterprise",
+    "name": "企业客户组",
+    "shortName": "企服",
+    "accent": "#059669",
+    "skills": ["企业", "合同", "发票", "账户"],
+    "queues": [
+      {
+        "id": "queue-enterprise",
+        "name": "企业服务队列",
+        "channel": "专属",
+        "capacity": 5,
+        "load": 1,
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "team-tech",
+    "name": "技术支持组",
+    "shortName": "技术",
+    "accent": "#db2777",
+    "skills": ["账户", "安全", "技术", "API"],
+    "queues": [
+      {
+        "id": "queue-tech",
+        "name": "技术升级队列",
+        "channel": "在线",
+        "capacity": 6,
+        "load": 4,
+        "status": "paused"
+      }
+    ]
+  }
+]

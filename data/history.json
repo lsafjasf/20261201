@@ -1,0 +1,100 @@
+{
+  "assignments": [
+    {
+      "id": "ASG-1001",
+      "ticketId": "T-2479",
+      "toTeamId": "team-account",
+      "toQueueId": "queue-account",
+      "mode": "auto",
+      "reason": "自动分派：技能覆盖 100%，账户安全队列负载最低",
+      "status": "succeeded",
+      "original": {
+        "status": "new",
+        "assignedTeamId": "",
+        "assignedQueueId": "",
+        "assignment": null,
+        "updatedAt": "2026-11-30T07:31:00Z",
+        "version": 1
+      },
+      "createdAt": "2026-11-30T07:40:00Z"
+    },
+    {
+      "id": "ASG-1002",
+      "ticketId": "T-2471",
+      "toTeamId": "team-enterprise",
+      "toQueueId": "queue-enterprise",
+      "mode": "manual",
+      "reason": "企业抬头变更需由企服专员核对认证主体",
+      "status": "succeeded",
+      "original": {
+        "status": "new",
+        "assignedTeamId": "",
+        "assignedQueueId": "",
+        "assignment": null,
+        "updatedAt": "2026-11-29T10:55:00Z",
+        "version": 1
+      },
+      "createdAt": "2026-11-29T11:20:00Z"
+    },
+    {
+      "id": "ASG-1003",
+      "ticketId": "T-2468",
+      "toTeamId": "team-refund",
+      "toQueueId": "queue-refund",
+      "mode": "auto",
+      "reason": "自动分派：退款技能全覆盖，队列有可用余量",
+      "status": "succeeded",
+      "original": {
+        "status": "new",
+        "assignedTeamId": "",
+        "assignedQueueId": "",
+        "assignment": null,
+        "updatedAt": "2026-11-28T14:05:00Z",
+        "version": 1
+      },
+      "createdAt": "2026-11-28T14:12:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-1001",
+      "ticketId": "T-2479",
+      "kind": "assigned",
+      "summary": "工单已分派至 账户安全组",
+      "detail": "自动分派：技能覆盖 100%，账户安全队列负载最低",
+      "at": "2026-11-30T07:40:00Z"
+    },
+    {
+      "id": "EVT-1002",
+      "ticketId": "T-2471",
+      "kind": "assigned",
+      "summary": "工单已分派至 企业客户组",
+      "detail": "企业抬头变更需由企服专员核对认证主体",
+      "at": "2026-11-29T11:20:00Z"
+    },
+    {
+      "id": "EVT-1003",
+      "ticketId": "T-2471",
+      "kind": "status",
+      "summary": "状态由 已分派 变更为 处理中",
+      "detail": "企服专员已开始核对认证材料",
+      "at": "2026-11-30T02:10:00Z"
+    },
+    {
+      "id": "EVT-1004",
+      "ticketId": "T-2468",
+      "kind": "status",
+      "summary": "状态由 处理中 变更为 已解决",
+      "detail": "已与客户确认退款到账，工单关闭。",
+      "at": "2026-11-29T06:30:00Z"
+    },
+    {
+      "id": "EVT-1005",
+      "ticketId": "T-2483",
+      "kind": "status",
+      "summary": "状态由 已解决 变更为 已重开",
+      "detail": "客户补充续费提醒截图，工单重新打开。",
+      "at": "2026-11-30T10:12:00Z"
+    }
+  ]
+}

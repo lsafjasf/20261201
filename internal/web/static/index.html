@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本地资料检索</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>本地资料检索</h1>
+    <div id="index-badge" class="badge badge-muted">未建立索引</div>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="config-card">
+      <h2>1. 资料目录与模型</h2>
+      <form id="config-form">
+        <label>资料目录（服务器本地路径）
+          <input type="text" id="doc-dir" placeholder="例如 /home/me/documents" required>
+        </label>
+        <label>模型服务地址
+          <input type="text" id="model-url" placeholder="http://127.0.0.1:18081">
+        </label>
+        <label>模型名称
+          <input type="text" id="model-name" placeholder="mock-keyword-extractor">
+        </label>
+        <div class="row">
+          <button type="submit" class="btn">保存配置</button>
+          <button type="button" class="btn btn-primary" id="build-btn">建立 / 重建索引</button>
+          <button type="button" class="btn btn-ghost" id="stale-btn">检查变更</button>
+        </div>
+      </form>
+      <div id="build-progress" class="progress hidden">
+        <div class="progress-bar"><span id="progress-fill"></span></div>
+        <p id="progress-text">准备中…</p>
+      </div>
+      <div id="stale-banner" class="banner banner-warn hidden"></div>
+      <p id="index-info" class="muted"></p>
+    </section>
+
+    <section class="card" id="search-card">
+      <h2>2. 自然语言检索</h2>
+      <form id="search-form" class="search-row">
+        <input type="text" id="query" placeholder="例如：如何配置数据库连接池？" autocomplete="off">
+        <button type="submit" class="btn btn-primary">检索</button>
+      </form>
+      <p id="keywords-line" class="muted"></p>
+      <div id="warning-line" class="banner banner-info hidden"></div>
+      <div id="results"></div>
+    </section>
+
+    <section class="card" id="saved-card">
+      <h2>3. 已保存的检索</h2>
+      <div id="saved-list"><p class="muted">暂无保存记录。</p></div>
+    </section>
+  </main>
+
+  <div id="viewer" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="viewer-title">文件预览</h3>
+          <p id="viewer-path" class="muted"></p>
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost" id="copy-path-btn">复制路径</button>
+          <button class="btn btn-ghost" id="viewer-close">关闭</button>
+        </div>
+      </div>
+      <pre id="viewer-content" class="viewer-pre"></pre>
+    </div>
+  </div>
+
+  <div id="toast-host"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

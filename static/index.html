@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相关资料推荐</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>相关资料推荐</h1>
+    <p class="subtitle">综合内容相关、新鲜度与重复度，支持固定 / 忽略 / 标记无关</p>
+  </header>
+  <main>
+    <section class="toolbar">
+      <button id="refresh">刷新推荐</button>
+      <span id="read-summary"></span>
+    </section>
+    <section id="read-history" class="read-history"></section>
+    <section id="recommendations" class="rec-list"></section>
+  </main>
+  <template id="rec-card">
+    <article class="card">
+      <div class="card-head">
+        <h2 class="title"></h2>
+        <span class="badge pinned-badge" hidden>已固定</span>
+      </div>
+      <div class="meta"></div>
+      <div class="scores"></div>
+      <div class="hit"><strong>命中段落：</strong><span class="hit-text"></span></div>
+      <div class="diff"><strong>与已读的不同点：</strong><span class="diff-text"></span></div>
+      <div class="actions">
+        <button data-act="read">标记已读</button>
+        <button data-act="pin">固定</button>
+        <button data-act="ignore">忽略</button>
+        <button data-act="irrelevant">标记无关</button>
+      </div>
+    </article>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# 运行时状态与二进制
+/data/
+/inspection-server
+*.tmp
+
+# 本地测试/编辑器
+node_modules/
+.idea/
+.vscode/
+.DS_Store

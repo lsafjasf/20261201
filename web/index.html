@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>现场巡检</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>现场巡检</h1>
+    <span id="net-status" class="net-badge" role="status">检测中…</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" id="tab-form" role="tab" aria-selected="true" data-tab="form">新建巡检</button>
+    <button class="tab" id="tab-drafts" role="tab" aria-selected="false" data-tab="drafts">
+      草稿 <span id="draft-count" class="count-pill">0</span>
+    </button>
+    <button class="tab" id="tab-records" role="tab" aria-selected="false" data-tab="records">
+      已提交 <span id="record-count" class="count-pill">0</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- 新建巡检表单 -->
+    <section id="view-form" class="view active">
+      <form id="inspection-form">
+        <label class="field">
+          <span class="field-label">检查点</span>
+          <select id="checkpoint" required></select>
+        </label>
+
+        <fieldset class="field">
+          <legend class="field-label">检查结果</legend>
+          <div id="options" class="option-group"></div>
+        </fieldset>
+
+        <div class="field">
+          <span class="field-label">现场照片</span>
+          <label class="file-picker">
+            <input type="file" id="photo-input" accept="image/*" capture="environment" multiple />
+            <span class="file-picker-btn">选择/拍摄照片</span>
+            <span id="file-picker-text" class="file-picker-text">未选择文件，可多选</span>
+          </label>
+          <div id="photo-preview" class="photo-preview"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">备注</span>
+          <textarea id="note" rows="3" placeholder="补充现场情况（可选）"></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="save-draft" class="btn btn-secondary">保存草稿</button>
+          <button type="button" id="submit-now" class="btn btn-primary">提交记录</button>
+        </div>
+        <p id="form-msg" class="form-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- 草稿列表 -->
+    <section id="view-drafts" class="view">
+      <div class="list-toolbar">
+        <button type="button" id="retry-all" class="btn btn-primary">联网后逐条提交全部</button>
+      </div>
+      <ul id="draft-list" class="card-list"></ul>
+      <p id="drafts-empty" class="empty-tip" hidden>暂无草稿，断网时填写的内容会保存在这里。</p>
+    </section>
+
+    <!-- 已提交记录 -->
+    <section id="view-records" class="view">
+      <ul id="record-list" class="card-list"></ul>
+      <p id="records-empty" class="empty-tip" hidden>还没有已提交的记录。</p>
+    </section>
+  </main>
+
+  <script src="db.js"></script>
+  <script src="api.js"></script>
+  <script src="core.js"></script>
+  <script src="photos.js"></script>
+  <script src="form.js"></script>
+  <script src="queue.js"></script>
+  <script src="records.js"></script>
+  <script src="bootstrap.js"></script>
+</body>
+</html>
